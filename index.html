@@ -849,7 +849,10 @@ dialog .btn,.type-choice{border:0;box-shadow:0 2px 8px #24304c13}
 .pq-celebration .crest:after {content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 27%,#fff9 40%,#fff0 54%);opacity:0;clip-path:circle(44% at 50% 45%);pointer-events:none}
 .pq-celebration .echo {position:absolute;width:190px;height:190px;opacity:0;z-index:2}
 .pq-celebration .title-group {position:relative;z-index:3;text-align:center;margin-top:21px;padding:0 18px}
-.pq-celebration h2 {font-family:"Yuanti SC","Hiragino Maru Gothic ProN","PingFang SC",sans-serif;color:var(--light);font-size:62px;line-height:1.15;letter-spacing:3px;font-weight:900;margin:0;paint-order:stroke fill;-webkit-text-stroke:7px var(--shade);text-shadow:0 7px 0 var(--shade),0 13px 19px #29112126}
+.pq-celebration h2 {font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;color:var(--celebration-title,var(--light));font-size:56px;line-height:1.3;letter-spacing:.025em;font-weight:700;font-synthesis:none;margin:0;-webkit-text-stroke:0;text-shadow:none}
+.pq-celebration[data-rank="0"]{--celebration-title:#78391f}
+.pq-celebration[data-rank="1"]{--celebration-title:#283f65}
+.pq-celebration[data-rank="3"]{--celebration-title:#26395e}
 .pq-celebration .subtitle {font-size:16px;color:#fff7ed;margin:20px 0 0;letter-spacing:1px;text-shadow:0 1px 3px var(--shade);font-weight:500}
 .pq-celebration .prize {position:relative;z-index:3;margin-top:21px;display:flex;gap:15px;align-items:center;padding:9px 21px;border-radius:50px;color:var(--light);background:#24162b25;font-size:13px;box-shadow:inset 0 1px #fff2}
 .pq-celebration .prize strong {font-size:22px;letter-spacing:1px;font-weight:700}
@@ -918,8 +921,8 @@ dialog .btn,.type-choice{border:0;box-shadow:0 2px 8px #24304c13}
 .pq-celebration .motion-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .pq-celebration.reduced *{animation:none!important;transition:none!important}
 .pq-celebration.reduced .curtain{display:none!important}
-@media(max-width:650px){.pq-celebration h2{font-size:49px;-webkit-text-stroke-width:5px;letter-spacing:2px}.pq-celebration .crest-wrap{width:185px;height:185px}.pq-celebration .crest,.pq-celebration .echo{width:174px;height:174px}.pq-celebration .subtitle{font-size:14px}.pq-celebration .prize{font-size:12px;gap:10px}.pq-celebration .celebrate-button{font-size:15px}}
-@media(max-width:380px){.pq-celebration h2{font-size:42px}.pq-celebration .prize{padding:8px 12px}.pq-celebration .prize strong{font-size:20px}}
+@media(max-width:650px){.pq-celebration h2{font-size:44px}.pq-celebration .crest-wrap{width:185px;height:185px}.pq-celebration .crest,.pq-celebration .echo{width:174px;height:174px}.pq-celebration .subtitle{font-size:14px}.pq-celebration .prize{font-size:12px;gap:10px}.pq-celebration .celebrate-button{font-size:15px}}
+@media(max-width:380px){.pq-celebration h2{font-size:38px}.pq-celebration .prize{padding:8px 12px}.pq-celebration .prize strong{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.pq-celebration *{animation:none!important;transition:none!important}.pq-celebration .curtain{display:none!important}}
 
 .pq-celebration.playing .fete-actions:focus-within{animation:none;opacity:1;transform:none}
