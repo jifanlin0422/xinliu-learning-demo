@@ -805,6 +805,125 @@ dialog .btn,.type-choice{border:0;box-shadow:0 2px 8px #24304c13}
 
 @media(max-width:600px){.pq-rank-lights{gap:8px}.pq-emblem{width:40px;height:40px}.pq-light-caption{margin-top:12px}.pq-position{padding-top:8px}.pq-emblem-name{font-size:12px}}
 
+/* Feedback stays local until a whole rank is earned. */
+.pq-focus .pq-combo-note.is-milestone{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:5px 10px;border-radius:999px;background:#fff0d9;color:#aa4b25;font-size:12px;font-weight:600;box-shadow:inset 0 0 0 1px #e6ae5b40}
+.pq-focus .pq-combo-note.is-milestone b{font-size:17px}.pq-focus .pq-combo-note.is-milestone svg{width:17px;height:21px}
+.pq-checkpoint-trail{display:flex;justify-content:center;list-style:none;padding:0;gap:26px;margin:24px auto 7px;max-width:330px}
+.pq-checkpoint-trail li{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;color:var(--muted);flex:1}
+.pq-checkpoint-trail li:not(:last-child):after{content:'';position:absolute;top:16px;left:calc(50% + 19px);width:calc(100% - 12px);height:2px;background:var(--line,#e5e7eb)}
+.pq-checkpoint-trail li>span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft,#f4f5f7);font-size:13px;border:1px solid var(--line,#e5e7eb)}
+.pq-checkpoint-trail li>small{font-size:11px;white-space:nowrap}.pq-checkpoint-trail svg{width:18px;height:18px}
+.pq-checkpoint-trail .done{color:var(--pq-success)}.pq-checkpoint-trail .done>span{background:var(--pq-success-soft);border-color:transparent}
+.pq-checkpoint-trail .up-next{color:var(--accent,#940019)}.pq-checkpoint-trail .up-next>span{border-color:currentColor;box-shadow:0 0 0 4px #94001908}
+.pq-fx-playing .pq-checkpoint-trail .done>span{animation:pq-step-light .55s calc(var(--pq-fx-offset) + 200ms) both}
+.pq-fx-playing .pq-checkpoint-trail .up-next>span{animation:pq-next-beacon 1.2s calc(var(--pq-fx-offset) + 500ms) both}
+.pq-fx-playing.pq-fx-combo .pq-combo-note.is-milestone{animation:pq-combo-arrive .6s calc(var(--pq-fx-offset) + 80ms) cubic-bezier(.2,.9,.3,1.3) both}
+.pq-fx-playing.pq-fx-correction .pq-comic-panels>article{animation:pq-comic-reveal .38s calc(var(--pq-fx-offset) + 100ms) both}
+.pq-fx-playing.pq-fx-correction .pq-comic-panels>article:nth-child(2){animation-delay:calc(var(--pq-fx-offset) + 270ms)}
+.pq-fx-playing.pq-fx-correction .pq-comic-panels>article:nth-child(3){animation-delay:calc(var(--pq-fx-offset) + 440ms)}
+.pq-celebration-previews>div{display:flex;flex-wrap:wrap;gap:8px}.pq-celebration-previews>p{margin:10px 0!important}.pq-celebration-previews .pq-button{min-height:36px;padding:7px 12px;font-size:12px}
+@keyframes pq-step-light{0%{transform:scale(.55);opacity:.2}70%{transform:scale(1.15)}100%{transform:none;opacity:1}}
+@keyframes pq-next-beacon{0%,100%{box-shadow:0 0 0 4px #94001908}50%{box-shadow:0 0 0 9px #94001914}}
+@keyframes pq-combo-arrive{0%{transform:translateY(8px) scale(.85);opacity:0}75%{transform:scale(1.06);opacity:1}100%{transform:none;opacity:1}}
+@keyframes pq-comic-reveal{from{transform:translateY(9px);opacity:0}to{transform:none;opacity:1}}
+[data-theme=dark] .pq-focus .pq-combo-note.is-milestone{background:#4a3020;color:#ffd39a}
+@media(prefers-reduced-motion:reduce){.pq-focus *{animation:none!important;transition:none!important}}
+
+</style>
+<style>
+.pq-celebration {position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;color:#fff8ed;background:var(--sky);z-index:2;--shade:#703a17;--light:#fff0ba;--gold:#f3b851}
+.pq-celebration[hidden] {display:none}
+.pq-celebration[data-rank="0"] {--sky:#eaa258;--shade:#8c3f1e;--light:#fff6d1;--gold:#ffd276;background:radial-gradient(ellipse at 50% 38%,#fff2c2 0%,#f5c77b 32%,#e39a5d 73%,#c77651 100%)}
+.pq-celebration[data-rank="1"] {--shade:#345b87;--light:#edfaff;--gold:#d6ebff;background:radial-gradient(ellipse at 50% 36%,#e2f9ff 0%,#94bedb 34%,#6584af 75%,#495d92 100%)}
+.pq-celebration[data-rank="2"] {--shade:#692344;--light:#fff1b0;--gold:#ffcf66;background:radial-gradient(ellipse at 50% 33%,#9a426b 0%,#682e5a 42%,#3a2047 100%)}
+.pq-celebration[data-rank="3"] {--shade:#34447b;--light:#efffff;--gold:#b5edff;background:radial-gradient(ellipse at 50% 36%,#b0e3ee 0%,#648cb8 34%,#5a5690 65%,#39375f 100%)}
+.pq-celebration[data-rank="4"] {--shade:#5c2139;--light:#ffeeb2;--gold:#efbd62;background:radial-gradient(ellipse at 50% 34%,#aa5167 0%,#732e4d 38%,#3e1833 100%)}
+.pq-celebration:before {content:'';position:absolute;inset:0;background:linear-gradient(0deg,#20112930,transparent 50%);pointer-events:none}
+.pq-celebration canvas {position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.pq-celebration .scene-label {position:relative;z-index:3;font-size:12px;letter-spacing:2px;opacity:.8;margin:23px 0 0;text-shadow:0 1px 3px var(--shade)}
+.pq-celebration .halo {position:absolute;width:360px;height:360px;top:12px;left:calc(50% - 180px);border-radius:50%;background:radial-gradient(circle,#fff9dc50,transparent 65%);pointer-events:none}
+.pq-celebration .crest-wrap {width:210px;height:210px;margin-top:36px;position:relative;z-index:3;display:grid;place-items:center;perspective:650px}
+.pq-celebration .crest-shadow {position:absolute;width:135px;height:17px;border-radius:50%;background:var(--shade);opacity:.18;filter:blur(7px);bottom:-8px}
+.pq-celebration .crest {width:192px;height:192px;position:relative;filter:drop-shadow(0 8px 0 #3c26311c) drop-shadow(0 18px 20px #40212e30);transform-origin:50% 65%;z-index:3}
+.pq-celebration .crest img {width:100%;height:100%;object-fit:contain;display:block}
+.pq-celebration .crest:after {content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 27%,#fff9 40%,#fff0 54%);opacity:0;clip-path:circle(44% at 50% 45%);pointer-events:none}
+.pq-celebration .echo {position:absolute;width:190px;height:190px;opacity:0;z-index:2}
+.pq-celebration .title-group {position:relative;z-index:3;text-align:center;margin-top:21px;padding:0 18px}
+.pq-celebration h2 {font-family:"Yuanti SC","Hiragino Maru Gothic ProN","PingFang SC",sans-serif;color:var(--light);font-size:62px;line-height:1.15;letter-spacing:3px;font-weight:900;margin:0;paint-order:stroke fill;-webkit-text-stroke:7px var(--shade);text-shadow:0 7px 0 var(--shade),0 13px 19px #29112126}
+.pq-celebration .subtitle {font-size:16px;color:#fff7ed;margin:20px 0 0;letter-spacing:1px;text-shadow:0 1px 3px var(--shade);font-weight:500}
+.pq-celebration .prize {position:relative;z-index:3;margin-top:21px;display:flex;gap:15px;align-items:center;padding:9px 21px;border-radius:50px;color:var(--light);background:#24162b25;font-size:13px;box-shadow:inset 0 1px #fff2}
+.pq-celebration .prize strong {font-size:22px;letter-spacing:1px;font-weight:700}
+.pq-celebration .prize .separator {width:1px;height:18px;background:#fff3}
+.pq-celebration-actions {position:relative;z-index:4;margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.pq-celebration .celebrate-button {border:0;background:var(--light);color:var(--shade);font-size:16px;font-weight:700;border-radius:16px;min-height:50px;min-width:205px;padding:12px 29px;box-shadow:0 5px 0 #33203435,0 9px 18px #2113291f;transition:transform .15s,box-shadow .15s}
+.pq-celebration .celebrate-button:active {transform:translateY(3px);box-shadow:0 2px 0 #33203435}
+.pq-celebration .celebrate-button:disabled {opacity:.8;cursor:default}
+.pq-celebration .replay {background:none;border:0;color:#fff8ed;min-height:38px;padding:5px 15px;font-size:12px;text-shadow:0 1px 3px var(--shade)}
+.pq-celebration .skip {position:absolute;z-index:6;bottom:18px;right:22px;background:#21162c28;color:#fff;border:0;min-height:36px;padding:5px 13px;border-radius:9px;font-size:12px}
+.pq-celebration .skip[hidden],.pq-celebration .replay[hidden] {display:none}
+.pq-celebration .curtain {display:none;position:absolute;inset:0;z-index:5;background:linear-gradient(90deg,#60263e,#8b3c52);pointer-events:none}
+.pq-celebration .curtain.left {clip-path:polygon(0 0,52% 0,54% 100%,0 100%)}
+.pq-celebration .curtain.right {clip-path:polygon(48% 0,100% 0,100% 100%,46% 100%);background:linear-gradient(90deg,#a34b5b,#64233c)}
+.pq-celebration.playing .crest {animation:pq-celebrate-bronze 1.25s cubic-bezier(.2,.65,.3,1) both}
+.pq-celebration.playing .title-group {animation:pq-celebrate-title .62s .78s cubic-bezier(.15,.8,.25,1.3) both}
+.pq-celebration.playing .prize {animation:pq-celebrate-rise .5s 1.4s both}
+.pq-celebration.playing .fete-actions {animation:pq-celebrate-rise .5s 1.8s both}
+.pq-celebration.playing .crest:after {animation:pq-celebrate-shine 1.1s 1.2s both}
+.pq-celebration.playing[data-rank="1"] .crest {animation:pq-celebrate-silver 1.25s both}
+.pq-celebration.playing[data-rank="1"] .echo.one {animation:pq-celebrate-merge-left 1.05s both}
+.pq-celebration.playing[data-rank="1"] .echo.two {animation:pq-celebrate-merge-right 1.05s both}
+.pq-celebration.playing[data-rank="2"] .crest {animation:pq-celebrate-gold 1.35s cubic-bezier(.15,.8,.2,1) both}
+.pq-celebration.playing[data-rank="3"] .crest {animation:pq-celebrate-diamond 1.6s cubic-bezier(.15,.75,.3,1) both}
+.pq-celebration.playing[data-rank="3"] .echo.one {animation:pq-celebrate-orbit-left 1.3s both}
+.pq-celebration.playing[data-rank="3"] .echo.two {animation:pq-celebrate-orbit-right 1.3s both}
+.pq-celebration.playing[data-rank="4"] .crest {animation:pq-celebrate-crown 2s cubic-bezier(.2,.8,.3,1) both}
+.pq-celebration.playing[data-rank="4"] .title-group {animation-delay:1.45s}
+.pq-celebration.playing[data-rank="4"] .prize {animation-delay:1.9s}
+.pq-celebration.playing[data-rank="4"] .fete-actions {animation-delay:2.15s}
+.pq-celebration.playing[data-rank="4"] .curtain {display:block}
+.pq-celebration.playing[data-rank="4"] .curtain.left {animation:pq-celebrate-curtain-l 1.3s .1s both}
+.pq-celebration.playing[data-rank="4"] .curtain.right {animation:pq-celebrate-curtain-r 1.3s .1s both}
+@keyframes pq-celebrate-bronze {0%{transform:translateY(70px) scale(.08);opacity:0}35%{transform:translateY(-20px) scale(1.22);opacity:1}57%{transform:translateY(8px) scale(.94,1.06)}75%{transform:translateY(-8px) scale(1.04,.97)}100%{transform:none;opacity:1}}
+@keyframes pq-celebrate-silver {0%,35%{transform:scale(.3);opacity:0}64%{transform:scale(1.14);opacity:1}100%{transform:none;opacity:1}}
+@keyframes pq-celebrate-merge-left {0%{transform:translate(-330px,-30px) rotate(-35deg);opacity:0}35%{opacity:.7}80%{transform:translate(0,0);opacity:.5}100%{transform:scale(1.05);opacity:0}}
+@keyframes pq-celebrate-merge-right {0%{transform:translate(330px,-30px) rotate(35deg);opacity:0}35%{opacity:.7}80%{transform:translate(0,0);opacity:.5}100%{transform:scale(1.05);opacity:0}}
+@keyframes pq-celebrate-gold {0%{transform:scale(.05) rotate(-140deg);opacity:0}55%{transform:scale(1.28) rotate(12deg);opacity:1}78%{transform:scale(.94) rotate(-4deg)}100%{transform:none;opacity:1}}
+@keyframes pq-celebrate-diamond {0%{transform:scale(.2) rotateY(180deg);opacity:0}50%{transform:scale(1.15) rotateY(45deg);opacity:1}100%{transform:none;opacity:1}}
+@keyframes pq-celebrate-orbit-left {0%{transform:translate(-180px,110px) rotate(-45deg) scale(.45);opacity:0}40%{transform:translate(-110px,-60px) rotate(20deg) scale(.7);opacity:.7}100%{transform:none;opacity:0}}
+@keyframes pq-celebrate-orbit-right {0%{transform:translate(180px,110px) rotate(45deg) scale(.45);opacity:0}40%{transform:translate(110px,-60px) rotate(-20deg) scale(.7);opacity:.7}100%{transform:none;opacity:0}}
+@keyframes pq-celebrate-crown {0%,18%{transform:translateY(-240px) scale(.7);opacity:0}35%{opacity:1}70%{transform:translateY(11px) scale(1.08,.95)}85%{transform:translateY(-9px) scale(.98,1.03)}100%{transform:none;opacity:1}}
+@keyframes pq-celebrate-curtain-l {0%{transform:none}100%{transform:translateX(-65%)}}
+@keyframes pq-celebrate-curtain-r {0%{transform:none}100%{transform:translateX(65%)}}
+@keyframes pq-celebrate-title {0%{transform:scale(.6) translateY(28px);opacity:0}75%{transform:scale(1.05);opacity:1}100%{transform:none;opacity:1}}
+@keyframes pq-celebrate-rise {0%{transform:translateY(15px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes pq-celebrate-shine {0%,100%{opacity:0;transform:translateX(-25%)}40%{opacity:.6}70%{transform:translateX(28%);opacity:0}}
+
+/* Full viewport celebration lives outside the app so normal redraws cannot replay it. */
+.pq-celebration {position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;margin:0;padding:0;overflow:hidden;font-family:var(--font-sans,"PingFang SC",sans-serif);isolation:isolate;color-scheme:light}
+.pq-celebration:not([open]){display:none}
+.pq-celebration::backdrop{background:#221728}
+.pq-celebration .celebration-scroll{position:relative;z-index:2;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;width:100%;height:100%;display:flex;align-items:center;flex-direction:column;padding:48px 20px 76px;box-sizing:border-box;scrollbar-width:thin}
+.pq-celebration .celebration-content{position:relative;display:flex;align-items:center;flex-direction:column;margin:auto 0;flex-shrink:0;width:100%;max-width:640px}
+.pq-celebration .scene-label{margin:0;max-width:90%;text-align:center;line-height:1.7}
+.pq-celebration .crest-wrap{margin-top:26px;flex-shrink:0}
+.pq-celebration .crest .pq-medal,.pq-celebration .echo .pq-medal{width:100%;height:100%;filter:none;transform:none}
+.pq-celebration .title-group{margin-top:20px}
+.pq-celebration .subtitle{line-height:1.7;max-width:430px}
+.pq-celebration .prize{flex-wrap:wrap;justify-content:center;text-align:center;line-height:1.7}
+.pq-celebration .celebrate-button,.pq-celebration .replay,.pq-celebration .skip,.pq-celebration .dismiss{font-family:inherit;cursor:pointer}
+.pq-celebration .dismiss{position:absolute;top:max(16px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));border:0;background:#21162c24;color:white;width:40px;height:40px;border-radius:50%;font-size:26px;z-index:6;line-height:1}
+.pq-celebration .skip{bottom:max(16px,env(safe-area-inset-bottom))}
+.pq-celebration .celebrate-button:focus-visible,.pq-celebration .replay:focus-visible,.pq-celebration .skip:focus-visible,.pq-celebration .dismiss:focus-visible{outline:3px solid white;outline-offset:5px}
+.pq-celebration .celebration-note{font-size:13px;color:#fff1d8;max-width:410px;text-align:center;line-height:1.7;margin:14px 0 0}
+.pq-celebration .motion-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pq-celebration.reduced *{animation:none!important;transition:none!important}
+.pq-celebration.reduced .curtain{display:none!important}
+@media(max-width:650px){.pq-celebration h2{font-size:49px;-webkit-text-stroke-width:5px;letter-spacing:2px}.pq-celebration .crest-wrap{width:185px;height:185px}.pq-celebration .crest,.pq-celebration .echo{width:174px;height:174px}.pq-celebration .subtitle{font-size:14px}.pq-celebration .prize{font-size:12px;gap:10px}.pq-celebration .celebrate-button{font-size:15px}}
+@media(max-width:380px){.pq-celebration h2{font-size:42px}.pq-celebration .prize{padding:8px 12px}.pq-celebration .prize strong{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.pq-celebration *{animation:none!important;transition:none!important}.pq-celebration .curtain{display:none!important}}
+
+.pq-celebration.playing .fete-actions:focus-within{animation:none;opacity:1;transform:none}
+
 </style>
 <style>
 .dj-home{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:40px;margin:20px 0 42px;color:var(--text,#282a31)}
@@ -1931,6 +2050,92 @@ root.PhysicsComic={render(n,q,selected,esc){return `<section class="pq-comic" ar
 
 </script>
 <script>
+/* Presentation only: progression and XP have already been saved before opening. */
+(function(root){
+'use strict';
+const themes=[['#ffefae','#ffeaca','#d7773f','#bd5c4a'],['#effbff','#abcfea','#d7e4ff','#718eb9'],['#ffda6a','#fff2bb','#f79da9','#d784ae'],['#dcffff','#b3e9ff','#d8c4ff','#91bad8'],['#ffdda2','#e9b359','#fff1c8','#c76b82']];
+const subtitles=['第一枚徽章，属于你了。','独立完成，又向前了一步。','把理解带进新情境，你做到了。','复杂的条件，也能一步步看清。','五个段位，每一步都算数。'];
+root.PhysicsCelebration={create(){
+ let scene=null,frame=0,observer=null,disposeListeners=null,returnFocus=null;
+ function close(restore=true){
+  if(!scene)return;const old=scene;scene=null;cancelAnimationFrame(frame);frame=0;observer?.disconnect();observer=null;disposeListeners?.();disposeListeners=null;
+  if(old.open)old.close();old.remove();
+  if(restore){const target=returnFocus?.isConnected?returnFocus:document.getElementById('pq-feedback-title');target?.focus({preventScroll:true});}returnFocus=null;
+ }
+ function show(options){
+  if(scene?.dataset.key===options.key)return;
+  close(false);returnFocus=document.activeElement;
+  const {esc}=options,rank=options.rank-1,name=root.PhysicsQuest.RANKS[rank].name;
+  const dialog=document.createElement('dialog');scene=dialog;dialog.className='pq-celebration';dialog.dataset.rank=rank;dialog.dataset.key=options.key;dialog.setAttribute('aria-labelledby','pq-celebration-title');dialog.setAttribute('aria-describedby','pq-celebration-subtitle');
+  dialog.innerHTML=`<canvas aria-hidden="true"></canvas><div class="curtain left" aria-hidden="true"></div><div class="curtain right" aria-hidden="true"></div><div class="celebration-scroll"><div class="celebration-content"><p class="scene-label">${options.preview?'动效预览 · ':''}${esc(options.topic)}</p><div class="crest-wrap" aria-hidden="true"><div class="halo"></div><div class="crest-shadow"></div><div class="echo one">${options.badge}</div><div class="echo two">${options.badge}</div><div class="crest">${options.badge}</div></div><div class="title-group"><h2 id="pq-celebration-title">${name}${rank===4?'加冕':'通关'}！</h2><p class="subtitle" id="pq-celebration-subtitle">${subtitles[rank]}</p></div><div class="prize"><strong>${options.preview?'仅预览':'+'+(Number(options.xp)||0)+' XP'}</strong><span class="separator"></span><span>${options.preview?'不改变学习记录':options.unlocked?'下一知识点已解锁':rank===4?'五个段位全部点亮':name+'徽章已点亮'}</span></div>${options.correct?'':'<p class="celebration-note">试炼总成绩达标了。最后一题还需补讲，我们一起看懂它。</p>'}<div class="fete-actions"><button type="button" class="celebrate-button" data-celebrate="continue">${esc(options.primaryLabel)}</button>${options.secondaryLabel?`<button type="button" class="replay" data-celebrate="secondary">${esc(options.secondaryLabel)}</button>`:''}</div></div></div><button type="button" class="dismiss" data-celebrate="close" aria-label="关闭庆祝，查看通关结果">×</button><button type="button" class="skip" data-celebrate="skip">跳过动画</button><span class="motion-status" aria-live="polite"></span>`;
+  document.body.append(dialog);
+  const oldOverflow=document.body.style.overflow;document.body.style.overflow='hidden';
+  const canvas=dialog.querySelector('canvas'),ctx=canvas.getContext('2d'),skip=dialog.querySelector('.skip'),mq=matchMedia('(prefers-reduced-motion: reduce)');
+  let w=0,h=0,originY=200,particles=[],seed=12,playing=false,begin=0;
+  const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+  const ease=t=>1-Math.pow(1-Math.max(0,Math.min(1,t)),3);
+function poly(x,y,r,angle=0,points=4,inner=.35){ctx.beginPath();for(let i=0;i<points*2;i++){const a=angle+i*Math.PI/points,rr=i%2?r*inner:r;const xx=x+Math.cos(a)*rr,yy=y+Math.sin(a)*rr;i?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy);}ctx.closePath();}
+function line(x1,y1,x2,y2,color,width){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
+function ring(x,y,r,color,width,alpha=1){if(r<0)return;ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();ctx.restore();}
+function makeParticles(){seed=145+rank*71;particles=[];for(let i=0;i<(w<600?60:90);i++)particles.push({a:rand()*Math.PI*2,r:100+rand()*Math.min(w*.52,400),x:rand()*w,y:rand()*h,s:3+rand()*7,speed:40+rand()*100,delay:rand()*.7,spin:rand()*8,color:themes[rank][i%4],side:i%2?1:-1});}
+function confetti(t,originY,strength=1){for(const p of particles){const age=t-.7-p.delay;if(age<0||age>4)continue;const vx=Math.cos(p.a)*p.r*strength,vy=Math.sin(p.a)*p.r*.6-100;const x=w/2+vx*age*.65,y=originY+vy*age+70*age*age;ctx.save();ctx.globalAlpha=Math.min(1,age*5)*Math.max(0,1-(age-2.4)/1.3);ctx.translate(x,y);ctx.rotate(p.spin+age*3);ctx.fillStyle=p.color;ctx.fillRect(-p.s/2,-p.s/3,p.s,Math.max(2,p.s*Math.cos(age*4)));ctx.restore();}}
+function burst(t,x,y,start=0,color='#ffebad'){const age=t-start;if(age<0||age>2.2)return;for(let i=0;i<22;i++){const a=i*Math.PI*2/22,rad=ease(age/1.5)*130;ctx.globalAlpha=Math.max(0,1-age/2.2);line(x+Math.cos(a)*rad*.8,y+Math.sin(a)*rad*.8,x+Math.cos(a)*rad,y+Math.sin(a)*rad,color,2);}ctx.globalAlpha=1;}
+function draw(t){ctx.clearRect(0,0,w,h);const x=w/2,y=originY;ctx.lineCap='round';ctx.globalAlpha=1;
+ // Every rank has a different movement grammar, not only a different palette.
+ if(rank===0){
+  for(let i=0;i<3;i++){const age=t-.48-i*.16;if(age>0&&age<1.7)ring(x,y,85+age*180,'#fff3bc',Math.max(1,7-age*4),Math.max(0,.6-age*.35));}
+  if(t<.7)for(const p of particles.slice(0,25)){const q=ease(t/.7),rr=p.r*(1-q);ctx.globalAlpha=1-q;ctx.fillStyle='#fff1bf';poly(x+Math.cos(p.a)*rr,y+Math.sin(p.a)*rr,p.s,0,4);ctx.fill();}ctx.globalAlpha=1;confetti(t,y,.95);
+ }
+ if(rank===1){
+  const q=ease((t-.25)/1.5);ctx.save();ctx.translate(x,y);for(let i=0;i<10;i++){const a=i*Math.PI/5+.2;ctx.globalAlpha=.09*Math.min(1,t);ctx.fillStyle='#edfcff';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(a)*w,Math.sin(a)*w);ctx.lineTo(Math.cos(a+.12)*w,Math.sin(a+.12)*w);ctx.closePath();ctx.fill();}ctx.restore();ctx.globalAlpha=1;
+  for(const p of particles){const age=t-p.delay;if(age<0)continue;const r=80+q*p.r,xx=x+Math.cos(p.a)*r,yy=y+Math.sin(p.a)*r*.65+Math.max(0,age-1)*18;ctx.save();ctx.globalAlpha=Math.min(1,age*2)*Math.max(.05,1-(age-1)*.28);ctx.fillStyle=p.color;poly(xx,yy,p.s,Math.PI/4+age*.2,4,.55);ctx.fill();ctx.restore();}
+  if(t<1.3){const q=ease(t/1.3);for(const side of [-1,1]){ctx.strokeStyle='#e7f9ff';ctx.lineWidth=4;ctx.globalAlpha=1-q;ctx.beginPath();ctx.moveTo(x+side*w*.6,80);ctx.quadraticCurveTo(x+side*220,y+150,x+side*(1-q)*200,y);ctx.stroke();}ctx.globalAlpha=1;}
+ }
+ if(rank===2){
+  for(const p of particles){const age=t-.35-p.delay;if(age<0)continue;let xx=p.x+Math.sin(age+p.a)*28,yy=-30+age*p.speed*.85;ctx.globalAlpha=Math.min(1,age*2)*Math.max(.06,1-(t-3)*.4);ctx.fillStyle=p.color;poly(xx,yy,p.s+2,p.a+age*.65,5,.48);ctx.fill();if(p.s>8)line(xx,yy-15,xx-6,yy-42,'#fff0a333',2);}ctx.globalAlpha=1;
+  burst(t,w*.18,160,.55,'#ffdf8b');burst(t,w*.83,250,1.15,'#ffdf8b');
+  if(t>.6&&t<2.2)for(let i=0;i<2;i++)ring(x,y,100+(t-.6)*95+i*13,'#ffdd8c',2,Math.max(0,1-(t-.6)/1.6));
+ }
+ if(rank===3){
+  ctx.save();ctx.translate(x,y);for(let i=0;i<8;i++){const a=i*Math.PI/4+t*.1;ctx.globalAlpha=.10;ctx.fillStyle=themes[3][i%4];ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(a)*w,Math.sin(a)*w);ctx.lineTo(Math.cos(a+.18)*w,Math.sin(a+.18)*w);ctx.closePath();ctx.fill();}ctx.restore();ctx.globalAlpha=1;
+  for(let j=0;j<3;j++){ctx.save();ctx.translate(x,y);ctx.rotate((j-1)*.6);ctx.scale(1,.45);ctx.strokeStyle=['#defbff88','#dac3ff66','#a8d9f866'][j];ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,0,120+j*25,120+j*25,0,0,Math.PI*2);ctx.stroke();ctx.restore();}
+  for(const p of particles){const age=t-p.delay;if(age<0)continue;const a=p.a+age*.3,r=95+ease(age/1.3)*p.r*.7;ctx.fillStyle=p.color;ctx.globalAlpha=Math.min(.8,age)*Math.max(.15,1-(age-2)*.3);poly(x+Math.cos(a)*r,y+Math.sin(a)*r*.63,p.s,Math.PI/4,4,.58);ctx.fill();}ctx.globalAlpha=1;
+ }
+ if(rank===4){
+  for(let i=0;i<17;i++){const a=-Math.PI+i*Math.PI/16;ctx.save();ctx.globalAlpha=.07;ctx.fillStyle=i%2?'#ffe9ab':'#e9a961';ctx.beginPath();ctx.moveTo(x,y+30);ctx.lineTo(x+Math.cos(a)*w,y+Math.sin(a)*w);ctx.lineTo(x+Math.cos(a+.055)*w,y+Math.sin(a+.055)*w);ctx.closePath();ctx.fill();ctx.restore();}
+  burst(t,w*.18,150,.9);burst(t,w*.82,180,1.3);burst(t,w*.13,310,1.8);burst(t,w*.88,340,2.05);confetti(t-.35,y,1.35);
+  if(t>1.2){const alpha=Math.min(.35,(t-1.2)*.5);ring(x,y,128,'#f5cb76',1,alpha);ring(x,y,136,'#f5cb76',1,alpha*.5);}
+ }
+ // Quiet endpoint: a few stable stars keep the acquired badge feeling precious.
+ if(t>2.4){const fade=Math.min(1,(t-2.4)/1.1);for(let i=0;i<11;i++){const a=i*2.399,r=125+(i%4)*35,xx=x+Math.cos(a)*r,yy=y+Math.sin(a)*r*.73;ctx.fillStyle=themes[rank][i%3];ctx.globalAlpha=fade*(i%3===0?.8:.45);poly(xx,yy,i%3===0?7:3,a,4);ctx.fill();}}
+ ctx.globalAlpha=1;
+}
+
+  function resize(){
+   if(!dialog.isConnected)return;const r=dialog.getBoundingClientRect(),crest=dialog.querySelector('.crest-wrap').getBoundingClientRect();w=r.width;h=r.height;originY=crest.top+crest.height/2-r.top;
+   if(ctx){const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);makeParticles();if(!playing)draw(3.8);}
+  }
+  function finish(){cancelAnimationFrame(frame);frame=0;playing=false;dialog.classList.remove('playing');skip.hidden=true;if(ctx)draw(3.8);dialog.querySelector('.motion-status').textContent=options.preview?'动效预览播放完毕，学习记录未改变。':name+'通关。奖励已保存。';}
+  function visibility(){if(document.hidden)finish();}
+  function reduce(){if(mq.matches){dialog.classList.add('reduced');finish();}}
+  function act(e){const action=e.target.closest('[data-celebrate]')?.dataset.celebrate;if(!action)return;e.preventDefault();e.stopPropagation();if(action==='skip'){finish();dialog.querySelector('.celebrate-button').focus();return;}close();if(action==='continue')options.onPrimary?.();if(action==='secondary')options.onSecondary?.();}
+  function cancel(e){e.preventDefault();close();}
+  dialog.addEventListener('click',act);dialog.addEventListener('cancel',cancel);document.addEventListener('visibilitychange',visibility);mq.addEventListener('change',reduce);
+  disposeListeners=()=>{document.body.style.overflow=oldOverflow;document.removeEventListener('visibilitychange',visibility);mq.removeEventListener('change',reduce);dialog.removeEventListener('click',act);dialog.removeEventListener('cancel',cancel);};
+  try{dialog.showModal();}catch(error){close();return;}
+  resize();observer=new ResizeObserver(resize);observer.observe(dialog);observer.observe(dialog.querySelector('.celebration-content'));
+  // Controls work immediately; no forced waiting and no automatic navigation.
+  dialog.querySelector('.dismiss').focus({preventScroll:true});
+  if(mq.matches||!ctx||document.hidden){dialog.classList.add('reduced');finish();return;}
+  dialog.classList.add('playing');playing=true;begin=performance.now();const duration=rank===4?5.2:rank===3?4.7:4.2;
+  function tick(now){if(scene!==dialog)return;const t=(now-begin)/1000;draw(t);if(t<duration&&playing)frame=requestAnimationFrame(tick);else finish();}frame=requestAnimationFrame(tick);
+ }
+ return {show,close,isOpen:()=>!!scene};
+}};
+})(window);
+
+</script>
+<script>
 (function(root){
 'use strict';
 const Q=root.PhysicsQuest,nodeFor=t=>root.PhysicsBank.nodes().find(n=>n.id===t.physicsId);
@@ -1963,7 +2168,7 @@ const rankCharge=(s,id)=>{
 };
 root.createPhysicsExperience=function(ctx){
  const {esc}=ctx;let selected=[],lastId='',busy=false,error='',status=null,controller=null,review=null;
- const autoRequested=new Set(),moments=new Map();
+ const autoRequested=new Set(),moments=new Map(),celebration=root.PhysicsCelebration?.create();
  const topic=()=>ctx.getTopic(),node=()=>nodeFor(topic()),record=()=>Q.read(topic());
  const active=()=>!!ctx.getCourse()?.physicsQuest;
  const play=()=>{const s=topic().learning?.physicsSideQuest;return s?root.PhysicsPlay.read(s,node()):undefined;};
@@ -2010,25 +2215,46 @@ root.createPhysicsExperience=function(ctx){
    body=milestone?feedback(f,q):`<div class="pq-question"><div class="pq-question-meta"><span>${q.type==='multiple'?'多选题':q.type==='order'?'按顺序点选':'单选题'}${s.recovery?' · 巩固练习':''}</span>${trial?'<span>独立完成试炼</span>':''}</div><h2 tabindex="-1" id="pq-question-title">${esc(q.prompt).replace(/\n/g,'<br>')}</h2>${q.level===1?`<p class="pq-cue">${esc(n.formula)}</p>`:''}${options(q,s.answer||selected,!!f)}${s.hinted?`<p class="pq-hint">${esc(q.hint||n.formula)}</p>`:''}${f?feedback(f,q):`<div class="pq-controls">${trial?'<span></span>':btn('hint','给我提示','','pq-quiet')}${btn('submit','确认答案',selected.length&&(q.type!=='order'||selected.length===q.options.length)?'':'disabled','pq-primary')}</div>`}</div>`;
   }
   const points=f?earned(f):0;
-  return `<main class="pq-main pq-focus" id="main"><header class="pq-focus-top">${btn('back',closeIcon,'aria-label="保存并返回课程" title="保存并返回课程"','pq-exit')}<h1>${esc(n.title)}</h1><div class="pq-mini-stats"><span class="pq-combo ${s.combo>=10?'is-blazing':s.combo>=3?'is-warm':''}" aria-label="${s.combo} 连胜，最高 ${s.bestCombo} 连胜" title="最高连胜 ${s.bestCombo}">${flame}<b data-count-from="${Math.max(0,s.combo-1)}" data-count-to="${s.combo}">${s.combo}</b><small>连胜</small></span><span class="pq-total-xp"><b data-count-from="${s.xp-points}" data-count-to="${s.xp}">${s.xp}</b><small>XP</small></span></div></header>${progress(s)}<section class="pq-arena ${milestone?'pq-arena-reward':''}">${body}</section><footer class="pq-tools">${rules()}<details><summary>练习设置</summary><div class="pq-settings"><div class="pq-play-links">${btn('play-start','无限练习','data-play="endless"')}${btn('play-start','模拟对战','data-play="battle"')}</div><div class="pq-mode-links">${btn('mode','知识讲解','data-mode="learn"')}${btn('mode','基础检测','data-mode="tale"')}${btn('mode','复习本节','data-mode="review"')}</div>${btn('effects',s.effects===false?'反馈动效：关':'反馈动效：开',`aria-pressed="${s.effects!==false}"`)}<p>${status===true?'本机 Codex 已连接':status===false?'预置题练习；本机版可连接 Codex':'正在检查本机 Codex…'}</p>${btn('generate',busy?'正在补充新题…':'补充当前难度新题',busy?'disabled':'')}${btn('auto',s.autoCodex===false?'自动补题：关':'自动补题：开',`aria-pressed="${s.autoCodex!==false}"`)}<small>新题生成使用本机 Codex 额度。</small></div></details></footer>${busy?'<p class="pq-caption" role="status">正在补充新题，可以继续作答…</p>':''}${error?`<p class="pq-error" role="status">${esc(error)}</p>`:''}</main>`;
+  return `<main class="pq-main pq-focus" id="main"><header class="pq-focus-top">${btn('back',closeIcon,'aria-label="保存并返回课程" title="保存并返回课程"','pq-exit')}<h1>${esc(n.title)}</h1><div class="pq-mini-stats"><span class="pq-combo ${s.combo>=10?'is-blazing':s.combo>=3?'is-warm':''}" aria-label="${s.combo} 连胜，最高 ${s.bestCombo} 连胜" title="最高连胜 ${s.bestCombo}">${flame}<b data-count-from="${Math.max(0,s.combo-1)}" data-count-to="${s.combo}">${s.combo}</b><small>连胜</small></span><span class="pq-total-xp"><b data-count-from="${s.xp-points}" data-count-to="${s.xp}">${s.xp}</b><small>XP</small></span></div></header>${progress(s)}<section class="pq-arena ${milestone?'pq-arena-reward':''}">${body}</section><footer class="pq-tools">${rules()}<details><summary>练习设置</summary><div class="pq-settings"><div class="pq-play-links">${btn('play-start','无限练习','data-play="endless"')}${btn('play-start','模拟对战','data-play="battle"')}</div><div class="pq-mode-links">${btn('mode','知识讲解','data-mode="learn"')}${btn('mode','基础检测','data-mode="tale"')}${btn('mode','复习本节','data-mode="review"')}</div>${btn('effects',s.effects===false?'反馈动效：关':'反馈动效：开',`aria-pressed="${s.effects!==false}"`)}${celebration?`<details class="pq-celebration-previews"><summary>预览通关庆祝</summary><p>仅预览，不改变段位或 XP。</p><div>${Q.RANKS.map((r,i)=>btn('preview',r.name,`data-rank="${i+1}"`)).join('')}</div></details>`:''}<p>${status===true?'本机 Codex 已连接':status===false?'预置题练习；本机版可连接 Codex':'正在检查本机 Codex…'}</p>${btn('generate',busy?'正在补充新题…':'补充当前难度新题',busy?'disabled':'')}${btn('auto',s.autoCodex===false?'自动补题：关':'自动补题：开',`aria-pressed="${s.autoCodex!==false}"`)}<small>新题生成使用本机 Codex 额度。</small></div></details></footer>${busy?'<p class="pq-caption" role="status">正在补充新题，可以继续作答…</p>':''}${error?`<p class="pq-error" role="status">${esc(error)}</p>`:''}</main>`;
  }
  function feedback(f,q){
   const s=record(),prom=f.event==='promotion',stage=f.event==='stage',fail=f.event==='retry',points=earned(f);
   const all=ctx.getCourse().sections.flatMap(c=>c.topics),next=all[all.findIndex(t=>t.id===topic().id)+1];
   const nextLabel=prom?(f.rank===5?'继续王者挑战':'开始'+Q.RANKS[f.rank].name):stage?(f.stage===Q.rules(s,f.rank).goal.length-1?'进入段位试炼':'进入第 '+(f.stage+2)+' 关'):fail?'开始巩固':'继续下一题';
-  const headline=prom?(f.rank===5?'王者通关！':'晋级'+Q.RANKS[f.rank].name+'！'):stage?`第 ${f.stage+1} 关完成！`:fail?'补练一下，再来试炼':f.correct?'答对了！':'先弄懂，再往前';
+  const headline=prom?Q.RANKS[f.rank-1].name+'通关！':stage?`第 ${f.stage+1} 关完成！`:fail?'补练一下，再来试炼':f.correct?'答对了！':'先弄懂，再往前';
   const reward=points?`<span class="pq-earned">+<b data-count-from="0" data-count-to="${points}">${points}</b><small>XP</small></span>`:'';
-  const combo=f.correct&&f.combo>=3?`<span class="pq-combo-note">${flame}<b>${f.combo}</b> 连胜${[3,5,10].includes(f.combo)||f.combo%10===0?' · 势头正好':''}</span>`:'';
+  const combo=f.correct&&f.combo>=3?`<span class="pq-combo-note ${[3,5,10].includes(f.combo)||f.combo%10===0?'is-milestone':''}">${flame}<b>${f.combo}</b> 连胜${[3,5,10].includes(f.combo)||f.combo%10===0?' · '+(f.combo>=10?'势不可挡':f.combo>=5?'越来越稳':'势头正好'):''}</span>`:'';
   if(prom||stage){
-   const description=prom?(f.rank===3?'下一知识点已解锁，也可以继续挑战钻石。':f.rank===5?'五个段位全部通过，继续挑战新题。':Q.RANKS[f.rank-1].name+'试炼通过，新的挑战已解锁。'):(f.stage===Q.rules(s,f.rank).goal.length-1?'本段位的小关已完成，准备迎接试炼。':'稳稳拿下这一关，继续向前。');
-   return `<section class="pq-victory ${prom?'is-promotion':'is-checkpoint'}" role="status"><div class="pq-sparks" aria-hidden="true">${Array.from({length:16},(_,i)=>`<i style="--angle:${i*22.5}deg;--travel:${68+i%4*16}px;--delay:${i%5*45}ms;--spark:${['#b98b36','#7e9b84','#940019','#809db1'][i%4]}"></i>`).join('')}</div><div class="pq-victory-seal">${prom?badge(Math.min(5,f.rank+1),esc):tick}<svg class="pq-seal-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" pathLength="1"/></svg></div><h2 tabindex="-1" id="pq-feedback-title">${headline}</h2><p>${description}</p>${!f.correct&&root.PhysicsComic?root.PhysicsComic.render(node(),q,s.answer||[],esc):''}<div class="pq-reward-line">${reward}${combo}</div><div class="pq-victory-actions">${prom&&f.rank===3&&next?btn('topic','进入下一知识点',`data-id="${esc(next.id)}"`,'pq-primary')+btn('next',nextLabel):btn('next',nextLabel,'','pq-primary')}</div><details class="pq-answer-review"><summary>回看本题讲解</summary><strong>${esc(q.prompt)}</strong><p>${esc(q.explanation)}</p><small>正确答案：${q.answer.map(i=>String.fromCharCode(65+i)).join('、')}</small></details></section>`;
+   const description=prom?(f.rank===3?(next?'下一知识点已解锁，也可以继续挑战钻石。':'黄金试炼通过，可以继续挑战钻石。'):f.rank===5?'五个段位全部通过，继续挑战新题。':Q.RANKS[f.rank-1].name+'试炼通过，新的挑战已解锁。'):(f.stage===Q.rules(s,f.rank).goal.length-1?'本段位的小关已完成，准备迎接试炼。':'稳稳拿下这一关，继续向前。');
+   return `<section class="pq-victory ${prom?'is-promotion':'is-checkpoint'}" role="status"><div class="pq-sparks" aria-hidden="true">${Array.from({length:16},(_,i)=>`<i style="--angle:${i*22.5}deg;--travel:${68+i%4*16}px;--delay:${i%5*45}ms;--spark:${['#b98b36','#7e9b84','#940019','#809db1'][i%4]}"></i>`).join('')}</div><div class="pq-victory-seal">${prom?badge(f.rank,esc):tick}<svg class="pq-seal-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" pathLength="1"/></svg></div><h2 tabindex="-1" id="pq-feedback-title">${headline}</h2><p>${description}</p>${stage?checkpoint(s,f):''}${!f.correct&&root.PhysicsComic?root.PhysicsComic.render(node(),q,s.answer||[],esc):''}<div class="pq-reward-line">${reward}${combo}</div><div class="pq-victory-actions">${prom&&f.rank===3&&next?btn('topic','进入下一知识点',`data-id="${esc(next.id)}"`,'pq-primary')+btn('next',nextLabel):btn('next',nextLabel,'','pq-primary')}</div><details class="pq-answer-review"><summary>回看本题讲解</summary><strong>${esc(q.prompt)}</strong><p>${esc(q.explanation)}</p><small>正确答案：${q.answer.map(i=>String.fromCharCode(65+i)).join('、')}</small></details></section>`;
   }
   return `<section class="pq-feedback ${f.correct?'success':'retry'}" role="status"><div class="pq-feedback-heading"><span class="pq-answer-seal">${f.correct?tick:'?'}</span><div><strong tabindex="-1" id="pq-feedback-title">${headline}</strong>${combo}</div>${reward}</div>${f.correct?`<p>${esc(q.explanation)}</p>`:root.PhysicsComic?root.PhysicsComic.render(node(),q,s.answer||[],esc):`<p>${esc(q.explanation)}</p>`}${!f.correct?`<small>正确答案：${q.answer.map(i=>String.fromCharCode(65+i)).join('、')}。${Q.isTrial(s)&&!fail?'继续完成试炼，结束后再巩固。':'已得进度保留，先用稍简单的题巩固。'}</small>`:!f.qualified?'<small>巩固或提示题，不计入晋级进度。</small>':''}<div class="pq-controls"><span></span>${btn('next',nextLabel,'','pq-primary')}</div></section>`;
  }
+ function checkpoint(s,f){
+  const steps=[...Q.rules(s,f.rank).goal.map((_,i)=>String(i+1)),'试炼'];
+  return `<ol class="pq-checkpoint-trail" aria-label="本段位 ${f.stage+1} 个小关已完成">${steps.map((label,i)=>`<li class="${i<=f.stage?'done':i===f.stage+1?'up-next':''}"><span>${i<=f.stage?tick:label==='试炼'?'☆':label}</span><small>${label==='试炼'?label:'第 '+label+' 关'}</small></li>`).join('')}</ol>`;
+ }
+ function celebrate(previewRank){
+  if(!celebration)return;const s=record(),f=s.feedback,preview=Number.isInteger(previewRank),moment=moments.get(momentKey(s));
+  if(!preview&&(!f||f.event!=='promotion'||!s.passed.includes(f.rank)||!moment||moment.celebrated||s.phase!=='feedback'))return;
+  if(!preview)moment.celebrated=true;
+  if(!preview&&s.effects===false)return;
+  const rank=preview?previewRank:f.rank;
+  if(rank<1||rank>5)return;
+  const all=ctx.getCourse().sections.flatMap(c=>c.topics),next=all[all.findIndex(t=>t.id===topic().id)+1],unlocked=!preview&&rank===3&&next&&Q.unlocked(ctx.getCourse(),next.id);
+  const correction=!preview&&!f.correct,advance=()=>onClick('pq-next',{dataset:{}}),toNext=()=>ctx.navigate(next.id,'flow');
+  celebration.show({key:preview?'preview-'+rank:momentKey(s),rank,preview,esc,topic:node().title,badge:badge(rank,esc),xp:preview?0:earned(f),unlocked:!!unlocked,correct:!correction,
+   primaryLabel:preview?'返回练习':correction?'先看本题补讲':unlocked?'进入下一知识点':rank===5?'继续王者挑战':'开始'+Q.RANKS[rank].name,
+   secondaryLabel:!preview&&!correction&&unlocked?'继续挑战钻石':'',
+   onPrimary:preview?null:correction?()=>{const heading=document.getElementById('pq-feedback-title');heading?.focus({preventScroll:true});document.querySelector('.pq-comic')?.scrollIntoView({block:'center'});}:unlocked?toNext:advance,
+   onSecondary:advance});
+ }
  function animateFeedback(){
+  if(play()?.active||ctx.getMode()!=='flow')return;
   const s=record(),f=s.feedback,el=document.querySelector('.pq-focus'),moment=moments.get(momentKey(s)),began=moment?.at;
   if(!el||!f||began===undefined||s.effects===false||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const elapsed=performance.now()-began;if(elapsed>2400)return;
+  if(!f.correct)el.classList.add('pq-fx-correction');
   el.style.setProperty('--pq-fx-offset',`-${Math.round(elapsed)}ms`);el.classList.add('pq-fx-playing');
   if(f.correct)el.classList.add('pq-fx-correct');
   if(f.qualified){el.classList.add('pq-fx-charge');if(rankCharge(s,s.rank).count>(moment.from[s.rank-1]??0))el.classList.add('pq-fx-filling');}
@@ -2038,11 +2264,11 @@ root.createPhysicsExperience=function(ctx){
    const frame=now=>{if(!counter.isConnected)return;const t=Math.min(1,(now-began)/650);counter.textContent=Math.round(from+(to-from)*(1-(1-t)**3));if(t<1)requestAnimationFrame(frame);};
    if(elapsed<650)requestAnimationFrame(frame);
   }
-  if(f.qualified&&elapsed<400&&el.animate)requestAnimationFrame(()=>{
-   if(!el.isConnected)return;
+  if(f.qualified&&elapsed<400&&el.animate&&!moment.lightLaunched)requestAnimationFrame(()=>{
+   if(!el.isConnected||moment.lightLaunched)return;
    const source=el.querySelector('.pq-answer-seal,.pq-victory-seal'),target=el.querySelector('.pq-rank-lights .is-current .pq-emblem');
    if(source&&target){const a=source.getBoundingClientRect(),b=target.getBoundingClientRect();if(a.top<innerHeight&&a.bottom>0&&b.top<innerHeight&&b.bottom>0){
-    const star=document.createElement('span');star.className='pq-collect-light';star.setAttribute('aria-hidden','true');star.style.left=(a.left+a.width/2)+'px';star.style.top=(a.top+a.height/2)+'px';el.append(star);
+    moment.lightLaunched=true;const star=document.createElement('span');star.className='pq-collect-light';star.setAttribute('aria-hidden','true');star.style.left=(a.left+a.width/2)+'px';star.style.top=(a.top+a.height/2)+'px';el.append(star);
     const x=b.left+b.width/2-a.left-a.width/2,y=b.top+b.height/2-a.top-a.height/2;
     const animation=star.animate([{transform:'translate(-50%,-50%) scale(.5)',opacity:0},{transform:`translate(calc(-50% + ${x*.3}px),calc(-50% + ${y*.6}px)) scale(1.2)`,opacity:1,offset:.45},{transform:`translate(calc(-50% + ${x}px),calc(-50% + ${y}px)) scale(.25)`,opacity:0}],{duration:900,easing:'cubic-bezier(.2,.6,.3,1)'});
     animation.currentTime=performance.now()-began;animation.finished.then(()=>star.remove(),()=>star.remove());
@@ -2073,14 +2299,15 @@ root.createPhysicsExperience=function(ctx){
  case 'pq-hint':if(!Q.isTrial(s))mutate(s=>{s.hinted=true;});break;
  case 'pq-generate':void generate();break;
  case 'pq-auto':mutate(s=>{s.autoCodex=s.autoCodex===false;});break;
+ case 'pq-preview':celebrate(Number(target.dataset.rank));break;
  case 'pq-effects':mutate(s=>{s.effects=s.effects===false;});break;
  case 'pq-review-submit':if(selected.length){review={question:q,answer:[...selected]};ctx.redraw();}break;
  case 'pq-review-next':{const r=record(),bank=root.PhysicsBank.forNode(node()).filter(x=>x.level<=Math.max(1,r.rank-1)&&!x.trial);review={question:bank[Math.floor(Math.random()*bank.length)]};selected=[];ctx.redraw();break;}
  }return true;}
- function mount(){if(!active())return;if(root.PhysicsPlayRequest&&Q.unlocked(ctx.getCourse(),topic().id)){const mode=root.PhysicsPlayRequest;root.PhysicsPlayRequest=null;startPlay(mode);return;}const key=topic().id+ctx.getMode();if(lastId!==key){lastId=key;selected=[];review=null;}animateFeedback();
+ function mount(){if(!active())return;if(root.PhysicsPlayRequest&&Q.unlocked(ctx.getCourse(),topic().id)){const mode=root.PhysicsPlayRequest;root.PhysicsPlayRequest=null;startPlay(mode);return;}const key=topic().id+ctx.getMode();if(lastId!==key){lastId=key;selected=[];review=null;}if(ctx.getMode()==='flow'&&!play()?.active)celebrate();animateFeedback();
  const r=record(),autoKey=topic().id+':'+r.rank+':'+r.stage+':'+r.seen.length;if(!play()?.active&&ctx.getMode()==='flow'&&r.phase==='supply'&&r.autoCodex!==false&&status===true&&!busy&&!autoRequested.has(autoKey)){autoRequested.add(autoKey);void generate();}
  if(status===null){status='loading';if(!['localhost','127.0.0.1'].includes(location.hostname)){status=false;ctx.redraw();}else fetch('/api/physics/status').then(r=>r.ok?r.json():{}).then(x=>{status=!!x.available;if(active()&&topic())ctx.redraw();}).catch(()=>{status=false;});}}
- function leave(){controller?.abort();selected=[];review=null;lastId='';}
+ function leave(){celebration?.close(false);controller?.abort();selected=[];review=null;lastId='';}
  return {active,render,mount,onClick,leave};
 };
 })(window);
