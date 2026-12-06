@@ -766,20 +766,40 @@ dialog .btn,.type-choice{border:0;box-shadow:0 2px 8px #24304c13}
 .pq-combo{color:var(--muted);position:relative}.pq-combo>svg{width:18px;height:23px}.pq-combo.is-warm{color:#af7125}.pq-combo.is-blazing{color:#b45231}
 .pq-total-xp{color:var(--pq-ink)}
 .pq-position{position:sticky;top:0;z-index:8;background:var(--sx-bg,var(--pq-paper));padding:12px 0 20px}
-.pq-rank-lights{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0 auto;max-width:470px}
-.pq-rank-lights li{display:grid;justify-items:center;gap:8px;position:relative;min-width:0}
-.pq-emblem{position:relative;display:block;width:44px;height:44px;isolation:isolate}
-.pq-emblem-rest,.pq-emblem-light{position:absolute;inset:0;display:block;pointer-events:none}
-.pq-rank-lights .pq-medal{width:100%;height:100%}
-.pq-emblem-rest .pq-medal{--pq-badge-base:#d7dbe1;--pq-badge-soft:#f0f2f5;--pq-badge-edge:#c6ccd4}
-.pq-emblem-light{clip-path:inset(var(--charge-cut) 0 0)}
-.pq-emblem-halo{position:absolute;inset:-9px;border-radius:50%;z-index:-1;opacity:0;box-shadow:0 0 16px 6px #efbe6344;pointer-events:none}
-.pq-emblem-name{font-size:13px;color:var(--muted);line-height:1.4}
-.pq-rank-lights .is-current .pq-emblem-name{color:var(--pq-ink);font-weight:650}
-.pq-rank-lights .is-lit .pq-emblem-name{color:var(--pq-ink)}
-.pq-light-caption{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;margin-top:12px;font-size:13px;line-height:1.6;color:var(--muted);font-variant-numeric:tabular-nums}
-.pq-light-caption strong{font-weight:500;color:var(--pq-ink)}
-[data-theme=dark] .pq-emblem-rest .pq-medal{--pq-badge-base:#4d535e;--pq-badge-soft:#69717e;--pq-badge-edge:#414854}
+.pq-journey{--journey-color:#c98443;--journey-soft:#ffe1ad;--journey-rail:color-mix(in srgb,var(--journey-color) 15%,var(--pq-paper));padding:12px 0 10px}
+.pq-journey[data-rank="2"]{--journey-color:#8a9fbc;--journey-soft:#e5edf7}
+.pq-journey[data-rank="3"]{--journey-color:#f0ae32;--journey-soft:#ffe7a3}
+.pq-journey[data-rank="4"]{--journey-color:#59aad0;--journey-soft:#c8edfa}
+.pq-journey[data-rank="5"]{--journey-color:#b94a67;--journey-soft:#ffe0a0}
+.pq-journey-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 18px;font-size:13px;line-height:1.7;font-variant-numeric:tabular-nums}
+.pq-journey-heading strong{font-size:15px;font-weight:600;color:var(--pq-ink)}
+.pq-journey-heading>span{color:var(--muted)}
+.pq-journey-body{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;align-items:center;min-height:120px}
+.pq-companion{width:92px;height:112px;align-self:center}
+.pq-fox{display:block;width:100%;height:100%;overflow:visible}
+.fox-orange{fill:#ef9a4a}.fox-copper{fill:#c98443}.fox-cream{fill:#ffe1ad}.fox-nose,.pq-fox-eyes{fill:#704733}
+.pq-fox-shadow{fill:var(--journey-rail)}.pq-fox-scarf{fill:var(--journey-color)}
+.pq-fox-head{transform-box:fill-box;transform-origin:50% 90%}.pq-fox-tail{transform-box:fill-box;transform-origin:18% 86%}.pq-fox-character{transform-box:fill-box;transform-origin:50% 100%}
+.pq-fox-smile{display:none}.pq-fox.is-happy .pq-fox-smile{display:block}.pq-fox.is-happy .pq-fox-eyes{display:none}
+.pq-journey-rail{min-width:0;align-self:center;padding:18px 25px 0;position:relative}
+.pq-journey-track{position:relative;height:16px;border-radius:20px;background:var(--journey-rail);box-shadow:inset 0 2px 0 #28252a08}
+.pq-journey-fill{position:absolute;inset:0 auto 0 0;width:calc(var(--journey-progress)*100%);border-radius:inherit;background:var(--journey-color);overflow:hidden;box-shadow:inset 0 -3px 0 #28252a0b}
+.pq-journey-fill:after{content:'';position:absolute;left:8px;right:8px;top:4px;height:3px;border-radius:3px;background:var(--journey-soft);opacity:.6}
+.pq-progress-marker{position:absolute;left:calc(var(--journey-progress)*100%);top:50%;transform:translate(-50%,-50%);width:48px;height:48px;z-index:2;pointer-events:none}
+.pq-progress-medal{display:block;position:relative;z-index:1;filter:drop-shadow(0 3px 0 var(--pq-paper))}
+.pq-progress-medal .pq-medal{display:block;width:48px;height:48px}
+.pq-progress-halo{position:absolute;inset:-8px;border-radius:50%;opacity:0;box-shadow:0 0 12px 6px color-mix(in srgb,var(--journey-color) 32%,transparent);pointer-events:none}
+.pq-journey-checkpoints{position:relative;height:52px;list-style:none;padding:0;margin:19px 0 0;font-size:12px;color:var(--muted)}
+.pq-journey-checkpoints li{position:absolute;left:calc(var(--checkpoint)*100%);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;min-width:28px;white-space:nowrap}
+.pq-journey-checkpoints .pq-medal{width:18px;height:18px;opacity:.28;filter:saturate(.55)}
+.pq-journey-checkpoints .is-done .pq-medal{opacity:1;filter:none}
+.pq-journey-checkpoints small{font-size:12px;line-height:1.4}
+.pq-journey-checkpoints .is-current small,.pq-journey-checkpoints .is-done small{color:var(--pq-ink)}
+.pq-journey-checkpoints .is-current small{font-weight:600}
+.pq-journey-note{margin:0 0 4px 108px;font-size:12px;line-height:1.7!important;color:var(--muted)}
+[data-theme=dark] .pq-journey{--journey-rail:color-mix(in srgb,var(--journey-color) 18%,var(--pq-paper))}
+[data-theme=dark] .pq-journey-checkpoints .pq-medal{opacity:.4}
+[data-theme=dark] .pq-journey-checkpoints .is-done .pq-medal{opacity:1}
 .pq-focus .pq-arena{position:relative;padding:24px 0 0;margin:0;border:0;border-radius:0;box-shadow:none;background:transparent;min-height:0}
 .pq-focus .pq-question h2{font-size:20px;line-height:1.7;margin:12px 0 20px;font-weight:600;outline:none}.pq-focus .pq-question-meta{font-size:13px;color:var(--muted)}
 .pq-focus .pq-options{margin:20px 0 0;gap:10px}.pq-focus .pq-option{font-size:16px;min-height:60px;padding:14px 16px;border-radius:12px}
@@ -814,9 +834,9 @@ dialog .btn,.type-choice{border:0;box-shadow:0 2px 8px #24304c13}
 .pq-fx-correct .pq-combo>b{animation:pq-combo-bump 550ms var(--pq-fx-offset) ease-out both}
 .pq-fx-combo .pq-combo>svg{animation:pq-flame-rise 850ms var(--pq-fx-offset) ease-out both}
 .pq-fx-combo .pq-combo-note{animation:pq-feedback-in 500ms calc(var(--pq-fx-offset) + 120ms) ease-out both}
-.pq-fx-filling .pq-rank-lights .is-current .pq-emblem-light{animation:pq-charge-fill 580ms calc(var(--pq-fx-offset) + 620ms) ease-out both}
-.pq-fx-charge .pq-rank-lights .is-current .pq-emblem-halo{animation:pq-light-arrive 800ms calc(var(--pq-fx-offset) + 620ms) ease-out both}
-.pq-fx-charge .pq-rank-lights .is-current .pq-emblem{animation:pq-light-bump 520ms calc(var(--pq-fx-offset) + 680ms) ease-out both}
+.pq-fx-filling .pq-journey-fill{animation:pq-journey-advance 1000ms var(--pq-fx-offset) cubic-bezier(.22,.8,.25,1) both}
+.pq-fx-charge .pq-progress-halo{animation:pq-light-arrive 800ms calc(var(--pq-fx-offset) + 620ms) ease-out both}
+.pq-fx-charge .pq-progress-medal{animation:pq-light-bump 520ms calc(var(--pq-fx-offset) + 680ms) ease-out both}
 .pq-fx-playing .pq-victory-seal{animation:pq-medal-reveal 850ms var(--pq-fx-offset) cubic-bezier(.18,.8,.3,1) both}
 .pq-fx-playing .pq-seal-ring circle{animation:pq-draw-tick 850ms calc(var(--pq-fx-offset) + 100ms) ease-out both}
 .pq-fx-playing .pq-victory h2{animation:pq-feedback-in 600ms calc(var(--pq-fx-offset) + 180ms) ease-out both}
@@ -828,7 +848,7 @@ dialog .btn,.type-choice{border:0;box-shadow:0 2px 8px #24304c13}
 @keyframes pq-points-land{0%{opacity:0;transform:translateY(10px) scale(.8)}55%{opacity:1;transform:translateY(-3px) scale(1.08)}100%{transform:none}}
 @keyframes pq-combo-bump{0%{transform:scale(.85)}45%{transform:scale(1.3)}100%{transform:none}}
 @keyframes pq-flame-rise{0%{transform:scale(.7) rotate(-12deg)}40%{transform:scale(1.35) rotate(8deg)}70%{transform:rotate(-5deg)}100%{transform:none}}
-@keyframes pq-charge-fill{from{clip-path:inset(var(--charge-before) 0 0)}to{clip-path:inset(var(--charge-cut) 0 0)}}
+@keyframes pq-journey-advance{from{width:calc(var(--journey-before)*100%)}to{width:calc(var(--journey-progress)*100%)}}
 @keyframes pq-light-arrive{0%,100%{opacity:0;transform:scale(.7)}35%{opacity:1;transform:scale(1.1)}}
 @keyframes pq-light-bump{0%,100%{transform:scale(1)}40%{transform:scale(1.13)}}
 @keyframes pq-medal-reveal{0%{opacity:0;transform:translateY(14px) scale(.5) rotate(-12deg)}60%{opacity:1;transform:scale(1.12) rotate(3deg)}100%{transform:none}}
@@ -837,12 +857,13 @@ dialog .btn,.type-choice{border:0;box-shadow:0 2px 8px #24304c13}
 [data-theme=dark] .pq-focus .pq-combo.is-warm,[data-theme=dark] .pq-focus .pq-combo-note{color:#d3ab6c}[data-theme=dark] .pq-focus .pq-combo.is-blazing{color:#e5a070}
 [data-theme=dark] .pq-focus .pq-answer-seal{color:#18271d}[data-theme=dark] .pq-focus .pq-feedback.retry .pq-answer-seal{background:#403729;color:#d4b279}
 @media(max-width:600px){.pq-main.pq-focus{padding:16px 20px 28px}.pq-focus-top{gap:7px;margin-bottom:12px}.pq-focus .pq-focus-top h1{font-size:17px}.pq-mini-stats{gap:12px}.pq-mini-stats b{font-size:17px}.pq-combo>svg{width:16px;height:21px}.pq-combo small{display:none}.pq-total-xp{gap:4px}.pq-position{padding-bottom:14px}.pq-focus .pq-arena{padding-top:22px;min-height:0}.pq-focus .pq-question h2{font-size:18px;line-height:1.7}.pq-focus .pq-option{padding:13px 14px;font-size:15px;min-height:58px}.pq-focus .pq-feedback{padding:17px 15px}.pq-focus .pq-feedback-heading{gap:9px}.pq-focus .pq-feedback-heading strong{font-size:16px}.pq-focus .pq-earned{font-size:22px}.pq-answer-seal{width:32px;height:32px}.pq-focus .pq-victory h2{font-size:26px}.pq-focus .pq-tools{gap:18px}.pq-focus .pq-tools>details[open]{grid-column:1/-1}.pq-focus .pq-tools>details[open]>summary{text-align:left}}
-@media(prefers-reduced-motion:reduce){.pq-focus *,.pq-focus *:before,.pq-focus *:after{animation:none!important;transition:none!important}.pq-collect-light,.pq-emblem-halo,.pq-sparks{display:none}}
+@media(prefers-reduced-motion:reduce){.pq-focus *,.pq-focus *:before,.pq-focus *:after{animation:none!important;transition:none!important}.pq-collect-light,.pq-progress-halo,.pq-sparks{display:none}}
 .pq-focus .pq-feedback-heading b{animation:none}.pq-focus .pq-feedback-heading .pq-combo-note b{font-size:14px;color:inherit}
 .pq-focus .pq-option.is-correct:disabled{box-shadow:none}
 [data-theme=dark] .pq-focus .pq-rank-1{color:#c39b6c}[data-theme=dark] .pq-focus .pq-rank-2{color:#a7b7cb}[data-theme=dark] .pq-focus .pq-rank-3{color:#d5b368}[data-theme=dark] .pq-focus .pq-rank-4{color:#8fbdd5}
 
-@media(max-width:600px){.pq-rank-lights{gap:8px}.pq-emblem{width:40px;height:40px}.pq-light-caption{margin-top:12px}.pq-position{padding-top:8px}.pq-emblem-name{font-size:12px}}
+@media(max-width:600px){.pq-position{padding-top:8px}.pq-journey-body{grid-template-columns:72px minmax(0,1fr);gap:6px;min-height:106px}.pq-companion{width:72px;height:92px}.pq-journey-rail{padding:14px 22px 0 20px}.pq-journey-track{height:14px}.pq-progress-marker,.pq-progress-medal .pq-medal{width:42px;height:42px}.pq-journey-heading strong{font-size:14px}.pq-journey-heading>span{font-size:12px}.pq-journey-checkpoints{margin-top:17px;height:48px}.pq-journey-checkpoints small>span{display:none}.pq-journey-note{margin-left:78px}}
+@media(max-width:360px){.pq-journey-body{grid-template-columns:58px minmax(0,1fr);gap:4px}.pq-companion{width:58px;height:82px}.pq-journey-rail{padding-inline:19px}.pq-journey-note{margin-left:0}}
 
 /* Feedback stays local until a whole rank is earned. */
 .pq-focus .pq-combo-note.is-milestone{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:5px 10px;border-radius:999px;background:#fff0d9;color:#aa4b25;font-size:12px;font-weight:600;box-shadow:inset 0 0 0 1px #e6ae5b40}
@@ -867,6 +888,20 @@ dialog .btn,.type-choice{border:0;box-shadow:0 2px 8px #24304c13}
 @keyframes pq-comic-reveal{from{transform:translateY(9px);opacity:0}to{transform:none;opacity:1}}
 [data-theme=dark] .pq-focus .pq-combo-note.is-milestone{background:#4a3020;color:#ffd39a}
 @media(prefers-reduced-motion:reduce){.pq-focus *{animation:none!important;transition:none!important}}
+
+/* The fox responds to a saved answer; it never loops while the learner reads. */
+.pq-fx-correct .pq-fox-character{animation:pq-fox-hop 750ms var(--pq-fx-offset) cubic-bezier(.2,.8,.3,1) both}
+.pq-fx-correct .pq-fox-tail{animation:pq-fox-wag 900ms calc(var(--pq-fx-offset) + 120ms) ease-in-out both}
+.pq-fx-correct .pq-fox-head{animation:pq-fox-nod 650ms calc(var(--pq-fx-offset) + 90ms) ease-out both}
+.pq-fx-checkpoint .pq-fox-character{animation:pq-fox-cheer 1150ms var(--pq-fx-offset) ease-out both}
+.pq-fx-checkpoint .pq-journey-checkpoints .is-done .pq-medal{animation:pq-light-bump 550ms calc(var(--pq-fx-offset) + 400ms) ease-out both}
+.pq-fx-correction:not(.pq-fx-checkpoint) .pq-fox-head{animation:pq-fox-listen 1200ms var(--pq-fx-offset) ease-in-out both}
+@keyframes pq-fox-hop{0%,100%{transform:none}22%{transform:scale(1.03,.96)}55%{transform:translateY(-9px) rotate(-3deg)}78%{transform:scale(1.02,.98)}}
+@keyframes pq-fox-wag{0%,100%{transform:none}20%,60%{transform:rotate(-18deg)}40%,80%{transform:rotate(9deg)}}
+@keyframes pq-fox-nod{0%,100%{transform:none}40%{transform:rotate(-7deg)}}
+@keyframes pq-fox-cheer{0%,100%{transform:none}15%{transform:scale(1.05,.93)}38%{transform:translateY(-15px) rotate(-5deg)}55%{transform:translateY(0) scale(1.03,.97)}75%{transform:translateY(-7px) rotate(3deg)}}
+@keyframes pq-fox-listen{0%,100%{transform:none}35%,65%{transform:rotate(9deg)}}
+@media(prefers-reduced-motion:reduce){.pq-journey *{animation:none!important;transition:none!important}.pq-progress-halo{display:none}}
 
 </style>
 <style>
@@ -2504,12 +2539,12 @@ Q.rowStatus=function(c,t,{esc,icon}){const s=Q.courseStatus(c,t);return `<span c
 Q.heatmap=function(c,{esc,icon}){return `<section class="mastery-compact mastery-by-chapter pq-course-heatmap" aria-label="知识点段位热力图"><div class="heatmap-scroll"><div class="heatmap-grid">${c.sections.map(ch=>`<div class="heatmap-row" role="group" aria-label="${esc(ch.name)}">${ch.topics.map(t=>{const s=Q.courseStatus(c,t),label=ch.name+' / '+t.name+' · '+s.label;return `<button class="heat-topic pq-heat-rank-${s.open?s.rank:0}" data-action="learning-mode" data-mode="flow" data-id="${esc(t.id)}" data-physics-node="true" data-heat-name="${esc(t.name)}" data-heat-path="${esc(ch.name)}" data-physics-status="${esc(s.label)}" data-physics-open="${s.open}" aria-label="${esc(label)}" title="${esc(label)}" ${s.open?'':'disabled'}>${s.open?badge(s.rank,esc):icon('lock',12)}</button>`;}).join('')}</div>`).join('')}</div></div><span class="pq-heat-source">我的段位</span></section><div class="heatmap-tooltip" id="heatmap-tooltip" role="tooltip" hidden></div>`;};
 Q.heatTip=function(tile,{esc}){return `<div class="heat-tip-path">${esc(tile.dataset.heatPath)}</div><strong>${esc(tile.dataset.heatName)}</strong><p>${esc(tile.dataset.physicsStatus)}</p><small>${tile.dataset.physicsOpen==='true'?'点击进入心流闯关':'上一节点黄金试炼通过后解锁'}</small>`;};
 Q.pathView=function(c,section,{esc,icon}){const ordered=section.topics;return `<section class="learning-path pq-course-path"><div class="path-title"><small>学习路线</small><h3>${esc(section.name)}</h3></div><ol>${ordered.map(t=>{const s=Q.courseStatus(c,t);return `<li class="${s.open?'is-open':'is-locked'}"><button data-action="learning-mode" data-mode="flow" data-id="${esc(t.id)}" ${s.open?'':'disabled'}><span class="path-star">${s.open?badge(s.rank,esc):icon('lock',22)}</span><span><strong>${esc(t.name)}</strong><small>${esc(s.label)}</small></span></button></li>`;}).join('')}</ol></section>`;};
-// Badge light represents completed training plus correct answers in the current trial.
-// A failed trial can lose its trial light; completed training and earned badges stay lit.
+// Current journey shows earned training and correct trial answers.
+// Completed ranks remain saved; a new King round starts its own visible journey.
 const rankCharge=(s,id)=>{
  const r=Q.rules(s,id),total=r.goal.reduce((a,b)=>a+b,0)+r.pass;
- if(s.passed.includes(id))return {count:total,total};
- if(id!==s.rank)return {count:0,total};
+ if(id!==s.rank)return {count:s.passed.includes(id)?total:0,total};
+ if(s.feedback?.event==='promotion')return {count:total,total};
  const training=r.goal.slice(0,s.stage).reduce((a,b)=>a+b,0);
  const current=Q.isTrial(s)?Math.min(r.pass,s.trial.filter(a=>a.correct).length):Math.min(s.stars,r.goal[s.stage]);
  return {count:Math.min(total,training+current),total};
@@ -2542,15 +2577,16 @@ root.createPhysicsExperience=function(ctx){
  const closeIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
  const momentKey=s=>topic().id+':'+s.current?.id+':'+s.attempts.at(-1)?.at;
  const earned=f=>f.xp+(f.event==='promotion'?f.rank*100:0);
+ // The companion is native SVG, using the same soft, filled shapes as the flame/badges.
+ function fox(s){return `<svg class="pq-fox ${s.feedback?.correct?'is-happy':''}" viewBox="0 0 120 132" aria-hidden="true" focusable="false"><ellipse class="pq-fox-shadow" cx="58" cy="121" rx="38" ry="4"/><g class="pq-fox-character"><g class="pq-fox-tail"><path class="fox-copper" d="M64 107C73 87 94 96 99 69Q102 62 106 69C128 100 99 132 67 116Q61 114 64 107Z"/><path class="fox-cream" d="M99 69Q102 62 106 69Q115 83 109 97Q103 94 96 90Q98 82 99 69Z"/></g><path class="fox-orange" d="M42 79Q29 96 33 114Q34 120 42 120H77Q84 120 83 110Q80 89 70 80Z"/><path class="fox-cream" d="M49 83Q42 94 45 111Q46 116 53 116H66Q73 116 73 110Q71 92 65 83Z"/><path class="fox-copper" d="M31 113q7-6 17-1l1 8H32q-6-2-1-7Zm34 0q8-6 17 0l2 7H66Z"/><path class="pq-fox-scarf" d="M36 80Q57 94 79 80l-2 11q-7 7-16 8l8 13-15-3-6-12q-8-1-11-6Z"/><g class="pq-fox-head"><path class="fox-orange" d="M22 42Q13 5 27 10L49 30h25l21-20q11-9 9 8l-4 26Z"/><path class="fox-copper" d="m24 20 4 25 15-11Zm70 0-4 25-13-11Z"/><path class="fox-orange" d="M24 36Q58 17 91 37l12 14q6 10-7 24L74 91q-16 12-31 0L21 75Q9 63 16 51Z"/><path class="fox-cream" d="M17 52Q34 49 58 72Q82 49 102 52l-6 16q-6 10-23 20-15 12-29 0Q26 78 20 66Z"/><g class="pq-fox-eyes"><ellipse cx="38" cy="55" rx="3" ry="4"/><ellipse cx="79" cy="55" rx="3" ry="4"/></g><g class="pq-fox-smile" fill="none" stroke="#704733" stroke-width="3.2" stroke-linecap="round"><path d="M32 56q6-8 12 0m29 0q6-8 12 0"/></g><path class="fox-nose" d="M53 71q5-3 10 0 2 2 0 4l-3 3q-2 2-4 0l-3-3q-2-2 0-4Z"/><path d="M58 79v3q-4 5-9 1m9-1q4 5 9 1" fill="none" stroke="#704733" stroke-width="2.2" stroke-linecap="round"/></g></g></svg>`;}
  function progress(s){
-  const rank=Q.rules(s),goal=Q.isTrial(s)?rank.trial:rank.goal[s.stage],count=Q.isTrial(s)?s.trial.length:s.stars;
-  const moment=moments.get(momentKey(s));
-  return `<section class="pq-position" aria-label="五段位点亮进度"><ol class="pq-rank-lights">${Q.RANKS.map((r,i)=>{
-   const id=i+1,{count:charge,total}=rankCharge(s,id),lit=s.passed.includes(id),current=id===s.rank;
-   const cut=100-charge/total*100,before=100-(moment?.from[i]??charge)/total*100;
-   const label=r.name+'，'+(lit?'已点亮':current?`当前进度 ${charge} / ${total}`:'未点亮');
-   return `<li class="${current?'is-current':''} ${lit?'is-lit':''}" ${current?'aria-current="step"':''} data-rank="${id}" data-charge="${charge}" data-total="${total}" style="--charge-cut:${cut}%;--charge-before:${before}%"><span class="pq-emblem" role="img" aria-label="${label}"><span class="pq-emblem-rest" aria-hidden="true">${badge(id,esc)}</span><span class="pq-emblem-light" aria-hidden="true">${badge(id,esc)}</span><i class="pq-emblem-halo" aria-hidden="true"></i></span><span class="pq-emblem-name">${r.name}</span></li>`;
-  }).join('')}</ol><div class="pq-light-caption"><strong>${rank.name} · ${Q.isTrial(s)?'段位试炼':'第 '+(s.stage+1)+' 关'}</strong><span>${s.recovery?'巩固中':`${count} / ${goal}${Q.isTrial(s)?' · 答对 '+rank.pass+' 题达标':''}`}</span>${s.feedback?.event==='retry'?'<span>保留训练进度，重新试炼</span>':''}</div></section>`;
+  const rank=Q.rules(s),trial=Q.isTrial(s),goal=trial?rank.trial:rank.goal[s.stage],count=trial?s.trial.length:s.stars;
+  const charge=rankCharge(s,s.rank),moment=moments.get(momentKey(s)),before=moment?.from[s.rank-1]??charge.count;
+  let cumulative=0;const steps=[...rank.goal.map((goal,i)=>({label:String(i+1),at:(cumulative+=goal)/charge.total,done:s.stage>i||s.stage===i&&s.stars>=goal})),{label:'试炼',at:1,done:s.feedback?.event==='promotion'}];
+  const title=rank.name+' · '+(trial?'段位试炼':'第 '+(s.stage+1)+' 关'),pendingTrial=trial&&charge.count===charge.total&&s.feedback?.event!=='promotion';
+  const status=s.recovery?'巩固中':trial?`已答 ${count} / ${goal} · 答对 ${s.trial.filter(a=>a.correct).length} / ${rank.pass}`:`本关 ${count} / ${goal}`;
+  const note=s.feedback?.event==='retry'?'小关进度已保留，补练后再试一次':pendingTrial?'答对数量已达标，完成剩余试炼题后通关':s.recovery?'先弄懂这一题，再继续前进':s.rank===5&&s.round>1?'王者挑战 · 第 '+s.round+' 轮':'';
+  return `<section class="pq-position pq-journey" data-rank="${s.rank}" data-charge="${charge.count}" data-total="${charge.total}" aria-label="${rank.name}关卡进度" style="--journey-progress:${charge.count/charge.total};--journey-before:${before/charge.total}"><div class="pq-journey-heading"><strong>${title}</strong><span>${status}</span></div><div class="pq-journey-body"><div class="pq-companion">${fox(s)}</div><div class="pq-journey-rail"><div class="pq-journey-track" role="progressbar" aria-label="${rank.name}当前挑战进度" aria-valuemin="0" aria-valuemax="${charge.total}" aria-valuenow="${charge.count}" aria-valuetext="${esc(title+'，'+status+(pendingTrial?'，尚需完成试炼':''))}"><span class="pq-journey-fill"></span><span class="pq-progress-marker"><span class="pq-progress-medal">${badge(s.rank,esc)}</span><i class="pq-progress-halo"></i></span></div><ol class="pq-journey-checkpoints" aria-label="本段位小关与试炼">${steps.map((step,i)=>`<li class="${step.done?'is-done':''} ${i===s.stage?'is-current':''} ${i===steps.length-1?'is-finish':''}" style="--checkpoint:${step.at}" aria-label="${step.label==='试炼'?'段位试炼':'第 '+step.label+' 关'}${step.done?'已完成':i===s.stage?'，当前关':'，待完成'}"><span aria-hidden="true">${badge(s.rank,esc)}</span><small>${step.label==='试炼'?'试炼':'<span>第 </span>'+step.label+' 关'}</small></li>`).join('')}</ol></div></div>${note?`<p class="pq-journey-note">${note}</p>`:''}</section>`;
  }
 
  function flow(){
@@ -2605,7 +2641,10 @@ root.createPhysicsExperience=function(ctx){
   if(!f.correct)el.classList.add('pq-fx-correction');
   el.style.setProperty('--pq-fx-offset',`-${Math.round(elapsed)}ms`);el.classList.add('pq-fx-playing');
   if(f.correct)el.classList.add('pq-fx-correct');
-  if(f.qualified){el.classList.add('pq-fx-charge');if(rankCharge(s,s.rank).count>(moment.from[s.rank-1]??0))el.classList.add('pq-fx-filling');}
+  if(f.qualified||f.event==='promotion'){el.classList.add('pq-fx-charge');if(rankCharge(s,s.rank).count>(moment.from[s.rank-1]??0))el.classList.add('pq-fx-filling');}
+  if(f.event==='stage'||f.event==='promotion')el.classList.add('pq-fx-checkpoint');
+  const marker=el.querySelector('.pq-progress-marker'),track=el.querySelector('.pq-journey-track'),charge=rankCharge(s,s.rank);
+  if(marker&&track&&marker.animate&&charge.count>(moment.from[s.rank-1]??0)&&elapsed<1200){const delta=((moment.from[s.rank-1]??0)-charge.count)/charge.total*track.getBoundingClientRect().width;const move=marker.animate([{transform:`translate(calc(-50% + ${delta}px),-50%)`},{transform:'translate(-50%,-50%)'}],{duration:1000,easing:'cubic-bezier(.22,.8,.25,1)'});move.currentTime=elapsed;}
   if(f.combo>=3&&([3,5,10].includes(f.combo)||f.combo%10===0))el.classList.add('pq-fx-combo');
   for(const counter of el.querySelectorAll('[data-count-to]')){
    if(!f.correct)continue;const from=Number(counter.dataset.countFrom),to=Number(counter.dataset.countTo);
@@ -2614,8 +2653,8 @@ root.createPhysicsExperience=function(ctx){
   }
   if(f.qualified&&elapsed<400&&el.animate&&!moment.lightLaunched)requestAnimationFrame(()=>{
    if(!el.isConnected||moment.lightLaunched)return;
-   const source=el.querySelector('.pq-answer-seal,.pq-victory-seal'),target=el.querySelector('.pq-rank-lights .is-current .pq-emblem');
-   if(source&&target){const a=source.getBoundingClientRect(),b=target.getBoundingClientRect();if(a.top<innerHeight&&a.bottom>0&&b.top<innerHeight&&b.bottom>0){
+   const source=el.querySelector('.pq-answer-seal,.pq-victory-seal'),target=el.querySelector('.pq-progress-medal');
+   if(source&&target){const a=source.getBoundingClientRect(),b=target.getBoundingClientRect(),rail=el.querySelector('.pq-journey-track').getBoundingClientRect();b.x=rail.left+rail.width*charge.count/charge.total-b.width/2;if(a.top<innerHeight&&a.bottom>0&&b.top<innerHeight&&b.bottom>0){
     moment.lightLaunched=true;const star=document.createElement('span');star.className='pq-collect-light';star.setAttribute('aria-hidden','true');star.style.left=(a.left+a.width/2)+'px';star.style.top=(a.top+a.height/2)+'px';el.append(star);
     const x=b.left+b.width/2-a.left-a.width/2,y=b.top+b.height/2-a.top-a.height/2;
     const animation=star.animate([{transform:'translate(-50%,-50%) scale(.5)',opacity:0},{transform:`translate(calc(-50% + ${x*.3}px),calc(-50% + ${y*.6}px)) scale(1.2)`,opacity:1,offset:.45},{transform:`translate(calc(-50% + ${x}px),calc(-50% + ${y}px)) scale(.25)`,opacity:0}],{duration:900,easing:'cubic-bezier(.2,.6,.3,1)'});
