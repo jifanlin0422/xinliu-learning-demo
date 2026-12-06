@@ -563,37 +563,77 @@ dialog .btn,.type-choice{border:0;box-shadow:0 2px 8px #24304c13}
 
 </style>
 <style>
-/* Home: plans / recent courses and daily goal / study calendar. */
-.hd-dashboard{grid-template-columns:minmax(0,1.65fr) minmax(380px,1fr);align-items:stretch;gap:26px}
-.hd-carousel,.hd-calendar{border:0;border-radius:14px;background:var(--surface);box-shadow:var(--workspace-shadow);min-width:0}
-.hd-carousel{display:flex;flex-direction:column;overflow:clip;touch-action:pan-y}
-.hd-slides{display:grid;height:310px;flex:none;min-height:0}
-.hd-carousel .hd-slide{grid-area:1/1;height:310px;min-height:0;overflow:auto;border-radius:0;box-shadow:none;grid-template-columns:42% minmax(0,1fr);animation:hd-appear .24s ease-out}
-.hd-carousel .hd-slide[hidden]{display:none}
-.hd-slide .recent-study-art{max-height:none;padding:16px 5px 8px 16px}
-.hd-slide .recent-study-art img{width:100%;height:auto;max-height:222px;object-fit:contain}
-.hd-slide .recent-study-copy{padding:28px 28px 12px 20px}
-.workspace-shell .hd-slide .recent-study-copy h2{font-size:23px;line-height:1.55;font-weight:400}
-.hd-slide .recent-study-copy p{margin-top:12px;font-size:14px;gap:8px;line-height:1.65}
-.hd-slide .recent-study-copy .btn{margin-top:23px}
-.hd-carousel-footer{display:flex;align-items:center;justify-content:space-between;padding:6px 22px 13px;height:48px;flex-shrink:0}
-.hd-dots,.hd-carousel-controls{display:flex;align-items:center;gap:5px}
-.hd-dot{width:24px;height:26px;display:grid;place-items:center;background:transparent;border:0;padding:0;border-radius:5px}
-.hd-dot span{width:5px;height:5px;border-radius:9px;background:#d8d8d8;transition:width .2s,background .2s}
-.hd-dot[aria-pressed=true] span{width:18px;background:var(--brand-red)}
-.hd-dot:hover span{background:var(--brand-red-hover)}
-.hd-icon-button{width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:7px;background:transparent;color:#81858a;padding:0}
+/* The course shelf is primary. Supporting records occupy a quiet, fixed rail. */
+.home-workspace{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;align-items:start}
+.home-library{min-width:0}
+.workspace-shell .home-workspace .home-heading{margin:0 0 25px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:18px;min-height:44px}
+.home-title{display:flex;align-items:baseline;gap:14px;min-width:0;flex-wrap:wrap}
+.home-title small{color:var(--muted);font-size:14px;font-weight:400}
+.workspace-shell .home-create{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex-shrink:0;background:var(--surface);color:var(--ink);border:1px solid var(--line,#e1e5ec);box-shadow:none;min-height:44px}
+.workspace-shell .home-create:hover{color:var(--brand-red);border-color:var(--brand-red)}
+.home-resume{display:flex;align-items:center;gap:20px;min-height:142px;padding:22px 26px 22px 16px;background:var(--surface);border-radius:12px}
+.home-resume-cover{width:112px;height:86px;object-fit:contain;flex-shrink:0;border-radius:5px}
+.home-resume-copy{flex:1;min-width:0}
+.home-resume-label{font-size:13px;color:var(--muted);display:block;margin-bottom:7px}
+.workspace-shell .home-resume h2{font-size:21px;font-weight:400;line-height:1.45;margin:0;overflow-wrap:anywhere}
+.home-resume p{font-size:14px;line-height:1.6;color:var(--muted);margin:7px 0 0}
+.home-resume-actions{display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0}
+.home-resume-actions .text-button{font-size:13px;min-height:32px}
+.home-resume-empty{padding-left:24px}
+.home-resume-empty h2{font-size:19px}
+.workspace-shell .home-workspace .courses-section{margin-top:24px}
+.home-library-tools{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:16px}
+.home-workspace .search-field{width:230px;max-width:100%;min-height:44px;box-shadow:none;border:1px solid var(--line,#e1e5ec);background:transparent}
+.home-workspace .sort-select{min-height:44px}
+.workspace-shell .home-workspace .course-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.home-workspace .course-card{min-width:0}
+.workspace-shell .home-workspace .card-info{padding:18px}
+.home-workspace .card-info h3{min-height:48px;font-size:17px;line-height:1.55}
+.workspace-shell .home-workspace .card-bottom{margin-top:16px}
+.home-practice-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;margin-top:24px}
+.home-practice-links button{font-size:14px;min-height:44px;color:var(--muted)}
+.home-empty-library{font-size:14px;line-height:1.8;color:var(--muted);grid-column:1/-1;padding:18px 0}
+.home-study-rail{display:block;min-width:0;border-left:1px solid var(--line,#e1e5ec);padding-left:28px;margin-top:10px}
+.home-study-rail .dj-plan header,.home-study-rail .dj-today header{min-height:36px;gap:12px}
+.workspace-shell .home-study-rail h2{font-size:18px;font-weight:400;line-height:1.5;margin:0}
+.home-study-rail .text-button{font-size:13px;color:var(--muted);min-height:36px}
+.home-study-rail .text-button:hover{color:var(--brand-red)}
+.dj-plan-date{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:15px 0 0;font-size:14px}
+.dj-plan-date time{font-size:20px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.dj-plan-date span{color:var(--muted)}
+.home-study-rail .dj-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin:14px 0 6px;border-bottom:1px solid var(--line,#e1e5ec)}
+.home-study-rail .dj-week button{min-width:0;min-height:44px;padding:8px 0;border-radius:0;font-size:14px;border-bottom:2px solid transparent;color:var(--muted)}
+.home-study-rail .dj-week button.is-active{background:transparent;color:var(--brand-red);border-bottom-color:var(--brand-red);font-weight:600}
+.home-study-rail .dj-slots{min-height:0;max-height:300px;overflow-y:auto}
+.home-study-rail .dj-slots article{padding:15px 0;gap:12px;border-bottom:1px solid var(--line,#e1e5ec)}
+.home-study-rail .dj-slots article:last-child{border-bottom:0}
+.home-study-rail .dj-slots time{min-width:52px;font-size:16px;font-weight:500}
+.home-study-rail .dj-slots article>div{min-width:0}
+.home-study-rail .dj-slots article strong{font-size:14px;line-height:1.6;font-weight:500;display:block;overflow-wrap:anywhere}
+.home-study-rail .dj-slots article button{width:36px;flex-shrink:0;padding:6px}
+.home-study-rail .dj-empty{padding:12px 0 6px}
+.home-study-rail .dj-empty p{font-size:14px;color:var(--muted);margin:0 0 3px;line-height:1.7}
+.home-study-rail .dj-empty .text-button{color:var(--brand-red)}
+.home-study-rail .dj-today{background:transparent;border:0;border-top:1px solid var(--line,#e1e5ec);border-radius:0;margin-top:24px;padding:22px 0 0}
+.home-study-rail .dj-time{margin-top:14px;gap:8px}
+.home-study-rail .dj-time strong{font-size:28px;font-weight:500;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.home-study-rail .dj-time span{font-size:14px}
+.home-study-rail .dj-today progress{height:4px;margin:12px 0;background:var(--line,#e1e5ec);accent-color:var(--brand-red)}
+.home-study-rail .dj-today progress::-webkit-progress-bar{background:var(--line,#e1e5ec)}
+.home-study-rail .dj-today progress::-webkit-progress-value{background:var(--brand-red)}
+.home-study-rail .dj-today progress::-moz-progress-bar{background:var(--brand-red)}
+.home-study-rail .dj-today>p{font-size:13px;line-height:1.6;margin:0}
+.home-study-rail .dj-chest{gap:12px;margin:18px 0 6px;padding:0;min-height:54px}
+.home-study-rail .dj-chest svg{width:44px}
+.home-study-rail .dj-chest strong{font-size:14px;font-weight:500}
+.home-study-rail .dj-chest small{margin-top:4px;font-size:13px}
+.home-study-rail .dj-today footer{padding:0}
+.home-study-history{border-top:1px solid var(--line,#e1e5ec);margin-top:20px;padding-top:12px}
+.home-study-history>summary{font-size:14px;color:var(--muted);cursor:pointer;padding:12px 0;min-height:44px}
+.hd-icon-button{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:5px;background:transparent;color:var(--muted);padding:0}
 .hd-icon-button:hover:not(:disabled){background:var(--soft);color:var(--ink)}
-.hd-icon-button:disabled{opacity:.28;cursor:default}
+.hd-icon-button:disabled{opacity:.3;cursor:default}
 .hd-chevron{display:flex}.hd-chevron.is-previous{transform:rotate(180deg)}
-.hd-guide-art{position:relative;display:grid;place-items:center;isolation:isolate;min-width:0}
-.hd-guide-orbit{position:absolute;inset:17% 10%;border-radius:50%;box-shadow:0 0 0 1px #969ba415;transform:rotate(-28deg) scaleY(.7)}
-.hd-guide-tiles{display:grid;grid-template-columns:repeat(2,64px);gap:13px;transform:rotate(-9deg)}
-.hd-guide-tiles>span{height:64px;border-radius:17px;display:grid;place-items:center;box-shadow:0 5px 15px #20212405;background:#edf2f9;color:#748baa}
-.hd-guide-tiles>span:nth-child(2){background:#f7edf1;color:#a26d80;transform:translateY(9px)}
-.hd-guide-tiles>span:nth-child(3){background:#ecf3ef;color:#78978a;transform:translateY(-9px)}
-.hd-guide-tiles>span:nth-child(4){background:#f1eef7;color:#9a8bb2}
-.hd-guide-tiles svg{transform:rotate(9deg)}
 /* v11.1: one-line total, half a year of cells, details on demand. */
 .hd-calendar{--time-0:#eff1ef;--time-1:#dcebdd;--time-2:#b3d4b8;--time-3:#77ad87;--time-4:#397b52;padding:25px 27px 18px;position:relative;display:flex;flex-direction:column}
 .hd-calendar-header,.hd-calendar-heading,.hd-calendar-actions{display:flex;align-items:center}
@@ -627,56 +667,18 @@ dialog .btn,.type-choice{border:0;box-shadow:0 2px 8px #24304c13}
 .hd-time-tooltip[hidden]{display:none}.hd-time-tooltip>span{color:var(--muted);font-size:11px}.hd-time-tooltip strong{font-size:13px;font-weight:500}.hd-time-tooltip small{font-weight:400;color:var(--muted);margin-left:5px}
 .hd-time-help{font-size:12px;line-height:1.8;color:var(--muted);margin-top:10px}.hd-time-error{font-size:12px;color:var(--accent);margin-top:10px}
 [data-theme=dark] .hd-calendar{--time-0:#2c3432;--time-1:#344e3d;--time-2:#4a7255;--time-3:#6d9d78;--time-4:#a0c4a6}
-[data-theme=dark] .hd-dot span{background:#4c5158}[data-theme=dark] .hd-dot[aria-pressed=true] span{background:var(--brand-red)}
-[data-theme=dark] .hd-guide-tiles>span{background:#29394e;color:#a4bde3}[data-theme=dark] .hd-guide-tiles>span:nth-child(2){background:#432e3b;color:#d0a5b7}[data-theme=dark] .hd-guide-tiles>span:nth-child(3){background:#293c35;color:#9ec9b4}[data-theme=dark] .hd-guide-tiles>span:nth-child(4){background:#353146;color:#bbb0d5}
-@keyframes hd-appear{from{opacity:.35;transform:translateX(6px)}to{opacity:1;transform:translateX(0)}}
-@media(max-width:1100px){.hd-dashboard{grid-template-columns:minmax(0,1.3fr) minmax(340px,1fr);gap:22px}.hd-calendar{padding:23px 22px 17px}.hd-slide .recent-study-copy{padding:25px 22px 12px 12px}.workspace-shell .hd-slide .recent-study-copy h2{font-size:21px}.hd-guide-tiles{grid-template-columns:repeat(2,53px);gap:10px}.hd-guide-tiles>span{height:53px;border-radius:14px}}
-@media(max-width:850px){.hd-dashboard{grid-template-columns:1fr}.hd-carousel .hd-slide{grid-template-columns:38% minmax(0,1fr);min-height:0}.hd-slides{min-height:0}.hd-calendar{max-width:none;padding:23px 28px 17px;min-height:235px}.hd-time-cell{aspect-ratio:1;height:auto}.hd-months{font-size:12px}.hd-guide-tiles{grid-template-columns:repeat(2,64px)}.hd-guide-tiles>span{height:64px}}
-@media(max-width:580px){.hd-dashboard{gap:20px}.hd-carousel .hd-slide{grid-template-columns:33% minmax(0,1fr);min-height:236px}.hd-slide .recent-study-art{padding:12px 0 8px 8px}.hd-slide .recent-study-copy{padding:24px 20px 10px 12px}.workspace-shell .hd-slide .recent-study-copy h2{font-size:20px}.hd-slide .recent-study-copy p{font-size:13px}.hd-slide .recent-study-copy .btn{margin-top:18px}.hd-carousel-footer{padding:6px 17px 14px}.hd-guide-tiles{grid-template-columns:repeat(2,36px);gap:7px}.hd-guide-tiles>span{height:36px;border-radius:10px}.hd-guide-tiles svg{width:23px;height:23px}.hd-calendar{padding:20px 18px 15px;min-height:225px}.hd-calendar-heading{gap:9px}.workspace-shell .hd-calendar h2{font-size:16px}.hd-calendar-total{font-size:16px}.hd-calendar-actions{gap:5px}.hd-calendar-header{gap:6px}.hd-time-cell{height:auto;aspect-ratio:1}.hd-calendar-footer{gap:6px}.hd-time-legend{gap:3px}.hd-time-legend i{width:9px;height:9px}}
-@media(prefers-reduced-motion:reduce){.hd-carousel .hd-slide{animation:none}.hd-dot span,.hd-time-cell{transition:none}}
 
-@media(max-width:360px){.workspace-shell .hd-calendar h2{font-size:14px}.hd-calendar-total{font-size:14px}.hd-calendar-heading{gap:7px}.hd-calendar-actions{gap:4px}.hd-demo-badge{font-size:10px}.hd-calendar-actions .hd-icon-button{width:24px}}
-
-/* Each panel shares one quiet shell; editing and calendar scrolling stay inside it. */
-.hd-dashboard{margin-top:14px;margin-bottom:38px}
-.hd-carousel .hd-schedule{display:block;padding:23px 26px 6px}
-.hd-schedule .dj-plan{display:flex;flex-direction:column;height:100%;min-width:0}
-.hd-schedule .dj-plan header{gap:12px;flex-shrink:0}
-.hd-schedule .dj-plan h2,.hd-progress-slide .dj-today h2{font-size:19px;font-weight:400;line-height:1.5;margin:0}
-.hd-schedule .dj-plan header .text-button,.hd-progress-slide .dj-today header .text-button{font-size:12px;white-space:nowrap}
-.hd-schedule .dj-week{margin:17px 0 12px;gap:3px;flex-shrink:0}
-.hd-schedule .dj-week button{padding:8px 2px;font-size:13px;border-radius:9px}
-.hd-schedule .dj-slots{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain}
-.hd-schedule .dj-slots article{padding:11px 0;gap:14px}
-.hd-schedule .dj-slots time{font-size:18px}
-.hd-schedule .dj-slots article strong{font-size:14px}
-.hd-schedule .dj-slots article span{font-size:12px;margin-top:5px}
-.hd-schedule .dj-empty{padding:6px 0}
-.hd-schedule .dj-empty strong{font-size:15px}
-.hd-schedule .dj-empty p{font-size:13px;margin:8px 0 13px;line-height:1.6}
-.hd-schedule .dj-empty .btn{padding:9px 13px;font-size:13px;min-height:36px}
-.hd-schedule .dj-play-links{padding-top:12px;gap:20px;flex-shrink:0}
-.hd-schedule .dj-play-links .text-button{font-size:12px;gap:6px}
-.hd-carousel .hd-progress-slide{display:flex;flex-direction:column}
-.hd-progress-slide .dj-today{padding:23px 26px 8px;border:0;border-radius:0;background:transparent;display:flex;flex-direction:column;min-height:100%}
-.hd-progress-slide .dj-today header{gap:10px}
-.hd-progress-slide .dj-time{margin:15px 0 10px}
-.hd-progress-slide .dj-time strong{font-size:38px}
-.hd-progress-slide .dj-today>p{font-size:12px;line-height:1.7;margin:9px 0}
-.hd-progress-slide .dj-chest{margin:0;padding:0;gap:13px;text-align:left}
-.hd-progress-slide .dj-chest svg{width:78px;flex-shrink:0}
-.hd-progress-slide .dj-chest strong{font-size:13px}
-.hd-progress-slide .dj-chest small{font-size:11px}
-.hd-progress-slide .dj-today>footer{margin-top:auto;padding-top:12px;gap:8px;flex-wrap:wrap}
-.hd-progress-slide .dj-today>footer .text-button{font-size:12px}
-.hd-progress-slide .dj-today>footer small{font-size:10px}
-.hd-carousel .hd-calendar{padding:23px 26px 8px;background:transparent;border:0;border-radius:0;box-shadow:none}
-.hd-calendar-scroll{flex-shrink:0}
-.hd-carousel-controls .hd-icon-button{width:30px;height:30px}
-.hd-carousel-controls [data-hd=rotation]{margin-right:4px;color:var(--muted)}
-@media(max-width:1100px){.hd-carousel .hd-schedule{padding-inline:22px}.hd-progress-slide .dj-today,.hd-carousel .hd-calendar{padding-inline:22px}.hd-progress-slide .dj-today h2{font-size:17px}}
-@media(max-width:850px){.hd-dashboard{gap:20px}.hd-carousel .hd-calendar{max-width:none}.hd-calendar-plot{max-width:500px;margin-inline:auto}}
-@media(max-width:580px){.hd-dashboard{margin-top:8px;margin-bottom:28px}.hd-carousel .hd-schedule{padding:20px 19px 6px}.hd-progress-slide .dj-today,.hd-carousel .hd-calendar{padding:20px 19px 8px}.hd-schedule .dj-plan h2{font-size:19px}.hd-schedule .dj-play-links{gap:14px}.hd-schedule .dj-play-links .text-button{font-size:11px}.hd-carousel-footer{padding-inline:17px}.hd-dot{width:22px}.hd-dots{gap:2px}.hd-carousel-controls{gap:2px}}
+/* Calendar remains available on demand, without its former carousel container. */
+.home-study-rail .hd-calendar{padding:10px 0 0;border:0;background:transparent;box-shadow:none;border-radius:0;min-height:0;gap:18px}
+.home-study-rail .hd-calendar h2{font-size:15px}
+.home-study-rail .hd-calendar-total{font-size:15px}
+.home-study-rail .hd-calendar-heading{gap:8px}
+.home-workspace :is(button,summary,select,input):focus-visible{outline:2px solid var(--brand-red);outline-offset:3px}
+[data-theme=dark] .home-study-rail .dj-week button.is-active{background:transparent;color:var(--brand-red)}
+[data-theme=dark] .home-resume-cover{filter:brightness(.78)}
+@media(max-width:1180px){.home-workspace{grid-template-columns:minmax(0,1fr) 260px;gap:28px}.home-study-rail{padding-left:24px}.workspace-shell .home-workspace .course-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.home-resume{gap:14px;padding:20px}.home-resume-cover{width:76px;height:70px}.workspace-shell .home-resume h2{font-size:19px}}
+@media(max-width:900px){.home-workspace{grid-template-columns:1fr}.home-study-rail{border-left:0;border-top:1px solid var(--line,#e1e5ec);padding:26px 0 0;margin-top:0;display:grid;grid-template-columns:1fr 1fr;gap:22px 32px}.home-study-rail .dj-today{border:0;margin:0;padding:0}.home-study-history{grid-column:1/-1;margin-top:0}.home-study-rail .hd-calendar{max-width:520px}.home-resume-cover{width:112px;height:82px}}
+@media(max-width:580px){.workspace-shell .home-workspace .home-heading{gap:12px;margin-bottom:20px}.home-title{gap:4px;flex-direction:column;align-items:flex-start}.home-title small{font-size:13px}.workspace-shell .home-create{padding:10px 12px}.home-resume{padding:20px;flex-wrap:wrap;gap:14px}.home-resume-cover{display:none}.home-resume-copy{flex-basis:100%}.workspace-shell .home-resume h2{font-size:20px}.home-resume-actions{width:100%;flex-direction:row;justify-content:space-between;gap:10px}.home-resume-actions .text-button{font-size:13px}.home-library-tools{gap:12px;margin-bottom:18px}.home-workspace .search-field{width:100%;flex:1;min-width:0}.workspace-shell .home-workspace .course-grid{grid-template-columns:1fr;gap:18px}.home-workspace .card-info h3{min-height:0}.home-study-rail{display:block}.home-study-rail .dj-today{border-top:1px solid var(--line,#e1e5ec);margin-top:22px;padding-top:22px}.home-study-history{margin-top:20px}.home-practice-links{gap:6px 20px;margin-top:18px}}
 
 </style>
 <style>
@@ -2851,41 +2853,24 @@ if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Stud
 
 </script>
 <script>
-/* Two independent home carousels: learning plans and personal progress. */
+/* Stable course actions and a quiet sidebar; calendar records stay unchanged. */
 (function(){
 'use strict';
 window.createHomeDashboard=function(ctx){
- const {esc,icon,coverSource,resumeTarget,topics,modes,tracker}=ctx,T=window.StudyTime,WEEKS=26;
- let selected=null,slides=[],offset=0,demo=false,root=null,calendarModel=null,record=null,days={},abort=null,swipe=null,pinned=null,ignoreClickUntil=0;
- const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
- const progressSlides=[{key:'today',label:'今日目标与宝箱'},{key:'calendar',label:'学习时长'}];
- let progressSelected='today';
- const paused={learning:reducedMotion.matches,progress:reducedMotion.matches};
- const lastAdvance={learning:0,progress:0};
- const deckSlides=deck=>deck==='learning'?slides:progressSlides;
- const deckSelected=deck=>deck==='learning'?selected:progressSelected;
- const rotationIcon=stopped=>stopped?'<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m7 4 9 6-9 6Z" fill="currentColor"/></svg>':'<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M6 4v12m8-12v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+ const {esc,icon,coverSource,flowTarget,tracker}=ctx,T=window.StudyTime,WEEKS=26;
+ let offset=0,demo=false,root=null,calendarModel=null,record=null,days={},abort=null,pinned=null;
  const chevron=direction=>`<span class="hd-chevron ${direction==='previous'?'is-previous':''}" aria-hidden="true">${icon('chevron',16)}</span>`;
- function courseSlide(c,index){
-  const recommendation=ctx.recommendation?.(c),target=resumeTarget(c),visited=Math.max(c.opened||0,c.lastStudy?.at||0)>1000000000000;
-  return `<article class="recent-study-card hd-slide" id="hd-slide-${index}" role="group" aria-roledescription="卡片" aria-label="${esc(c.name)}" ${slides[index].key===selected?'':'hidden'}><div class="recent-study-art"><img src="${coverSource(c)}" alt="" width="960" height="640"></div><div class="recent-study-copy"><span class="home-kicker">${recommendation?esc(recommendation.kicker):target?'最近在学':visited?'最近打开':'从这里开始'}</span><h2>${esc(c.name)}</h2><p>${recommendation?esc(recommendation.detail):target?`${esc(target.topic.name)}<span class="recent-mode">${esc(modes.find(m=>m[0]===target.mode)?.[1]||'学习')}</span>`:topics(c).length?`${topics(c).length} 个知识点${c.sample?' · 示例课程':''}`:'添加教材，开启这门课。'}</p>${recommendation?recommendation.button:`<button class="btn btn-primary" data-action="resume-course" data-id="${esc(c.id)}">${target?'继续学习':visited?'继续课程':'打开课程'}</button>`}</div></article>`;
+ function resume(courses){
+  const candidates=courses.filter(c=>!c.journeyManaged&&flowTarget(c));
+  const activity=c=>Math.max(c.lastStudy?.at||0,...c.sections.flatMap(s=>s.topics).map(t=>t.learning?.physicsQuest?.attempts?.at(-1)?.at||t.learning?.adaptive?.flow?.attempts?.at(-1)?.at||0));
+  const c=candidates.sort((a,b)=>activity(b)-activity(a)||Number(!!a.sample)-Number(!!b.sample)||Number(!!b.physicsQuest)-Number(!!a.physicsQuest)||(b.opened||0)-(a.opened||0))[0];
+  if(!c){const pending=courses.find(c=>!c.sample);return `<section class="home-resume home-resume-empty" aria-label="下一步学习"><div class="home-resume-copy"><h2>${pending?esc(pending.name):'开始自己的第一门课程'}</h2><p>${pending?'这门课暂未具备可直接练习的内容，先查看课程资源。':'创建课程加入自己的教材，也可以先体验示例课程。'}</p></div><button class="btn" data-action="${pending?'open':'guide'}" ${pending?`data-id="${esc(pending.id)}"`:''}>${pending?'查看课程':'体验示例'}</button></section>`;}
+  const topic=flowTarget(c),m=ctx.learningState(c),hasActivity=!!activity(c),r=m.recommendation;
+  const exploration=['resume_diagnostic','start_diagnostic'].includes(r.action)?`<button class="text-button" data-action="v02-next" data-course="${esc(c.id)}">${r.action==='resume_diagnostic'?'继续物语':'先做物语诊断'}</button>`:'';
+  return `<section class="home-resume" aria-label="继续学习" data-course="${esc(c.id)}" data-revision="${m.profileRevision}"><img class="home-resume-cover" src="${coverSource(c)}" width="144" height="96" alt=""><div class="home-resume-copy"><span class="home-resume-label">${hasActivity?'接着上次练习':c.sample?'从示例开始体验':'开始练习'}</span><h2>${esc(c.name)}</h2><p>${esc(topic.name)}</p></div><div class="home-resume-actions"><button class="btn btn-primary" data-action="course-flow" data-id="${esc(c.id)}">${hasActivity?'继续心流':'开始心流'}</button>${exploration}</div></section>`;
  }
- function guideSlide(index){
-  return `<article class="recent-study-card hd-slide hd-guide-slide" id="hd-slide-${index}" role="group" aria-roledescription="卡片" aria-label="新手导引" ${selected==='guide'?'':'hidden'}><div class="hd-guide-art" aria-hidden="true"><span class="hd-guide-orbit"></span><div class="hd-guide-tiles">${['book','practice','flow','cards'].map(n=>`<span>${icon(n,32)}</span>`).join('')}</div></div><div class="recent-study-copy"><span class="home-kicker">从第一节课开始</span><h2>新手导引</h2><p>试一节课，熟悉四种学习方式。</p><button class="btn btn-primary" data-action="guide">开始体验</button></div></article>`;
- }
- function makeSlides(courses){
-  const ordered=[...courses].sort((a,b)=>Number(!!resumeTarget(b))-Number(!!resumeTarget(a))||Math.max(b.lastStudy?.at||0,b.opened||0)-Math.max(a.lastStudy?.at||0,a.opened||0)).slice(0,5).map(c=>({key:c.id,label:c.name,course:c}));
-  const guide={key:'guide',label:'新手导引'};return [{key:'schedule',label:'课程表'},...ordered,guide];
- }
- function carousel(deck,label,content){
-  const items=deckSlides(deck),key=deckSelected(deck);
-  return `<div class="hd-carousel hd-${deck}" data-deck="${deck}" role="region" aria-roledescription="轮播" aria-label="${label}"><div class="hd-slides">${content}</div><footer class="hd-carousel-footer"><div class="hd-dots" role="group" aria-label="选择${label}卡片">${items.map((s,i)=>`<button type="button" class="hd-dot" data-hd="slide" data-index="${i}" aria-controls="${deck==='learning'?'hd-slide':'hd-progress'}-${i}" aria-label="切换到${esc(s.label)}" aria-pressed="${s.key===key}"><span></span></button>`).join('')}</div><span class="sr-only hd-slide-status" aria-live="polite" aria-atomic="true"></span><div class="hd-carousel-controls"><button type="button" class="hd-icon-button" data-hd="rotation" aria-label="${paused[deck]?'播放':'暂停'}自动轮播" title="${paused[deck]?'播放':'暂停'}自动轮播">${rotationIcon(paused[deck])}</button><button type="button" class="hd-icon-button" data-hd="previous" aria-label="上一张卡片">${chevron('previous')}</button><button type="button" class="hd-icon-button" data-hd="next" aria-label="下一张卡片">${chevron('next')}</button></div></footer></div>`;
- }
- function render(courses){
-  slides=makeSlides(courses);if(!slides.some(s=>s.key===selected))selected=slides[0].key;
-  const learning=slides.map((s,i)=>s.course?courseSlide(s.course,i):s.key==='guide'?guideSlide(i):`<article class="hd-slide hd-schedule" id="hd-slide-${i}" role="group" aria-roledescription="卡片" aria-label="课程表" ${selected==='schedule'?'':'hidden'}>${ctx.plan()}</article>`).join('');
-  const progress=progressSlides.map((s,i)=>`<article class="hd-slide hd-progress-slide ${s.key==='calendar'?'hd-calendar':''}" id="hd-progress-${i}" role="group" aria-roledescription="卡片" aria-label="${s.label}" ${progressSelected===s.key?'':'hidden'}>${s.key==='today'?ctx.today():renderCalendar()}</article>`).join('');
-  return `<section class="home-highlights hd-dashboard" aria-label="学习概览">${carousel('learning','课程表与最近课程',learning)}${carousel('progress','今日目标与学习时长',progress)}</section>`;
+ function render(){
+  return `<aside class="home-study-rail hd-dashboard" aria-label="课表与学习记录">${ctx.plan()}${ctx.today()}<details class="home-study-history"><summary>查看学习记录</summary><section class="hd-calendar" aria-label="历史学习时长">${renderCalendar()}</section></details></aside>`;
  }
  function renderCalendar(){
   record=tracker.snapshot();calendarModel=T.calendar(new Date(),offset,WEEKS);days=demo?T.demoDays(calendarModel.cells):record.days;
@@ -2902,21 +2887,6 @@ window.createHomeDashboard=function(ctx){
   <div class="hd-calendar-scroll"><div class="hd-calendar-plot" style="--calendar-weeks:${WEEKS}" aria-label="${dateRange}"><div class="hd-months" aria-hidden="true">${calendarModel.months.filter(m=>m.week<WEEKS-1).map(m=>`<span style="grid-column:${m.week+1}/span ${Math.min(3,WEEKS-m.week)}">${m.label}</span>`).join('')}</div><div class="hd-time-grid" role="group" aria-label="每日学习时长，使用方向键浏览">${calendarModel.cells.map((c,i)=>{const ms=days[c.key]||0,unknown=!demo&&(!record.startedAt||c.key<T.dateKey(record.startedAt)),text=c.future?'尚未到来':unknown?'尚未记录':ms?T.duration(ms):'未学习';return `<button class="hd-time-cell hd-level-${T.level(ms)} ${c.today?'is-today':''} ${c.future?'is-future':''}" data-hd="day" data-index="${i}" data-date="${c.key}" data-duration="${text}" data-level="${T.level(ms)}" aria-label="${c.key}，${text}${demo?'，示例数据':''}" ${c.future?'disabled':''} tabindex="${i===focusIndex?'0':'-1'}"></button>`;}).join('')}</div></div></div>
   <footer class="hd-calendar-footer"><div class="hd-calendar-period"><button class="hd-icon-button" data-hd="older" aria-label="查看前26周" title="查看前半年">${chevron('previous')}</button><button class="hd-icon-button" data-hd="newer" aria-label="查看后26周" title="查看后半年" ${offset===0?'disabled':''}>${chevron('next')}</button></div><div class="hd-time-legend" role="img" title="颜色越深，学习时间越长" aria-label="颜色由浅至深：无记录、不足15分钟、15至30分钟、30至60分钟、60分钟以上">${[0,1,2,3,4].map(i=>`<i class="hd-level-${i}" aria-hidden="true"></i>`).join('')}</div></footer><div class="hd-time-tooltip" id="hd-time-tooltip" role="tooltip" hidden></div><p class="hd-time-help" hidden>${help}</p>${record.failed&&!demo?'<p class="hd-time-error" role="status">记录暂未保存，请检查浏览器存储空间。</p>':''}`;
  }
- function setPaused(deck,value){
-  paused[deck]=value;lastAdvance[deck]=Date.now();
-  const b=root?.querySelector(`[data-deck="${deck}"] [data-hd="rotation"]`);
-  if(b){b.innerHTML=rotationIcon(value);b.setAttribute('aria-label',`${value?'播放':'暂停'}自动轮播`);b.title=b.getAttribute('aria-label');}
- }
- function select(deck,index,announce=true){
-  if(!root)return;const items=deckSlides(deck);index=(index+items.length)%items.length;
-  if(deck==='learning')selected=items[index].key;else{hideTooltip();closeOptions();progressSelected=items[index].key;}
-  const el=root.querySelector(`[data-deck="${deck}"]`);
-  el.querySelectorAll('.hd-slide').forEach((slide,i)=>{slide.hidden=i!==index;});
-  el.querySelectorAll('.hd-dot').forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===index)));
-  el.querySelector('.hd-slide-status').textContent=announce?items[index].label:'';
-  if(announce)setPaused(deck,true);else lastAdvance[deck]=Date.now();
-  if(deck==='progress'&&progressSelected==='calendar')alignCalendar();
- }
  function hideTooltip(){pinned=null;const tooltip=root?.querySelector('.hd-time-tooltip');if(tooltip)tooltip.hidden=true;root?.querySelectorAll('[aria-describedby="hd-time-tooltip"]').forEach(el=>el.removeAttribute('aria-describedby'));}
  function showTooltip(cell){
   if(!cell||cell.disabled)return;const tooltip=root.querySelector('.hd-time-tooltip'),date=new Date(`${cell.dataset.date}T12:00:00`);
@@ -2928,16 +2898,10 @@ window.createHomeDashboard=function(ctx){
  function closeOptions(){const menu=root?.querySelector('.hd-calendar-menu');if(menu)menu.hidden=true;root?.querySelector('[data-hd="options"]')?.setAttribute('aria-expanded','false');}
  function refreshCalendar(focusAction){if(!root)return;hideTooltip();root.querySelector('.hd-calendar').innerHTML=renderCalendar();alignCalendar();if(focusAction)root.querySelector(`[data-hd="${focusAction}"]`)?.focus();}
  function attach(){
-  abort?.abort();abort=new AbortController();root=document.querySelector('.hd-dashboard');if(!root)return;alignCalendar();
+  abort?.abort();abort=new AbortController();root=document.querySelector('.hd-dashboard');if(!root)return;
   const listen=(el,type,fn,options={})=>el.addEventListener(type,fn,{...options,signal:abort.signal});
-  listen(root,'click',event=>{if(Date.now()<ignoreClickUntil){event.preventDefault();event.stopPropagation();return;}const card=event.target.closest('[data-deck]'),deck=card?.dataset.deck,b=event.target.closest('[data-hd]');
-   if(!b){if(deck)setPaused(deck,true);return;}event.stopPropagation();
-   const index=deckSlides(deck).findIndex(s=>s.key===deckSelected(deck));
+  listen(root,'click',event=>{const b=event.target.closest('[data-hd]');if(!b)return;event.stopPropagation();
    switch(b.dataset.hd){
-   case 'slide':select(deck,Number(b.dataset.index));break;
-   case 'previous':select(deck,index-1);break;
-   case 'next':select(deck,index+1);break;
-   case 'rotation':setPaused(deck,!paused[deck]);break;
    case 'options':{const menu=root.querySelector('.hd-calendar-menu');menu.hidden=!menu.hidden;b.setAttribute('aria-expanded',String(!menu.hidden));break;}
    case 'demo':demo=!demo;refreshCalendar('options');break;
    case 'older':offset++;refreshCalendar('older');break;
@@ -2945,43 +2909,24 @@ window.createHomeDashboard=function(ctx){
    case 'help':{closeOptions();const p=root.querySelector('.hd-time-help');p.hidden=!p.hidden;root.querySelector('[data-hd="options"]').focus();break;}
    case 'day':if(pinned===b.dataset.date)hideTooltip();else{hideTooltip();pinned=b.dataset.date;showTooltip(b);}break;
   }});
+  listen(root.querySelector('.home-study-history'),'toggle',()=>{hideTooltip();alignCalendar();});
   listen(root,'pointerover',event=>{const cell=event.target.closest('.hd-time-cell');if(cell&&!pinned)showTooltip(cell);});
   listen(root,'pointerout',event=>{if(event.target.closest('.hd-time-cell')&&!pinned)hideTooltip();});
-  listen(root,'focusin',event=>{const card=event.target.closest('[data-deck]');if(card&&!event.target.closest('[data-hd="rotation"]'))setPaused(card.dataset.deck,true);const cell=event.target.closest('.hd-time-cell');if(cell){hideTooltip();showTooltip(cell);}});
+  listen(root,'focusin',event=>{const cell=event.target.closest('.hd-time-cell');if(cell){hideTooltip();showTooltip(cell);}});
   listen(root,'focusout',event=>{if(event.target.closest('.hd-time-cell'))hideTooltip();if(event.target.closest('.hd-calendar-header')&&!event.relatedTarget?.closest('.hd-calendar-header'))closeOptions();});
   listen(root,'keydown',event=>{
    if(event.key==='Escape'){hideTooltip();const open=!root.querySelector('.hd-calendar-menu').hidden;closeOptions();if(open)root.querySelector('[data-hd="options"]').focus();return;}
-   const cell=event.target.closest('.hd-time-cell');
-   if(cell){let index=Number(cell.dataset.index),next=index;if(event.key==='ArrowLeft')next-=7;else if(event.key==='ArrowRight')next+=7;else if(event.key==='ArrowUp')next--;else if(event.key==='ArrowDown')next++;else if(event.key==='Home')next=0;else if(event.key==='End')next=calendarModel.cells.findLastIndex(c=>!c.future);else return;event.preventDefault();const target=root.querySelector(`.hd-time-cell[data-index="${Math.max(0,Math.min(calendarModel.cells.findLastIndex(c=>!c.future),next))}"]`);cell.tabIndex=-1;target.tabIndex=0;target.focus();return;}
-   if(event.target.closest('.hd-carousel-footer')&&['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();const deck=event.target.closest('[data-deck]').dataset.deck;select(deck,deckSlides(deck).findIndex(s=>s.key===deckSelected(deck))+(event.key==='ArrowLeft'?-1:1));}
+   const cell=event.target.closest('.hd-time-cell');if(!cell)return;
+   let index=Number(cell.dataset.index),next=index;if(event.key==='ArrowLeft')next-=7;else if(event.key==='ArrowRight')next+=7;else if(event.key==='ArrowUp')next--;else if(event.key==='ArrowDown')next++;else if(event.key==='Home')next=0;else if(event.key==='End')next=calendarModel.cells.findLastIndex(c=>!c.future);else return;
+   event.preventDefault();const target=root.querySelector(`.hd-time-cell[data-index="${Math.max(0,Math.min(calendarModel.cells.findLastIndex(c=>!c.future),next))}"]`);cell.tabIndex=-1;target.tabIndex=0;target.focus();
   });
-  root.querySelectorAll('[data-deck]').forEach(carousel=>{
-   const deck=carousel.dataset.deck;
-   lastAdvance[deck]=Date.now();
-   listen(carousel,'pointerenter',()=>{lastAdvance[deck]=Date.now();});
-   listen(carousel,'pointerleave',()=>{lastAdvance[deck]=Date.now();});
-   listen(carousel,'pointerdown',event=>{swipe=event.pointerType==='touch'&&!event.target.closest('.hd-calendar-scroll')?{deck,x:event.clientX,y:event.clientY}:null;});
-   listen(carousel,'pointerup',event=>{if(!swipe||swipe.deck!==deck)return;const dx=event.clientX-swipe.x,dy=event.clientY-swipe.y;swipe=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5){ignoreClickUntil=Date.now()+350;select(deck,deckSlides(deck).findIndex(s=>s.key===deckSelected(deck))+(dx<0?1:-1));}});
-   listen(carousel,'pointercancel',()=>{swipe=null;});
-  });
-  // Never advance under the reader's pointer, keyboard focus, or an open editor.
-  const rotation=setInterval(()=>{
-   root.querySelectorAll('[data-deck]').forEach(card=>{
-    const deck=card.dataset.deck,active=document.activeElement,rect=card.getBoundingClientRect();
-    const focused=card.contains(active)&&!active?.matches('[data-hd="rotation"]');
-    if(paused[deck]||document.hidden||!document.hasFocus()||document.querySelector('dialog[open]')||card.matches(':hover')||focused||rect.bottom<0||rect.top>innerHeight){lastAdvance[deck]=Date.now();return;}
-    if(Date.now()-lastAdvance[deck]>=8000)select(deck,deckSlides(deck).findIndex(s=>s.key===deckSelected(deck))+1,false);
-   });
-  },500);
-  listen(reducedMotion,'change',event=>{if(event.matches){setPaused('learning',true);setPaused('progress',true);}});
-  abort.signal.addEventListener('abort',()=>clearInterval(rotation),{once:true});
   listen(window,'scroll',hideTooltip,{passive:true,capture:true});listen(window,'resize',()=>{hideTooltip();alignCalendar();});
   listen(document,'pointerdown',event=>{if(!event.target.closest('.hd-time-cell'))hideTooltip();if(!event.target.closest('.hd-calendar-header'))closeOptions();});
   listen(window,'storage',event=>{if(event.key===T.KEY&&!demo)refreshCalendar();});
   const rollover=setInterval(()=>{if(T.dateKey(new Date())!==T.dateKey(calendarModel.today))refreshCalendar();},60000);
   abort.signal.addEventListener('abort',()=>clearInterval(rollover),{once:true});
  }
- return {render,attach,reset(){selected=null;progressSelected='today';}};
+ return {render,resume,attach,reset(){offset=0;demo=false;}};
 };
 })();
 
@@ -2997,8 +2942,9 @@ root.createDailyView=function(ctx){
  const chestArt=`<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="60" cy="89" rx="42" ry="5" fill="currentColor" opacity=".06"/><path d="M21 47q0-27 25-27h28q25 0 25 27v30q0 9-9 9H30q-9 0-9-9Z" fill="#940019"/><path d="M21 48h78M42 22v62m36-62v62" stroke="#e2aa56" stroke-width="8"/><rect x="49" y="44" width="22" height="23" rx="5" fill="#e2aa56"/><path d="m60 47 3 6 6 3-6 3-3 6-3-6-6-3 6-3Z" fill="#fff0d1"/></svg>`;
  function stats(){const s=D.load(),key=D.day(Date.now()),ms=tracker.snapshot().days[key]||0;return {s,key,ms,done:s.events.filter(e=>e.day===key).length};}
  function panels(){
-  const {s,key,ms,done}=stats(),courses=getCourses(),slots=s.schedule.filter(x=>x.day===weekday),today=(new Date().getDay()+6)%7,open=!!s.chests[key];
-  return {plan:`<div class="dj-plan"><header><h2>我的课程表</h2>${button('schedule','编辑课程表')}</header><div class="dj-week" role="group" aria-label="选择星期">${names.map((n,i)=>button('day',`${n}${i===today?'<i aria-hidden="true"></i>':''}`,`data-day="${i}" aria-pressed="${weekday===i}"`,weekday===i?'is-active':'')).join('')}</div><div class="dj-slots">${slots.length?slots.map(x=>{const c=courses.find(c=>c.id===x.course);return `<article><time>${esc(x.time)}<small>${x.minutes} 分钟</small></time><div><strong>${esc(c?.name||'课程已移除')}</strong><span>${c?'选择此时段的课程，查看下一步学习':'请在课程表中更换课程'}</span></div>${c?button('start',icon('play',18),`data-course="${esc(c.id)}" aria-label="学习${esc(c.name)}"`):''}</article>`;}).join(''):`<div class="dj-empty">${ctx.guidance?ctx.guidance():''}</div>`}</div>${slots.length&&ctx.guidance?ctx.guidance():''}<div class="dj-play-links">${button('endless',icon('flow',18)+'无限练习')}${button('battle',icon('spark',18)+'模拟对战')}<button class="text-button" data-action="community">${icon('users',18)}学习社群</button></div></div>`,today:`<div class="dj-today"><header><h2>今天，为自己积累</h2>${button('goal','调整目标')}</header><div class="dj-time"><strong>${Math.floor(ms/60000)}</strong><span>/ ${s.goal} 分钟</span></div><progress max="${s.goal*60000}" value="${Math.min(ms,s.goal*60000)}" aria-label="今日学习时间"></progress><p>${ms>=s.goal*60000?'今天的时间目标完成了，休息一下也很好。':ms?'你已经开始了。今天不用赶，走稳这一小步。':'从一题开始，给好奇心一点时间。'}</p><button class="dj-chest ${done>=5&&!open?'is-ready':''}" data-action="dj-chest" aria-label="${open?'查看今天的宝箱奖励':done>=5?'打开今日宝箱':'查看宝箱条件'}">${chestArt}<span><strong>${open?'今天的宝箱已收藏':done>=5?'宝箱准备好了':'一份小小的期待'}</strong><small>${open?`${esc(s.chests[key].card)} · 10 星光`:`完成 5 道物理练习 ${Math.min(5,done)} / 5`}</small></span></button><footer>${button('collection','我的收藏 · '+s.stars+' 星光')}<small>只记录真实学习时间</small></footer></div>`};
+  const {s,key,ms,done}=stats(),courses=getCourses(),today=(new Date().getDay()+6)%7,open=!!s.chests[key];
+  const date=new Date();date.setDate(date.getDate()+weekday-today);const slots=s.schedule.filter(x=>x.day===weekday).sort((a,b)=>a.time.localeCompare(b.time));
+  return {plan:`<section class="dj-plan"><header><h2>课程表</h2>${button('schedule','编辑',`aria-label="编辑课程表"`)}</header><p class="dj-plan-date"><time datetime="${D.day(date)}">${date.getMonth()+1}月${date.getDate()}日</time><span>${names[weekday]}${weekday===today?' · 今天':''}</span></p><div class="dj-week" role="group" aria-label="选择星期">${names.map((n,i)=>button('day',n.slice(1),`data-day="${i}" aria-label="${n}${i===today?'，今天':''}" aria-pressed="${weekday===i}"`,weekday===i?'is-active':'')).join('')}</div><div class="dj-slots">${slots.length?slots.map(x=>{const c=courses.find(c=>c.id===x.course);return `<article><time>${esc(x.time)}<small>${x.minutes} 分钟</small></time><div><strong>${esc(c?.name||'课程已移除')}</strong>${!c?'<span>请编辑安排，更换课程</span>':''}</div>${c?button('start',icon('play',16),`data-course="${esc(c.id)}" aria-label="学习${esc(c.name)}"`):''}</article>`;}).join(''):`<div class="dj-empty"><p>${weekday===today?'今天':'这一天'}没有学习安排</p>${button('add','添加时段')}</div>`}</div></section>`,today:`<section class="dj-today"><header><h2>今日学习</h2>${button('goal','调整目标')}</header><div class="dj-time"><strong>${Math.floor(ms/60000)}</strong><span>/ ${s.goal} 分钟</span></div><progress max="${s.goal*60000}" value="${Math.min(ms,s.goal*60000)}" aria-label="今日学习时间"></progress><p>${ms>=s.goal*60000?'今日目标已完成':ms?'记录学习页的前台活动时间':'开始学习后自动记录'}</p><button class="dj-chest ${done>=5&&!open?'is-ready':''}" data-action="dj-chest" aria-label="${open?'查看今天的宝箱奖励':done>=5?'打开今日宝箱':'查看宝箱条件'}">${chestArt}<span><strong>${open?'今日宝箱已领取':done>=5?'领取今日宝箱':'今日宝箱'}</strong><small>${open?`${esc(s.chests[key].card)} · 10 星光`:`物理练习 ${Math.min(5,done)} / 5`}</small></span></button><footer>${button('collection','我的收藏 · '+s.stars+' 星光')}</footer></section>`};
  }
  function editor(item){
   const s=D.load(),courses=getCourses();if(!courses.length){toast('请先添加一门课程。');return;}
@@ -3612,13 +3558,14 @@ function quickFlowTopic(c){
  return resumeTarget(c)?.topic||(c.route||[]).map(id=>all.find(t=>t.id===id)).find(Boolean)||all[0]||null;
 }
 function card(c){const count=type=>c.materials.filter(m=>m.type===type).length,quickTopic=quickFlowTopic(c),recommendation=v02.model(c).recommendation;return `<article class="course-card ${quickTopic?'has-quick-start':''}"><button class="course-open" data-action="open" data-id="${esc(c.id)}" aria-label="打开课程 ${esc(c.name)}"><div class="course-cover tone-${esc(c.tone||'blue')}"><img src="${window.STUDIO_COVER_ASSETS?.[courseCover(c)]||`assets/course-${courseCover(c)}.webp`}" alt="" width="960" height="640" decoding="async"></div><div class="card-info"><h3 title="${esc(c.name)}">${esc(c.name)}</h3>${v02.cardState(c)}<div class="card-tags">${c.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="card-bottom"><span class="material-count" aria-label="${count('textbook')} 份教材，${count('exercise')} 份习题">${icon('book',15)}${count('textbook')}<i></i>${icon('practice',15)}${count('exercise')}</span>${c.sample?'<span class="sample-tag">示例</span>':''}</div></div></button>${quickTopic?`<div class="course-quick-layer"><button class="course-quick-start" data-action="v02-next" data-course="${esc(c.id)}" aria-label="${esc(c.name)}：${esc(recommendation.label)}" title="${esc(recommendation.label)}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5v14l11-7Z" fill="currentColor"/></svg></button></div>`:''}<button class="menu-trigger" data-action="menu" data-id="${esc(c.id)}" aria-label="管理课程 ${esc(c.name)}" aria-expanded="${state.menu===c.id}">${icon('more',18)}</button>${state.menu===c.id?`<div class="card-menu"><button data-action="edit" data-id="${esc(c.id)}">${icon('edit',16)}编辑课程</button><button class="danger" data-action="delete" data-id="${esc(c.id)}">${icon('trash',16)}移除课程</button></div>`:''}</article>`;}
-function grid(){const list=data.courses.filter(c=>v02.authorized(c)).filter(c=>`${c.name} ${c.tags.join(' ')}`.toLowerCase().includes(state.query.toLowerCase())).sort((a,b)=>state.sort==='name'?a.name.localeCompare(b.name,'zh'):state.sort==='newest'?b.created-a.created:b.opened-a.opened);return list.map(card).join('')+(!list.length&&state.query?`<div class="empty-state">${icon('search',26)}<p>没有找到课程</p><button class="btn" data-action="clear-search">清除搜索</button></div>`:`<button class="add-card" data-action="create"><span class="add-icon">${icon('plus',27)}</span><strong>创建课程</strong></button>`);}
+function grid(){const list=data.courses.filter(c=>v02.authorized(c)).filter(c=>`${c.name} ${c.tags.join(' ')}`.toLowerCase().includes(state.query.toLowerCase())).sort((a,b)=>state.sort==='name'?a.name.localeCompare(b.name,'zh'):state.sort==='newest'?b.created-a.created:b.opened-a.opened);return list.length?list.map(card).join(''):state.query?`<div class="empty-state">${icon('search',26)}<p>没有找到课程</p><button class="btn" data-action="clear-search">清除搜索</button></div>`:`<p class="home-empty-library">课程会保存在这里，随时回来继续学习。</p>`;}
 function resumeTarget(c){const saved=c?.lastStudy;if(!saved||!lessonModes.some(m=>m[0]===saved.mode))return null;const topic=topics(c).find(t=>t.id===saved.topicId);return topic?{topic,mode:saved.mode}:null;}
 function recentCourse(){const studied=data.courses.filter(c=>resumeTarget(c));return studied.length?studied.sort((a,b)=>(b.lastStudy.at||0)-(a.lastStudy.at||0))[0]:[...data.courses].sort((a,b)=>(b.opened||0)-(a.opened||0))[0]||null;}
 function coverSource(c){const name=courseCover(c);return window.STUDIO_COVER_ASSETS?.[name]||`assets/course-${name}.webp`;}
 function guideMarks(){return `<div class="guide-marks" aria-hidden="true">${['book','practice','flow','cards'].map(n=>`<span>${icon(n,22)}</span>`).join('')}</div>`;}
 function homeHighlights(){return homeDashboard.render(data.courses.filter(c=>v02.authorized(c)));}
-function home(){return `${homeHighlights()}<section class="courses-section"><div class="section-heading home-heading"><h1>我的课程 <small>${v02.courseCount()}</small></h1><div class="section-tools"><label class="search-field">${icon('search',16)}<input type="search" id="course-search" value="${esc(state.query)}" placeholder="搜索课程" aria-label="搜索课程"></label><select id="sort" class="sort-select" aria-label="课程排序"><option value="recent" ${state.sort==='recent'?'selected':''}>最近打开</option><option value="newest" ${state.sort==='newest'?'selected':''}>最近创建</option><option value="name" ${state.sort==='name'?'selected':''}>名称排序</option></select></div></div><div class="course-grid" id="course-grid">${grid()}</div></section>`;}
+function home(){const courses=data.courses.filter(c=>v02.authorized(c));return `<div class="home-workspace"><div class="home-library"><header class="section-heading home-heading"><div class="home-title"><h1>我的课程</h1><small>${v02.courseCount()}</small></div><button class="btn home-create" data-action="create">${icon('plus',16)}创建课程</button></header>${homeDashboard.resume(courses)}<section class="courses-section" aria-label="课程书架"><div class="section-tools home-library-tools"><label class="search-field">${icon('search',16)}<input type="search" id="course-search" value="${esc(state.query)}" placeholder="搜索课程" aria-label="搜索课程"></label><select id="sort" class="sort-select" aria-label="课程排序"><option value="recent" ${state.sort==='recent'?'selected':''}>最近打开</option><option value="newest" ${state.sort==='newest'?'selected':''}>最近创建</option><option value="name" ${state.sort==='name'?'selected':''}>名称排序</option></select></div><div class="course-grid" id="course-grid">${grid()}</div></section><nav class="home-practice-links" aria-label="更多学习方式"><button class="text-button" data-action="guide">使用导引</button><button class="text-button" data-action="dj-endless">无限练习</button><button class="text-button" data-action="dj-battle">模拟对战</button></nav></div>${homeHighlights()}</div>`;}
+
 function guidePage(){return `<section class="onboarding-page"><div class="breadcrumb"><button data-action="home">我的课程</button>${icon('chevron',13)}<span>新手导引</span></div><header class="onboarding-heading"><h1>从第一节课开始</h1><p>先试一节课，再创建自己的课程。</p></header><div class="onboarding-layout"><article class="onboarding-lesson"><span class="home-kicker">体验一节示例课</span><h2>正数和负数</h2><p>从理解概念，到找到薄弱点，再练习与复习。</p><div class="onboarding-modes">${[['learn','学习','book','读讲解，理解概念'],['tale','物语模式','practice','做测评，发现薄弱点'],['flow','心流模式','flow','针对薄弱点练习'],['review','复习','cards','用记忆卡片回顾']].map(([mode,label,i,desc])=>`<button data-action="guide-sample" data-mode="${mode}" aria-label="体验${label}"><span class="onboarding-mode-icon">${icon(i,23)}</span><strong>${label}</strong><span>${desc}</span></button>`).join('')}</div><button class="btn btn-primary" data-action="guide-sample" data-mode="learn">开始学习</button><p class="onboarding-footnote">示例课用于熟悉流程。</p></article><article class="onboarding-create"><span class="onboarding-book" aria-hidden="true">${icon('book',34)}</span><h2>创建自己的课程</h2><p>填写名称，按需添加标签。</p><p>上传材料时，选择教材或习题；教材用来生成大纲。</p><button class="btn" data-action="create">创建课程</button></article></div><button class="text-button onboarding-help" data-action="help">使用说明</button></section>`;}
 function resumeCourse(id){const c=data.courses.find(c=>c.id===id);if(!c)return;if(c.journeyManaged){void journey.openExisting(id).catch(err=>toast(err.message));return;}const target=resumeTarget(c);if(target){state.courseId=c.id;studyRoute(target.topic.id,target.mode);}else{mutate(c.id,x=>({...x,opened:Date.now()}));route('course',c.id);}}
 function guideSample(mode='learn'){let c=data.courses.find(c=>c.guideSample&&topics(c).some(t=>t.number==='1.1'&&t.name==='正数和负数'))||data.courses.find(c=>c.id==='demo-math'&&topics(c).some(t=>t.id==='demo-math-t0-0'&&t.name==='正数和负数'));if(!c){const id=uid(),sections=sampleSections('demo-math').map(ch=>({...ch,id:ch.id.replace('demo-math',id),topics:ch.topics.map(t=>({...t,id:t.id.replace('demo-math',id)}))}));c={...seeds()[0],id,guideSample:true,sections,route:sections.flatMap(ch=>ch.topics.map(t=>t.id)),created:Date.now(),opened:Date.now()};if(!persist({...data,courses:[c,...data.courses]}))return;}state.courseId=c.id;studyRoute(topics(c).find(t=>t.number==='1.1'&&t.name==='正数和负数').id,lessonModes.some(m=>m[0]===mode)?mode:'learn');}
@@ -3675,7 +3622,7 @@ function storePage(){return rewardsStore.render();}
 const communityView=window.createCommunityView({renderCamp:()=>dailyView.community(),esc,icon,uid,toast,render,showDialog,closeDialog,getData:()=>data,commit:commitRewards,home:()=>route('home')});
 const study=window.createStudyExperience({esc,icon,modes:lessonModes,brand,getCourse:currentCourse,findTopic,topics,lessonFor,unitGroups,mutate,uid,toast,render,showDialog,closeDialog,feedbackMessage,navigate:studyRoute,back:()=>route('course',state.courseId),note:topicEditor,materials:courseMaterials,openMaterial,readFile:readMaterial,answer:(id,mode,choice)=>{learningView={topicId:id,mode};saveAnswer(choice);}});
 const studyTime=window.StudyTime.createTracker();
-const homeDashboard=window.createHomeDashboard({esc,icon,coverSource,resumeTarget,topics,modes:lessonModes,tracker:studyTime,recommendation:c=>v02.courseSlide(c),plan:()=>dailyView.plan(),today:()=>dailyView.today()});
+const homeDashboard=window.createHomeDashboard({esc,icon,coverSource,flowTarget:quickFlowTopic,tracker:studyTime,learningState:c=>v02.model(c),plan:()=>dailyView.plan(),today:()=>dailyView.today()});
 const dailyView=window.createDailyView({esc,icon,showDialog,closeDialog,toast,render,getCourses:()=>data.courses.filter(c=>v02.authorized(c)),tracker:studyTime,guidance:()=>v02.homeAction(),next:id=>{const c=data.courses.find(c=>c.id===id);if(c)void v02.launch(c).catch(err=>toast(err.message));else route('home');},launch:(mode,courseId)=>{closeDialog();const c=data.courses.find(c=>c.id===courseId)||data.courses.find(c=>c.physicsQuest);if(!c){toast('请先添加课程');return;}const t=c.physicsQuest?window.PhysicsQuest.resumeTopic(c):resumeTarget(c)?.topic||topics(c)[0];if(!t){route('course',c.id);return;}if(mode!=='flow')window.PhysicsPlayRequest=mode;location.hash='course/'+encodeURIComponent(c.id)+'/flow/'+encodeURIComponent(t.id);}});
 function render(){if(state.view==='course-session'){document.documentElement.dataset.theme=data.theme;document.documentElement.dataset.accent=data.accent;try{app.innerHTML=shell(v02.page());}catch(err){app.innerHTML=shell(`<p>${esc(err.message)}</p><a href="#course/${encodeURIComponent(state.courseId)}">返回课程</a>`);}return;}if(state.view==='journey'){document.documentElement.dataset.theme=data.theme;document.documentElement.dataset.accent=data.accent;app.innerHTML=shell(journey.render());document.title="心流物语 · 我的学习";return;}clearTimeout(toolboxCloseTimer);document.documentElement.dataset.theme=data.theme;document.documentElement.dataset.accent=data.accent;document.documentElement.dataset.cover=data.cover;app.innerHTML=state.view==='study'?study.render():shell(state.view==='course'?coursePage():state.view==='tools'?toolbox():state.view==='store'?storePage():state.view==='community'?communityView.render():state.view==='guide'?guidePage():home());document.title=`${state.view==='study'?findTopic(learningView.topicId)?.name:state.view==='course'?currentCourse()?.name:state.view==='tools'?'工具箱':state.view==='store'?'积分商城':state.view==='community'?'学习社群':state.view==='guide'?'新手导引':'我的课程'} · 心流物语`;if(state.view==='study')study.afterRender();homeDashboard.attach();}
 
