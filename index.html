@@ -563,102 +563,73 @@ dialog .btn,.type-choice{border:0;box-shadow:0 2px 8px #24304c13}
 
 </style>
 <style>
-/* Homepage composition follows the supplied reference: feature row, then full-width shelf. */
-.workspace-shell .home-main{max-width:1600px;padding:44px 64px 64px}
-.workspace-header:has(+ .home-shell){box-shadow:none;border-bottom:1px solid color-mix(in srgb,var(--brand-red) 32%,transparent)}
-.workspace-header:has(+ .home-shell) .workspace-header-inner{padding-inline:64px}
-.workspace-header:has(+ .home-shell) .workspace-nav-item.active{color:var(--brand-red)}
-.workspace-header:has(+ .home-shell) .workspace-nav-item.active::after{background:var(--brand-red)}
-.home-workspace{display:block;--home-rule:color-mix(in srgb,var(--muted) 30%,transparent);--home-feature:#f0e3e6}
-.workspace-shell .home-workspace .home-heading{margin:0 0 48px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:24px}
-.home-title{display:flex;align-items:baseline;gap:20px;min-width:0;flex-wrap:wrap}
-.workspace-shell .home-workspace .home-heading h1{font-size:clamp(36px,3.6vw,56px);font-weight:700;line-height:1.25;letter-spacing:0;margin:0}
+/* The course shelf is primary. Supporting records occupy a quiet, fixed rail. */
+.home-workspace{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;align-items:start}
+.home-library{min-width:0}
+.workspace-shell .home-workspace .home-heading{margin:0 0 25px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:18px;min-height:44px}
+.home-title{display:flex;align-items:baseline;gap:14px;min-width:0;flex-wrap:wrap}
 .home-title small{color:var(--muted);font-size:14px;font-weight:400}
-.workspace-shell .home-create{display:inline-flex;align-items:center;justify-content:center;gap:12px;flex-shrink:0;background:transparent;color:var(--brand-red);border:1px solid var(--brand-red);border-radius:0;box-shadow:none;min-height:48px;padding:11px 24px;font-size:18px}
-.workspace-shell .home-create:hover{background:var(--brand-red-soft);color:var(--brand-red)}
-.home-top-row{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(300px,1fr);gap:28px;align-items:start}
-.home-resume{display:grid;grid-template-columns:48% minmax(0,1fr);min-height:304px;background:var(--home-feature);border-radius:0;overflow:hidden}
-.home-resume-art{position:relative;min-height:0;display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden}
-.home-resume-cover{position:absolute;inset:0;display:block;width:100%;max-width:none;height:100%;object-fit:cover;mix-blend-mode:multiply}
-.home-resume-content{align-self:center;padding:32px 32px 32px 18px;min-width:0}
-.home-resume-copy{min-width:0}
-.home-resume-label{font-size:16px;line-height:1.5;color:var(--ink);display:block;margin-bottom:16px}
-.workspace-shell .home-resume h2{font-size:clamp(32px,3.6vw,56px);font-weight:650;line-height:1.25;margin:0;overflow-wrap:anywhere}
-.home-resume p{font-size:20px;line-height:1.6;color:var(--muted);margin:12px 0 0}
-.home-resume-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin-top:28px}
-.workspace-shell .home-resume-actions .btn{border-radius:0;box-shadow:none;font-size:18px;min-height:48px;padding:11px 26px}
-.home-resume-actions .text-button{font-size:14px;min-height:36px}
-.home-resume-empty{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:24px;padding:32px 40px}
-.workspace-shell .home-resume-empty h2{font-size:30px}
-.home-resume-empty p{font-size:16px}
-.home-study-rail{display:block;min-width:0;border-left:1px solid var(--home-rule);padding-left:28px;margin:0}
-.home-study-rail .dj-plan header{display:flex;align-items:center;gap:12px;min-height:32px}
-.workspace-shell .home-study-rail h2{font-size:23px;font-weight:600;line-height:1.5;margin:0}
-.home-study-rail .dj-plan header .text-button{margin-left:auto;color:var(--brand-red)}
-.home-study-rail .text-button{font-size:14px;color:var(--muted);min-height:36px}
+.workspace-shell .home-create{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex-shrink:0;background:var(--surface);color:var(--ink);border:1px solid var(--line,#e1e5ec);box-shadow:none;min-height:44px}
+.workspace-shell .home-create:hover{color:var(--brand-red);border-color:var(--brand-red)}
+.home-resume{display:flex;align-items:center;gap:20px;min-height:142px;padding:22px 26px 22px 16px;background:var(--surface);border-radius:12px}
+.home-resume-cover{width:112px;height:86px;object-fit:contain;flex-shrink:0;border-radius:5px}
+.home-resume-copy{flex:1;min-width:0}
+.home-resume-label{font-size:13px;color:var(--muted);display:block;margin-bottom:7px}
+.workspace-shell .home-resume h2{font-size:21px;font-weight:400;line-height:1.45;margin:0;overflow-wrap:anywhere}
+.home-resume p{font-size:14px;line-height:1.6;color:var(--muted);margin:7px 0 0}
+.home-resume-actions{display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0}
+.home-resume-actions .text-button{font-size:13px;min-height:32px}
+.home-resume-empty{padding-left:24px}
+.home-resume-empty h2{font-size:19px}
+.workspace-shell .home-workspace .courses-section{margin-top:24px}
+.home-library-tools{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:16px}
+.home-workspace .search-field{width:230px;max-width:100%;min-height:44px;box-shadow:none;border:1px solid var(--line,#e1e5ec);background:transparent}
+.home-workspace .sort-select{min-height:44px}
+.workspace-shell .home-workspace .course-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.home-workspace .course-card{min-width:0}
+.workspace-shell .home-workspace .card-info{padding:18px}
+.home-workspace .card-info h3{min-height:48px;font-size:17px;line-height:1.55}
+.workspace-shell .home-workspace .card-bottom{margin-top:16px}
+.home-practice-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;margin-top:24px}
+.home-practice-links button{font-size:14px;min-height:44px;color:var(--muted)}
+.home-empty-library{font-size:14px;line-height:1.8;color:var(--muted);grid-column:1/-1;padding:18px 0}
+.home-study-rail{display:block;min-width:0;border-left:1px solid var(--line,#e1e5ec);padding-left:28px;margin-top:10px}
+.home-study-rail .dj-plan header,.home-study-rail .dj-today header{min-height:36px;gap:12px}
+.workspace-shell .home-study-rail h2{font-size:18px;font-weight:400;line-height:1.5;margin:0}
+.home-study-rail .text-button{font-size:13px;color:var(--muted);min-height:36px}
 .home-study-rail .text-button:hover{color:var(--brand-red)}
-.home-study-rail .dj-plan-date{font-size:13px;color:var(--muted);white-space:nowrap;margin:0}
-.home-study-rail .dj-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin:10px 0 0;border-bottom:1px solid var(--home-rule)}
-.home-study-rail .dj-week button{min-width:0;min-height:44px;padding:8px 0;border-radius:0;font-size:17px;border-bottom:2px solid transparent;color:var(--ink)}
+.dj-plan-date{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:15px 0 0;font-size:14px}
+.dj-plan-date time{font-size:20px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.dj-plan-date span{color:var(--muted)}
+.home-study-rail .dj-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin:14px 0 6px;border-bottom:1px solid var(--line,#e1e5ec)}
+.home-study-rail .dj-week button{min-width:0;min-height:44px;padding:8px 0;border-radius:0;font-size:14px;border-bottom:2px solid transparent;color:var(--muted)}
 .home-study-rail .dj-week button.is-active{background:transparent;color:var(--brand-red);border-bottom-color:var(--brand-red);font-weight:600}
-.home-study-rail .dj-slots{min-height:68px;max-height:200px;overflow-y:auto}
-.home-study-rail .dj-slots article{padding:16px 0;gap:16px;border-bottom:1px solid var(--home-rule);align-items:baseline}
+.home-study-rail .dj-slots{min-height:0;max-height:300px;overflow-y:auto}
+.home-study-rail .dj-slots article{padding:15px 0;gap:12px;border-bottom:1px solid var(--line,#e1e5ec)}
 .home-study-rail .dj-slots article:last-child{border-bottom:0}
-.home-study-rail .dj-slots time{min-width:54px;font-size:18px;font-weight:400;font-variant-numeric:tabular-nums}
-.home-study-rail .dj-slots article>div{min-width:0;flex:1}
-.home-study-rail .dj-slots article strong{font-size:17px;line-height:1.5;font-weight:400;display:block;overflow-wrap:anywhere}
-.home-study-rail .dj-slots article span{font-size:12px;margin-top:2px}
-.home-study-rail .dj-slots article button{width:32px;flex-shrink:0;padding:5px;align-self:center}
-.home-study-rail .dj-empty{padding:15px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.home-study-rail .dj-empty p{font-size:14px;color:var(--muted);margin:0;line-height:1.7}
-.home-study-rail .dj-empty .text-button{color:var(--brand-red);white-space:nowrap}
-.home-study-rail .dj-today{background:transparent;border:0;border-top:1px solid var(--home-rule);border-radius:0;margin:0;padding:16px 0 0}
-.dj-time-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.workspace-shell .dj-time-row h2{font:400 17px/1.5 Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;white-space:nowrap}
-.home-study-rail .dj-time{margin:0;gap:6px;align-items:baseline}
-.home-study-rail .dj-time strong{font-size:20px;font-weight:400;letter-spacing:0;line-height:1.5;font-variant-numeric:tabular-nums}
-.home-study-rail .dj-time span{font-size:17px;color:var(--ink)}
-.dj-time-row>.text-button{margin-left:auto;font-size:13px}
-.home-study-rail .dj-today progress{height:5px;margin:12px 0 8px;background:var(--home-rule);accent-color:var(--brand-red);border-radius:0}
-.home-study-rail .dj-today progress::-webkit-progress-bar{background:var(--home-rule);border-radius:0}
-.home-study-rail .dj-today progress::-webkit-progress-value{background:var(--brand-red);border-radius:0}
-.home-study-rail .dj-today progress::-moz-progress-bar{background:var(--brand-red);border-radius:0}
-.home-study-rail .dj-today>p{font-size:12px;line-height:1.6;margin:0;color:var(--muted)}
-.home-study-history{margin-top:10px;padding:0}
-.home-study-history>summary{font-size:13px;color:var(--muted);cursor:pointer;padding:10px 0;min-height:40px}
-.home-study-history[open]{padding-bottom:12px}
-.home-study-rewards{padding:6px 0 18px;border-bottom:1px solid var(--home-rule);margin-bottom:16px}
-.home-study-rail .dj-chest{gap:12px;margin:0 0 6px;padding:0;min-height:54px}
+.home-study-rail .dj-slots time{min-width:52px;font-size:16px;font-weight:500}
+.home-study-rail .dj-slots article>div{min-width:0}
+.home-study-rail .dj-slots article strong{font-size:14px;line-height:1.6;font-weight:500;display:block;overflow-wrap:anywhere}
+.home-study-rail .dj-slots article button{width:36px;flex-shrink:0;padding:6px}
+.home-study-rail .dj-empty{padding:12px 0 6px}
+.home-study-rail .dj-empty p{font-size:14px;color:var(--muted);margin:0 0 3px;line-height:1.7}
+.home-study-rail .dj-empty .text-button{color:var(--brand-red)}
+.home-study-rail .dj-today{background:transparent;border:0;border-top:1px solid var(--line,#e1e5ec);border-radius:0;margin-top:24px;padding:22px 0 0}
+.home-study-rail .dj-time{margin-top:14px;gap:8px}
+.home-study-rail .dj-time strong{font-size:28px;font-weight:500;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.home-study-rail .dj-time span{font-size:14px}
+.home-study-rail .dj-today progress{height:4px;margin:12px 0;background:var(--line,#e1e5ec);accent-color:var(--brand-red)}
+.home-study-rail .dj-today progress::-webkit-progress-bar{background:var(--line,#e1e5ec)}
+.home-study-rail .dj-today progress::-webkit-progress-value{background:var(--brand-red)}
+.home-study-rail .dj-today progress::-moz-progress-bar{background:var(--brand-red)}
+.home-study-rail .dj-today>p{font-size:13px;line-height:1.6;margin:0}
+.home-study-rail .dj-chest{gap:12px;margin:18px 0 6px;padding:0;min-height:54px}
 .home-study-rail .dj-chest svg{width:44px}
 .home-study-rail .dj-chest strong{font-size:14px;font-weight:500}
 .home-study-rail .dj-chest small{margin-top:4px;font-size:13px}
-.workspace-shell .home-workspace .courses-section{margin-top:56px}
-.home-library{min-width:0}
-.home-shelf-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:44px}
-.workspace-shell .home-shelf-heading h2{font-size:40px;font-weight:650;line-height:1.35;margin:0;white-space:nowrap}
-.home-library-tools{display:flex;align-items:center;gap:28px;min-width:0}
-.home-workspace .search-field{width:340px;max-width:100%;min-height:42px;border-radius:0;box-shadow:none;border:1px solid var(--home-rule);background:transparent}
-.home-workspace .search-field input{font-size:16px}
-.home-workspace .sort-select{min-height:42px;padding-left:24px;border-left:1px solid var(--home-rule);font-size:16px;border-radius:0}
-.workspace-shell .home-workspace .course-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}
-.workspace-shell .home-workspace .course-card{min-width:0;border:0;border-radius:0;box-shadow:none;background:transparent;transform:none}
-.workspace-shell .home-workspace .course-card:hover,.workspace-shell .home-workspace .course-card:focus-within{box-shadow:none;transform:none}
-.home-workspace .course-open{border-radius:0;background:transparent}
-.home-workspace .course-cover{aspect-ratio:5/3;border:0;border-radius:0;overflow:hidden}
-.home-workspace .course-cover img{object-fit:cover}
-.workspace-shell .home-workspace .card-info{padding:16px 0 0}
-.workspace-shell .home-workspace .card-info h3{min-height:0;font-size:24px;line-height:1.45;font-weight:600}
-.home-workspace .v02-card-state{margin-top:9px;font-size:16px;line-height:1.6;color:var(--muted)}
-.home-workspace .v02-card-state small{font-size:13px;margin-top:3px}
-.home-workspace .card-tags{display:none}
-.workspace-shell .home-workspace .card-bottom{margin-top:6px;padding:0;min-height:0}
-.home-workspace .material-count{display:none}
-.home-workspace .sample-tag{font-size:12px;color:var(--muted)}
-.home-workspace .course-quick-layer{aspect-ratio:5/3;border-radius:0}
-.home-workspace .menu-trigger{border:0;box-shadow:none}
-.home-practice-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;margin-top:28px}
-.home-practice-links button{font-size:14px;min-height:44px;color:var(--muted)}
-.home-empty-library{font-size:15px;line-height:1.8;color:var(--muted);grid-column:1/-1;padding:18px 0}
+.home-study-rail .dj-today footer{padding:0}
+.home-study-history{border-top:1px solid var(--line,#e1e5ec);margin-top:20px;padding-top:12px}
+.home-study-history>summary{font-size:14px;color:var(--muted);cursor:pointer;padding:12px 0;min-height:44px}
 .hd-icon-button{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:5px;background:transparent;color:var(--muted);padding:0}
 .hd-icon-button:hover:not(:disabled){background:var(--soft);color:var(--ink)}
 .hd-icon-button:disabled{opacity:.3;cursor:default}
@@ -697,19 +668,17 @@ dialog .btn,.type-choice{border:0;box-shadow:0 2px 8px #24304c13}
 .hd-time-help{font-size:12px;line-height:1.8;color:var(--muted);margin-top:10px}.hd-time-error{font-size:12px;color:var(--accent);margin-top:10px}
 [data-theme=dark] .hd-calendar{--time-0:#2c3432;--time-1:#344e3d;--time-2:#4a7255;--time-3:#6d9d78;--time-4:#a0c4a6}
 
-/* Historical time stays secondary and usable by keyboard. */
+/* Calendar remains available on demand, without its former carousel container. */
 .home-study-rail .hd-calendar{padding:10px 0 0;border:0;background:transparent;box-shadow:none;border-radius:0;min-height:0;gap:18px}
 .home-study-rail .hd-calendar h2{font-size:15px}
 .home-study-rail .hd-calendar-total{font-size:15px}
 .home-study-rail .hd-calendar-heading{gap:8px}
 .home-workspace :is(button,summary,select,input):focus-visible{outline:2px solid var(--brand-red);outline-offset:3px}
-[data-theme=dark] .home-workspace{--home-feature:#35292f}
 [data-theme=dark] .home-study-rail .dj-week button.is-active{background:transparent;color:var(--brand-red)}
-[data-theme=dark] .home-resume-cover{mix-blend-mode:screen;opacity:.8;filter:invert(1) hue-rotate(180deg) brightness(.9)}
-@media(max-width:1180px){.workspace-shell .home-main{padding:36px}.workspace-header:has(+ .home-shell) .workspace-header-inner{padding-inline:36px}.home-top-row{grid-template-columns:minmax(0,1.8fr) minmax(300px,1fr);gap:24px}.home-study-rail{padding-left:24px}.home-resume{grid-template-columns:40% minmax(0,1fr);min-height:310px}.home-resume-content{padding:24px 24px 24px 8px}.workspace-shell .home-resume h2{font-size:34px}.home-resume p{font-size:17px}.home-resume-actions{margin-top:20px}.workspace-shell .home-workspace .course-grid{gap:24px}.workspace-shell .home-workspace .card-info h3{font-size:21px}.home-library-tools{gap:20px}.home-workspace .search-field{width:280px}}
-@media(max-width:900px){.home-top-row{grid-template-columns:1fr}.home-resume{grid-template-columns:46% minmax(0,1fr);min-height:280px}.home-resume-content{padding:28px}.workspace-shell .home-resume h2{font-size:40px}.home-study-rail{border-left:0;border-top:1px solid var(--home-rule);padding:20px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:16px 28px}.home-study-rail .dj-today{border:0;padding:0}.home-study-history{grid-column:1/-1;margin:0}.home-study-rail .hd-calendar{max-width:520px}.home-shelf-heading{gap:20px}.workspace-shell .home-shelf-heading h2{font-size:30px}.home-workspace .search-field{width:210px}.home-library-tools{gap:14px}.workspace-shell .home-workspace .course-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.workspace-shell .home-workspace .card-info h3{font-size:22px}}
-@media(max-width:580px){.workspace-shell .home-main{padding:28px 20px 40px}.workspace-header:has(+ .home-shell) .workspace-header-inner{padding-inline:16px}.workspace-shell .home-workspace .home-heading{gap:12px;margin-bottom:24px}.workspace-shell .home-workspace .home-heading h1{font-size:34px}.home-title{gap:5px;flex-direction:column;align-items:flex-start}.home-title small{font-size:12px}.workspace-shell .home-create{padding:9px 12px;font-size:15px;min-height:44px;gap:7px}.home-resume{grid-template-columns:32% minmax(0,1fr);min-height:240px}.home-resume-cover{width:170%;transform:translateX(-14%)}.home-resume-content{padding:22px 18px 22px 8px}.home-resume-label{font-size:14px;margin-bottom:10px}.workspace-shell .home-resume h2{font-size:28px}.home-resume p{font-size:16px;margin-top:10px}.home-resume-actions{margin-top:20px;gap:6px}.workspace-shell .home-resume-actions .btn{min-height:44px;padding:9px 18px;font-size:16px}.home-resume-actions .text-button{font-size:13px}.home-resume-empty{padding:24px}.home-study-rail{display:block;padding-top:18px}.workspace-shell .home-study-rail h2{font-size:20px}.home-study-rail .dj-week{margin-top:7px}.home-study-rail .dj-slots{min-height:0;max-height:130px}.home-study-rail .dj-slots article{padding:10px 0}.home-study-rail .dj-today{border-top:1px solid var(--home-rule);margin-top:8px;padding-top:12px}.home-study-rail .dj-time-row h2{font:400 16px/1.5 Inter,"PingFang SC",system-ui,sans-serif}.home-study-history{margin-top:6px}.workspace-shell .home-workspace .courses-section{margin-top:28px}.home-shelf-heading{display:block;margin-bottom:20px}.workspace-shell .home-shelf-heading h2{font-size:30px;margin-bottom:16px}.home-library-tools{gap:12px;justify-content:space-between}.home-workspace .search-field{width:auto;flex:1;min-width:0}.home-workspace .sort-select{padding-left:12px;font-size:14px;max-width:112px}.workspace-shell .home-workspace .course-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.workspace-shell .home-workspace .card-info{padding-top:10px}.workspace-shell .home-workspace .card-info h3{font-size:18px;line-height:1.5}.home-workspace .v02-card-state{font-size:13px;line-height:1.6;margin-top:5px}.home-workspace .v02-card-state small{font-size:12px}.home-practice-links{margin-top:20px;gap:8px 18px}.home-workspace .course-quick-start{width:42px;height:42px}.home-workspace .menu-trigger{width:28px;height:28px;right:4px;top:4px}}
-@media(prefers-reduced-motion:reduce){.home-workspace .course-cover img{transition:none}}
+[data-theme=dark] .home-resume-cover{filter:brightness(.78)}
+@media(max-width:1180px){.home-workspace{grid-template-columns:minmax(0,1fr) 260px;gap:28px}.home-study-rail{padding-left:24px}.workspace-shell .home-workspace .course-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.home-resume{gap:14px;padding:20px}.home-resume-cover{width:76px;height:70px}.workspace-shell .home-resume h2{font-size:19px}}
+@media(max-width:900px){.home-workspace{grid-template-columns:1fr}.home-study-rail{border-left:0;border-top:1px solid var(--line,#e1e5ec);padding:26px 0 0;margin-top:0;display:grid;grid-template-columns:1fr 1fr;gap:22px 32px}.home-study-rail .dj-today{border:0;margin:0;padding:0}.home-study-history{grid-column:1/-1;margin-top:0}.home-study-rail .hd-calendar{max-width:520px}.home-resume-cover{width:112px;height:82px}}
+@media(max-width:580px){.workspace-shell .home-workspace .home-heading{gap:12px;margin-bottom:20px}.home-title{gap:4px;flex-direction:column;align-items:flex-start}.home-title small{font-size:13px}.workspace-shell .home-create{padding:10px 12px}.home-resume{padding:20px;flex-wrap:wrap;gap:14px}.home-resume-cover{display:none}.home-resume-copy{flex-basis:100%}.workspace-shell .home-resume h2{font-size:20px}.home-resume-actions{width:100%;flex-direction:row;justify-content:space-between;gap:10px}.home-resume-actions .text-button{font-size:13px}.home-library-tools{gap:12px;margin-bottom:18px}.home-workspace .search-field{width:100%;flex:1;min-width:0}.workspace-shell .home-workspace .course-grid{grid-template-columns:1fr;gap:18px}.home-workspace .card-info h3{min-height:0}.home-study-rail{display:block}.home-study-rail .dj-today{border-top:1px solid var(--line,#e1e5ec);margin-top:22px;padding-top:22px}.home-study-history{margin-top:20px}.home-practice-links{gap:6px 20px;margin-top:18px}}
 
 </style>
 <style>
@@ -2896,13 +2865,12 @@ window.createHomeDashboard=function(ctx){
   const activity=c=>Math.max(c.lastStudy?.at||0,...c.sections.flatMap(s=>s.topics).map(t=>t.learning?.physicsQuest?.attempts?.at(-1)?.at||t.learning?.adaptive?.flow?.attempts?.at(-1)?.at||0));
   const c=candidates.sort((a,b)=>activity(b)-activity(a)||Number(!!a.sample)-Number(!!b.sample)||Number(!!b.physicsQuest)-Number(!!a.physicsQuest)||(b.opened||0)-(a.opened||0))[0];
   if(!c){const pending=courses.find(c=>!c.sample);return `<section class="home-resume home-resume-empty" aria-label="下一步学习"><div class="home-resume-copy"><h2>${pending?esc(pending.name):'开始自己的第一门课程'}</h2><p>${pending?'这门课暂未具备可直接练习的内容，先查看课程资源。':'创建课程加入自己的教材，也可以先体验示例课程。'}</p></div><button class="btn" data-action="${pending?'open':'guide'}" ${pending?`data-id="${esc(pending.id)}"`:''}>${pending?'查看课程':'体验示例'}</button></section>`;}
-  const topic=flowTarget(c),m=ctx.learningState(c),hasActivity=!!activity(c),r=m.recommendation,title=c.name.replace(/\s*[·•]\s*五段位闯关$/, '');
+  const topic=flowTarget(c),m=ctx.learningState(c),hasActivity=!!activity(c),r=m.recommendation;
   const exploration=['resume_diagnostic','start_diagnostic'].includes(r.action)?`<button class="text-button" data-action="v02-next" data-course="${esc(c.id)}">${r.action==='resume_diagnostic'?'继续物语':'先做物语诊断'}</button>`:'';
-  return `<section class="home-resume" aria-label="继续学习" data-course="${esc(c.id)}" data-revision="${m.profileRevision}"><div class="home-resume-art" aria-hidden="true"><img class="home-resume-cover" src="${coverSource(c)}" width="960" height="640" alt=""></div><div class="home-resume-content"><div class="home-resume-copy"><span class="home-resume-label">${hasActivity?'继续学习':c.sample?'从示例开始体验':'开始练习'}</span><h2>${esc(title)}</h2><p>${esc(topic.name)}</p></div><div class="home-resume-actions"><button class="btn btn-primary" data-action="course-flow" data-id="${esc(c.id)}">${hasActivity?'继续心流':'开始心流'}</button>${exploration}</div></div></section>`;
-
+  return `<section class="home-resume" aria-label="继续学习" data-course="${esc(c.id)}" data-revision="${m.profileRevision}"><img class="home-resume-cover" src="${coverSource(c)}" width="144" height="96" alt=""><div class="home-resume-copy"><span class="home-resume-label">${hasActivity?'接着上次练习':c.sample?'从示例开始体验':'开始练习'}</span><h2>${esc(c.name)}</h2><p>${esc(topic.name)}</p></div><div class="home-resume-actions"><button class="btn btn-primary" data-action="course-flow" data-id="${esc(c.id)}">${hasActivity?'继续心流':'开始心流'}</button>${exploration}</div></section>`;
  }
  function render(){
-  return `<aside class="home-study-rail hd-dashboard" aria-label="课表与学习记录">${ctx.plan()}${ctx.today()}<details class="home-study-history"><summary>奖励与学习记录</summary>${ctx.rewards()}<section class="hd-calendar" aria-label="历史学习时长">${renderCalendar()}</section></details></aside>`;
+  return `<aside class="home-study-rail hd-dashboard" aria-label="课表与学习记录">${ctx.plan()}${ctx.today()}<details class="home-study-history"><summary>查看学习记录</summary><section class="hd-calendar" aria-label="历史学习时长">${renderCalendar()}</section></details></aside>`;
  }
  function renderCalendar(){
   record=tracker.snapshot();calendarModel=T.calendar(new Date(),offset,WEEKS);days=demo?T.demoDays(calendarModel.cells):record.days;
@@ -2976,7 +2944,7 @@ root.createDailyView=function(ctx){
  function panels(){
   const {s,key,ms,done}=stats(),courses=getCourses(),today=(new Date().getDay()+6)%7,open=!!s.chests[key];
   const date=new Date();date.setDate(date.getDate()+weekday-today);const slots=s.schedule.filter(x=>x.day===weekday).sort((a,b)=>a.time.localeCompare(b.time));
-  return {plan:`<section class="dj-plan"><header><h2>我的课程表</h2><time class="dj-plan-date" datetime="${D.day(date)}">${date.getMonth()+1}月${date.getDate()}日</time>${button('schedule','编辑',`aria-label="编辑课程表"`)}</header><div class="dj-week" role="group" aria-label="选择星期">${names.map((n,i)=>button('day',n.slice(1),`data-day="${i}" aria-label="${n}${i===today?'，今天':''}" aria-pressed="${weekday===i}"`,weekday===i?'is-active':'')).join('')}</div><div class="dj-slots">${slots.length?slots.map(x=>{const c=courses.find(c=>c.id===x.course);return `<article><time>${esc(x.time)}</time><div><strong>${esc(c?.name.replace(/\s*[·•]\s*五段位闯关$/, '')||'课程已移除')}</strong><span>${c?x.minutes+' 分钟':'请编辑安排，更换课程'}</span></div>${c?button('start',icon('book',16),`data-course="${esc(c.id)}" aria-label="学习${esc(c.name)}"`):''}</article>`;}).join(''):`<div class="dj-empty"><p>${weekday===today?'今天':'这一天'}没有学习安排</p>${button('add','添加时段')}</div>`}</div></section>`,today:`<section class="dj-today"><div class="dj-time-row"><h2>今日学习</h2><div class="dj-time"><strong>${Math.floor(ms/60000)}</strong><span>/ ${s.goal} 分钟</span></div>${button('goal','调整',`aria-label="调整目标"`)}</div><progress max="${s.goal*60000}" value="${Math.min(ms,s.goal*60000)}" aria-label="今日学习时间"></progress><p>${ms>=s.goal*60000?'今日目标已完成':ms?'记录学习页的前台活动时间':'开始学习后自动记录'}</p></section>`,rewards:`<div class="home-study-rewards"><button class="dj-chest ${done>=5&&!open?'is-ready':''}" data-action="dj-chest" aria-label="${open?'查看今天的宝箱奖励':done>=5?'打开今日宝箱':'查看宝箱条件'}">${chestArt}<span><strong>${open?'今日宝箱已领取':done>=5?'领取今日宝箱':'今日宝箱'}</strong><small>${open?`${esc(s.chests[key].card)} · 10 星光`:`物理练习 ${Math.min(5,done)} / 5`}</small></span></button>${button('collection','我的收藏 · '+s.stars+' 星光')}</div>`};
+  return {plan:`<section class="dj-plan"><header><h2>课程表</h2>${button('schedule','编辑',`aria-label="编辑课程表"`)}</header><p class="dj-plan-date"><time datetime="${D.day(date)}">${date.getMonth()+1}月${date.getDate()}日</time><span>${names[weekday]}${weekday===today?' · 今天':''}</span></p><div class="dj-week" role="group" aria-label="选择星期">${names.map((n,i)=>button('day',n.slice(1),`data-day="${i}" aria-label="${n}${i===today?'，今天':''}" aria-pressed="${weekday===i}"`,weekday===i?'is-active':'')).join('')}</div><div class="dj-slots">${slots.length?slots.map(x=>{const c=courses.find(c=>c.id===x.course);return `<article><time>${esc(x.time)}<small>${x.minutes} 分钟</small></time><div><strong>${esc(c?.name||'课程已移除')}</strong>${!c?'<span>请编辑安排，更换课程</span>':''}</div>${c?button('start',icon('play',16),`data-course="${esc(c.id)}" aria-label="学习${esc(c.name)}"`):''}</article>`;}).join(''):`<div class="dj-empty"><p>${weekday===today?'今天':'这一天'}没有学习安排</p>${button('add','添加时段')}</div>`}</div></section>`,today:`<section class="dj-today"><header><h2>今日学习</h2>${button('goal','调整目标')}</header><div class="dj-time"><strong>${Math.floor(ms/60000)}</strong><span>/ ${s.goal} 分钟</span></div><progress max="${s.goal*60000}" value="${Math.min(ms,s.goal*60000)}" aria-label="今日学习时间"></progress><p>${ms>=s.goal*60000?'今日目标已完成':ms?'记录学习页的前台活动时间':'开始学习后自动记录'}</p><button class="dj-chest ${done>=5&&!open?'is-ready':''}" data-action="dj-chest" aria-label="${open?'查看今天的宝箱奖励':done>=5?'打开今日宝箱':'查看宝箱条件'}">${chestArt}<span><strong>${open?'今日宝箱已领取':done>=5?'领取今日宝箱':'今日宝箱'}</strong><small>${open?`${esc(s.chests[key].card)} · 10 星光`:`物理练习 ${Math.min(5,done)} / 5`}</small></span></button><footer>${button('collection','我的收藏 · '+s.stars+' 星光')}</footer></section>`};
  }
  function editor(item){
   const s=D.load(),courses=getCourses();if(!courses.length){toast('请先添加一门课程。');return;}
@@ -3003,7 +2971,7 @@ root.createDailyView=function(ctx){
  case 'dj-exchange':D.commit(s=>D.exchange(s,t.dataset.id));collection();render();toast('装扮已加入收藏');break;
  } }catch(e){toast(e.message);}return true;}
  function submit(form){if(!['dj-schedule-form','dj-goal-form'].includes(form.id))return false;try{const f=new FormData(form);if(form.id==='dj-schedule-form')D.commit(s=>D.schedule(s,{id:String(f.get('slotId')||crypto.randomUUID()),course:String(f.get('course')),day:Number(f.get('day')),time:String(f.get('time')),minutes:Number(f.get('minutes'))},getCourses()));else{const goal=Number(f.get('goal'));if(!Number.isInteger(goal)||goal<5||goal>120)throw Error('目标需在 5～120 分钟之间。');D.commit(s=>{s.goal=goal;});}closeDialog();render();toast('已保存，可以按自己的节奏调整。');}catch(e){const el=form.querySelector('[role="alert"]');if(el)el.textContent=e.message;else toast(e.message);}return true;}
- return {plan:()=>panels().plan,today:()=>panels().today,rewards:()=>panels().rewards,click,submit,community};
+ return {plan:()=>panels().plan,today:()=>panels().today,click,submit,community};
 };
 })(window);
 
@@ -3596,7 +3564,7 @@ function recentCourse(){const studied=data.courses.filter(c=>resumeTarget(c));re
 function coverSource(c){const name=courseCover(c);return window.STUDIO_COVER_ASSETS?.[name]||`assets/course-${name}.webp`;}
 function guideMarks(){return `<div class="guide-marks" aria-hidden="true">${['book','practice','flow','cards'].map(n=>`<span>${icon(n,22)}</span>`).join('')}</div>`;}
 function homeHighlights(){return homeDashboard.render(data.courses.filter(c=>v02.authorized(c)));}
-function home(){const courses=data.courses.filter(c=>v02.authorized(c));return `<div class="home-workspace"><header class="section-heading home-heading"><div class="home-title"><h1>我的课程</h1><small>${v02.courseCount()}</small></div><button class="btn home-create" data-action="create">${icon('plus',20)}创建课程</button></header><div class="home-top-row">${homeDashboard.resume(courses)}${homeHighlights()}</div><section class="courses-section home-library" aria-labelledby="course-shelf-title"><div class="home-shelf-heading"><h2 id="course-shelf-title">课程书架</h2><div class="section-tools home-library-tools"><label class="search-field">${icon('search',18)}<input type="search" id="course-search" value="${esc(state.query)}" placeholder="搜索课程" aria-label="搜索课程"></label><select id="sort" class="sort-select" aria-label="课程排序"><option value="recent" ${state.sort==='recent'?'selected':''}>最近打开</option><option value="newest" ${state.sort==='newest'?'selected':''}>最近创建</option><option value="name" ${state.sort==='name'?'selected':''}>名称排序</option></select></div></div><div class="course-grid" id="course-grid">${grid()}</div></section><nav class="home-practice-links" aria-label="更多学习方式"><button class="text-button" data-action="guide">使用导引</button><button class="text-button" data-action="dj-endless">无限练习</button><button class="text-button" data-action="dj-battle">模拟对战</button></nav></div>`;}
+function home(){const courses=data.courses.filter(c=>v02.authorized(c));return `<div class="home-workspace"><div class="home-library"><header class="section-heading home-heading"><div class="home-title"><h1>我的课程</h1><small>${v02.courseCount()}</small></div><button class="btn home-create" data-action="create">${icon('plus',16)}创建课程</button></header>${homeDashboard.resume(courses)}<section class="courses-section" aria-label="课程书架"><div class="section-tools home-library-tools"><label class="search-field">${icon('search',16)}<input type="search" id="course-search" value="${esc(state.query)}" placeholder="搜索课程" aria-label="搜索课程"></label><select id="sort" class="sort-select" aria-label="课程排序"><option value="recent" ${state.sort==='recent'?'selected':''}>最近打开</option><option value="newest" ${state.sort==='newest'?'selected':''}>最近创建</option><option value="name" ${state.sort==='name'?'selected':''}>名称排序</option></select></div><div class="course-grid" id="course-grid">${grid()}</div></section><nav class="home-practice-links" aria-label="更多学习方式"><button class="text-button" data-action="guide">使用导引</button><button class="text-button" data-action="dj-endless">无限练习</button><button class="text-button" data-action="dj-battle">模拟对战</button></nav></div>${homeHighlights()}</div>`;}
 
 function guidePage(){return `<section class="onboarding-page"><div class="breadcrumb"><button data-action="home">我的课程</button>${icon('chevron',13)}<span>新手导引</span></div><header class="onboarding-heading"><h1>从第一节课开始</h1><p>先试一节课，再创建自己的课程。</p></header><div class="onboarding-layout"><article class="onboarding-lesson"><span class="home-kicker">体验一节示例课</span><h2>正数和负数</h2><p>从理解概念，到找到薄弱点，再练习与复习。</p><div class="onboarding-modes">${[['learn','学习','book','读讲解，理解概念'],['tale','物语模式','practice','做测评，发现薄弱点'],['flow','心流模式','flow','针对薄弱点练习'],['review','复习','cards','用记忆卡片回顾']].map(([mode,label,i,desc])=>`<button data-action="guide-sample" data-mode="${mode}" aria-label="体验${label}"><span class="onboarding-mode-icon">${icon(i,23)}</span><strong>${label}</strong><span>${desc}</span></button>`).join('')}</div><button class="btn btn-primary" data-action="guide-sample" data-mode="learn">开始学习</button><p class="onboarding-footnote">示例课用于熟悉流程。</p></article><article class="onboarding-create"><span class="onboarding-book" aria-hidden="true">${icon('book',34)}</span><h2>创建自己的课程</h2><p>填写名称，按需添加标签。</p><p>上传材料时，选择教材或习题；教材用来生成大纲。</p><button class="btn" data-action="create">创建课程</button></article></div><button class="text-button onboarding-help" data-action="help">使用说明</button></section>`;}
 function resumeCourse(id){const c=data.courses.find(c=>c.id===id);if(!c)return;if(c.journeyManaged){void journey.openExisting(id).catch(err=>toast(err.message));return;}const target=resumeTarget(c);if(target){state.courseId=c.id;studyRoute(target.topic.id,target.mode);}else{mutate(c.id,x=>({...x,opened:Date.now()}));route('course',c.id);}}
@@ -3654,7 +3622,7 @@ function storePage(){return rewardsStore.render();}
 const communityView=window.createCommunityView({renderCamp:()=>dailyView.community(),esc,icon,uid,toast,render,showDialog,closeDialog,getData:()=>data,commit:commitRewards,home:()=>route('home')});
 const study=window.createStudyExperience({esc,icon,modes:lessonModes,brand,getCourse:currentCourse,findTopic,topics,lessonFor,unitGroups,mutate,uid,toast,render,showDialog,closeDialog,feedbackMessage,navigate:studyRoute,back:()=>route('course',state.courseId),note:topicEditor,materials:courseMaterials,openMaterial,readFile:readMaterial,answer:(id,mode,choice)=>{learningView={topicId:id,mode};saveAnswer(choice);}});
 const studyTime=window.StudyTime.createTracker();
-const homeDashboard=window.createHomeDashboard({esc,icon,coverSource,flowTarget:quickFlowTopic,tracker:studyTime,learningState:c=>v02.model(c),plan:()=>dailyView.plan(),today:()=>dailyView.today(),rewards:()=>dailyView.rewards()});
+const homeDashboard=window.createHomeDashboard({esc,icon,coverSource,flowTarget:quickFlowTopic,tracker:studyTime,learningState:c=>v02.model(c),plan:()=>dailyView.plan(),today:()=>dailyView.today()});
 const dailyView=window.createDailyView({esc,icon,showDialog,closeDialog,toast,render,getCourses:()=>data.courses.filter(c=>v02.authorized(c)),tracker:studyTime,guidance:()=>v02.homeAction(),next:id=>{const c=data.courses.find(c=>c.id===id);if(c)void v02.launch(c).catch(err=>toast(err.message));else route('home');},launch:(mode,courseId)=>{closeDialog();const c=data.courses.find(c=>c.id===courseId)||data.courses.find(c=>c.physicsQuest);if(!c){toast('请先添加课程');return;}const t=c.physicsQuest?window.PhysicsQuest.resumeTopic(c):resumeTarget(c)?.topic||topics(c)[0];if(!t){route('course',c.id);return;}if(mode!=='flow')window.PhysicsPlayRequest=mode;location.hash='course/'+encodeURIComponent(c.id)+'/flow/'+encodeURIComponent(t.id);}});
 function render(){if(state.view==='course-session'){document.documentElement.dataset.theme=data.theme;document.documentElement.dataset.accent=data.accent;try{app.innerHTML=shell(v02.page());}catch(err){app.innerHTML=shell(`<p>${esc(err.message)}</p><a href="#course/${encodeURIComponent(state.courseId)}">返回课程</a>`);}return;}if(state.view==='journey'){document.documentElement.dataset.theme=data.theme;document.documentElement.dataset.accent=data.accent;app.innerHTML=shell(journey.render());document.title="心流物语 · 我的学习";return;}clearTimeout(toolboxCloseTimer);document.documentElement.dataset.theme=data.theme;document.documentElement.dataset.accent=data.accent;document.documentElement.dataset.cover=data.cover;app.innerHTML=state.view==='study'?study.render():shell(state.view==='course'?coursePage():state.view==='tools'?toolbox():state.view==='store'?storePage():state.view==='community'?communityView.render():state.view==='guide'?guidePage():home());document.title=`${state.view==='study'?findTopic(learningView.topicId)?.name:state.view==='course'?currentCourse()?.name:state.view==='tools'?'工具箱':state.view==='store'?'积分商城':state.view==='community'?'学习社群':state.view==='guide'?'新手导引':'我的课程'} · 心流物语`;if(state.view==='study')study.afterRender();homeDashboard.attach();}
 
