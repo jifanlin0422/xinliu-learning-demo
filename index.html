@@ -424,7 +424,8 @@ dialog{padding:0;border:1px solid var(--line);border-radius:22px;color:var(--ink
 .workspace-tools-all{display:block;margin:20px 0 0;padding:5px 2px;color:#5f6368;font-size:14px;line-height:22px;transition:color .14s}
 /* Local font preference: no third-party font binary is distributed. */
 :root{--workspace-title-font:"方正小标宋_GBK","FZXiaoBiaoSong-B05","FZXiaoBiaoSong-B05S","FZXiaoBiaoSong-B05T","Songti SC","STSong","SimSun",serif}
-.workspace-brand,.workspace-nav-item,.workspace-tool-link,.workspace-tools-all,.workspace-shell :is(h1,h2,h3){font-family:var(--workspace-title-font);font-synthesis:none}
+.workspace-brand,.workspace-tool-link,.workspace-tools-all,.workspace-shell :is(h1,h2,h3){font-family:var(--workspace-title-font);font-synthesis:none}
+.workspace-nav-item{font-family:"Xinliu Route Rounded","Yuanti SC","PingFang SC",sans-serif;font-synthesis:none}
 .workspace-shell .home-heading h1,.workspace-shell .recent-study-copy h2,.workspace-shell .guide-entry-card h2,.workspace-shell .card-info h3{font-weight:400}
 .workspace-actions{margin-left:auto;display:flex;align-items:center;gap:10px;flex-shrink:0}
 .workspace-actions .icon-btn{width:36px;height:36px;padding:0;color:#727272;background:transparent;border-radius:10px;transition:color .15s}
@@ -684,8 +685,8 @@ dialog .btn,.type-choice{border:0;box-shadow:0 2px 8px #24304c13}
 .workspace-shell .home-workspace .home-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 24px}
 .home-title{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;min-width:0}
 .home-title small{font-size:14px;color:var(--muted)}
-.workspace-shell .home-create{display:inline-flex;align-items:center;gap:7px;flex-shrink:0;background:var(--surface);border:1px solid var(--line);min-height:44px;box-shadow:none;color:var(--ink)}
-.workspace-shell .home-create:hover{color:var(--brand-red);border-color:var(--brand-red)}
+
+
 .home-library-tools{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
 .home-workspace .search-field{width:230px;min-height:44px}
 .home-workspace .sort-select{min-height:44px}
@@ -712,8 +713,20 @@ dialog .btn,.type-choice{border:0;box-shadow:0 2px 8px #24304c13}
 .home-empty-library{font-size:14px;line-height:1.8;color:var(--muted);grid-column:1/-1;padding:18px 0}
 .home-workspace :is(button,summary,select,input):focus-visible{outline:2px solid var(--brand-red);outline-offset:3px}
 @media(max-width:1100px){.workspace-shell .hd-slide .recent-study-copy h2{font-size:24px}.hd-course-actions{gap:6px 12px}.hd-slide .recent-study-copy{padding-left:14px}}
-@media(max-width:580px){.home-title{flex-direction:column;align-items:flex-start;gap:4px}.home-title small{font-size:13px}.workspace-shell .home-create{padding:10px 12px}.hd-carousel .hd-slide{grid-template-columns:32% minmax(0,1fr)}.workspace-shell .hd-slide .recent-study-copy h2{font-size:21px}.hd-slide .recent-study-copy p{font-size:14px}.hd-course-actions{margin-top:18px;gap:4px}.hd-course-actions .text-button{font-size:12px}.home-library-tools{gap:12px}.home-workspace .search-field{flex:1;width:0;min-width:0}.hd-carousel-footer{padding-inline:12px}.hd-carousel-controls{gap:0}.hd-carousel-controls .hd-icon-button{width:32px;height:40px}.hd-dot{width:21px}.hd-dots{gap:0}.hd-carousel-controls [data-hd=rotation]{margin-right:0}.hd-schedule .dj-week button{font-size:14px}}
+@media(max-width:580px){.home-title{flex-direction:column;align-items:flex-start;gap:4px}.home-title small{font-size:13px}.hd-carousel .hd-slide{grid-template-columns:32% minmax(0,1fr)}.workspace-shell .hd-slide .recent-study-copy h2{font-size:21px}.hd-slide .recent-study-copy p{font-size:14px}.hd-course-actions{margin-top:18px;gap:4px}.hd-course-actions .text-button{font-size:12px}.home-library-tools{gap:12px}.home-workspace .search-field{flex:1;width:0;min-width:0}.hd-carousel-footer{padding-inline:12px}.hd-carousel-controls{gap:0}.hd-carousel-controls .hd-icon-button{width:32px;height:40px}.hd-dot{width:21px}.hd-dots{gap:0}.hd-carousel-controls [data-hd=rotation]{margin-right:0}.hd-schedule .dj-week button{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.hd-carousel .hd-slide:not([hidden]){animation:none}}
+
+/* Course creation belongs to the shelf and stays first while searching/sorting. */
+.home-main .home-create{color:var(--ink);padding:28px;gap:20px;border:1px solid transparent;box-shadow:var(--workspace-shadow);transition:transform .16s,box-shadow .16s,border-color .16s}
+.home-main .home-create strong{font-family:"Xinliu Route Rounded","Yuanti SC","PingFang SC",sans-serif;font-size:18px;font-weight:400;color:var(--ink)}
+.home-create-symbol{display:grid;place-items:center;width:64px;height:64px;border:1px solid var(--line);border-radius:50%;color:var(--brand-red);background:var(--surface);box-shadow:0 3px 0 var(--line)}
+.home-main .home-create:hover{border-color:var(--brand-red);box-shadow:var(--workspace-hover);transform:translateY(-2px)}
+.home-main .home-create:active{transform:translateY(2px);box-shadow:0 1px 3px #0000000c}
+[data-theme=dark] .home-main .home-create{background:var(--surface);border-color:transparent}
+[data-theme=dark] .home-main .home-create:hover{background:var(--surface);border-color:var(--brand-red)}
+[data-theme=dark] .home-main .home-create strong{color:var(--ink)}
+@media(max-width:600px){.home-main .home-create{min-height:160px;gap:14px}.home-create-symbol{width:52px;height:52px}}
+@media(prefers-reduced-motion:reduce){.home-main .home-create{transition:none}}
 
 </style>
 <style>
@@ -914,10 +927,21 @@ dialog .btn,.type-choice{border:0;box-shadow:0 2px 8px #24304c13}
 .ad-fox-flow .pq-journey-heading strong{font-size:14px}
 .ad-fox-flow .pq-journey-fill{animation-duration:650ms}
 .ad-fox-flow .pq-fox-character,.ad-fox-flow .pq-fox-tail,.ad-fox-flow .pq-fox-head{animation-duration:700ms}
-.ad-fox-flow .fc-settings{display:flex;justify-content:flex-end;margin-top:24px;font-size:13px}
-.ad-fox-flow .fc-settings button{min-height:44px}
 [data-theme=dark] .ad-fox-flow{--pq-paper:#22252c;--pq-ink:#e9e7eb}
 @media(max-width:600px){.ad-fox-flow .pq-journey-body{min-height:92px}.ad-fox-flow .pq-journey-note{margin-top:-16px}.ad-fox-flow .pq-journey{margin-bottom:18px}}
+
+/* Tactile answer tiles shared by round-based and five-rank flow. */
+.ad-fox-flow,.pq-focus{--flow-choice-edge:#dce1e7;--flow-choice-hover:#bdc7d4;--flow-choice-selected:#8f6572;--flow-choice-correct:#9bbca9;--flow-choice-wrong:#d4a6ae}
+[data-theme=dark] .ad-fox-flow,[data-theme=dark] .pq-focus{--flow-choice-edge:#111822;--flow-choice-hover:#4e5e72;--flow-choice-selected:#a37786;--flow-choice-correct:#527b65;--flow-choice-wrong:#975e6b}
+.ad-fox-flow .ad-options,.pq-focus .pq-options{gap:16px}
+.ad-fox-flow .ad-option,.pq-focus .pq-option{box-shadow:0 4px 0 var(--flow-choice-edge),0 5px 9px #18253608;transition:transform .13s,box-shadow .13s,border-color .13s}
+.ad-fox-flow .ad-option:not(:disabled):hover,.pq-focus .pq-option:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 5px 0 var(--flow-choice-hover),0 7px 12px #1825360a}
+.ad-fox-flow .ad-option[aria-pressed=true],.pq-focus .pq-option.is-selected{box-shadow:0 4px 0 var(--flow-choice-selected)}
+.ad-fox-flow .ad-option.is-correct,.pq-focus .pq-option.is-correct:disabled{box-shadow:0 4px 0 var(--flow-choice-correct)}
+.ad-fox-flow .ad-option.is-wrong,.pq-focus .pq-option.is-selected:not(.is-correct):disabled{box-shadow:0 4px 0 var(--flow-choice-wrong)}
+.ad-fox-flow .ad-option:not(:disabled):active,.pq-focus .pq-option:not(:disabled):active{transform:translateY(3px);box-shadow:0 1px 0 var(--flow-choice-hover)}
+.ad-fox-flow .ad-option:focus-visible,.pq-focus .pq-option:focus-visible{outline:2px solid var(--flow-choice-selected);outline-offset:5px}
+@media(prefers-reduced-motion:reduce){.ad-fox-flow .ad-option,.pq-focus .pq-option{transition:none}}
 
 </style>
 <style>
@@ -1895,8 +1919,6 @@ window.createAdaptiveExperience=function(ctx){
  let autoNext=null;
  const companion=window.FlowCompanion;
  let responseMoment=null;
- let animationHidden=false;
- try{animationHidden=localStorage.getItem('xinliu-flow-animation-hidden')==='true';}catch{}
  const sourceResolver=window.QuestionSources.create(ctx.readFile);
  const topic=()=>ctx.getTopic(),course=()=>ctx.getCourse(),store=()=>topic()?.learning?.adaptive||{};
  const key=()=>course()?.id+':'+topic()?.id+':'+mode;
@@ -1928,7 +1950,7 @@ window.createAdaptiveExperience=function(ctx){
  function setup(){return `<section class="ad-ready"><span class="ad-eyebrow">${mode==='flow'?'心流模式':'物语模式'}</span><h1>${esc(topic().name)}</h1>${error?`<p role="alert">${esc(error)}</p>${button('retry','再试一次','','ad-primary')}`:'<div class="ad-ready-placeholder" aria-hidden="true"><i></i><i></i><i></i></div><p role="status">正在准备题目…</p>'}${button('pause','返回课程','','ad-quiet')}</section>`;}
  function mount(){
   const d=store().diagnostic,r=mode==='flow'?flowPlan():A.latest(topic()),flow=store().flow;
-  if(mode==='flow'&&flow?.feedback&&responseMoment?.key===flowEventKey(flow))companion?.animate(document.querySelector('.ad-fox-flow .pq-journey'),{elapsed:Date.now()-responseMoment.at,before:responseMoment.before,value:A.roundCount(flow),max:flow.round?.limit||A.ROUND_LIMIT,correct:flow.feedback.correct,checkpoint:flow.status==='complete'||flow.round?.status==='ended',enabled:!animationHidden});
+  if(mode==='flow'&&flow?.feedback&&responseMoment?.key===flowEventKey(flow))companion?.animate(document.querySelector('.ad-fox-flow .pq-journey'),{elapsed:Date.now()-responseMoment.at,before:responseMoment.before,value:A.roundCount(flow),max:flow.round?.limit||A.ROUND_LIMIT,correct:flow.feedback.correct,checkpoint:flow.status==='complete'||flow.round?.status==='ended'});
   syncAutoNext();if(!activeKey||busy||error)return;
   if(mode==='tale'){if(d?.status!=='active'&&(!r||showSetup))void generate('tale');}
   else if(!r)ctx.navigate(topic().id,'tale');
@@ -1966,7 +1988,7 @@ window.createAdaptiveExperience=function(ctx){
    content=answeredQuestion?questionCard(answeredQuestion,f,true):f.status==='complete'?`<section class="ad-completion"><div class="ad-master-crown">${A.badgeSVG('master')}</div><h2>全部通关</h2><p>完成了 ${f.attempts.length} 道练习</p><div>${button('go-tale',r.practice?'物语测评':'回看报告','','ad-button')}${button('retake','再测一次','','ad-primary')}</div></section>`:f.round?.status==='ended'?roundSummary(f):f.question?questionCard(f.question,f,true):setup();
    if(f.status!=='complete'&&f.round?.status!=='ended')content+=`<div class="ad-session-links">${button('finish-round','结束本轮','','ad-quiet')}${button('go-tale',r.practice?'物语测评':'查看报告','','ad-quiet')}</div>`;
   }
-  return `<div class="ad-flow-layout ad-fox-flow"><div class="ad-flow-main"><div class="ad-session-heading"><div><span class="ad-eyebrow">心流模式</span><h1>${esc(topic().name)}</h1></div></div>${journey(valid,!!r&&!r.weakSkills.length)}${content}<div class="fc-settings">${button('animation',animationHidden?'反馈动效：关':'反馈动效：开',`aria-pressed="${!animationHidden}"`,'ad-quiet')}</div></div></div>`;
+  return `<div class="ad-flow-layout ad-fox-flow"><div class="ad-flow-main"><div class="ad-session-heading"><div><span class="ad-eyebrow">心流模式</span><h1>${esc(topic().name)}</h1></div></div>${journey(valid,!!r&&!r.weakSkills.length)}${content}</div></div>`;
  }
  function roundSummary(f){
   const r=f.round,g=r.rating;
@@ -1990,7 +2012,6 @@ window.createAdaptiveExperience=function(ctx){
  case 'retry':error='';ctx.redraw();break;
  case 'choose':if(!busy){choice=Number(target.dataset.choice);submit();}break;case 'submit':submit();break;
  case 'next-tale':if(mode==='tale')advanceQuestion();break;
- case 'animation':responseMoment=null;animationHidden=!animationHidden;try{localStorage.setItem('xinliu-flow-animation-hidden',String(animationHidden));}catch{}ctx.redraw();break;
  case 'cancel':job?.abort();break;case 'dismiss':error='';ctx.redraw();break;
  case 'retake':pendingSetup=topic().id;showSetup=true;ctx.navigate(topic().id,'tale');if(mode==='tale'){pendingSetup=null;ctx.redraw();}break;
  case 'show-report':showSetup=false;ctx.redraw();break;
@@ -2847,7 +2868,7 @@ root.createPhysicsExperience=function(ctx){
    body=milestone?feedback(f,q):`<div class="pq-question"><div class="pq-question-meta"><span>${q.type==='multiple'?'多选题':q.type==='order'?'按顺序点选':'单选题'}${s.recovery?' · 巩固练习':''}</span>${trial?'<span>独立完成试炼</span>':''}</div><h2 tabindex="-1" id="pq-question-title">${esc(q.prompt).replace(/\n/g,'<br>')}</h2>${q.level===1?`<p class="pq-cue">${esc(n.formula)}</p>`:''}${options(q,s.answer||selected,!!f)}${s.hinted?`<p class="pq-hint">${esc(q.hint||n.formula)}</p>`:''}${f?feedback(f,q):`<div class="pq-controls">${trial?'<span></span>':btn('hint','给我提示','','pq-quiet')}${btn('submit','确认答案',selected.length&&(q.type!=='order'||selected.length===q.options.length)?'':'disabled','pq-primary')}</div>`}</div>`;
   }
   const points=f?earned(f):0;
-  return `<main class="pq-main pq-focus" id="main"><header class="pq-focus-top">${btn('back',closeIcon,'aria-label="保存并返回课程" title="保存并返回课程"','pq-exit')}<h1>${esc(n.title)}</h1><div class="pq-mini-stats"><span class="pq-combo ${s.combo>=10?'is-blazing':s.combo>=3?'is-warm':''}" aria-label="${s.combo} 连胜，最高 ${s.bestCombo} 连胜" title="最高连胜 ${s.bestCombo}">${flame}<b data-count-from="${Math.max(0,s.combo-1)}" data-count-to="${s.combo}">${s.combo}</b><small>连胜</small></span><span class="pq-total-xp"><b data-count-from="${s.xp-points}" data-count-to="${s.xp}">${s.xp}</b><small>XP</small></span></div></header>${progress(s)}<section class="pq-arena ${milestone?'pq-arena-reward':''}">${body}</section><footer class="pq-tools">${rules()}<details><summary>练习设置</summary><div class="pq-settings"><div class="pq-play-links">${btn('play-start','无限练习','data-play="endless"')}${btn('play-start','模拟对战','data-play="battle"')}</div><div class="pq-mode-links">${btn('mode','知识讲解','data-mode="learn"')}${btn('mode','基础检测','data-mode="tale"')}${btn('mode','复习本节','data-mode="review"')}</div>${btn('effects',s.effects===false?'反馈动效：关':'反馈动效：开',`aria-pressed="${s.effects!==false}"`)}${celebration?`<details class="pq-celebration-previews"><summary>预览通关庆祝</summary><p>仅预览，不改变段位或 XP。</p><div>${Q.RANKS.map((r,i)=>btn('preview',r.name,`data-rank="${i+1}"`)).join('')}</div></details>`:''}<p>${status===true?'本机 Codex 已连接':status===false?'预置题练习；本机版可连接 Codex':'正在检查本机 Codex…'}</p>${btn('generate',busy?'正在补充新题…':'补充当前难度新题',busy?'disabled':'')}${btn('auto',s.autoCodex===false?'自动补题：关':'自动补题：开',`aria-pressed="${s.autoCodex!==false}"`)}<small>新题生成使用本机 Codex 额度。</small></div></details></footer>${busy?'<p class="pq-caption" role="status">正在补充新题，可以继续作答…</p>':''}${error?`<p class="pq-error" role="status">${esc(error)}</p>`:''}</main>`;
+  return `<main class="pq-main pq-focus" id="main"><header class="pq-focus-top">${btn('back',closeIcon,'aria-label="保存并返回课程" title="保存并返回课程"','pq-exit')}<h1>${esc(n.title)}</h1><div class="pq-mini-stats"><span class="pq-combo ${s.combo>=10?'is-blazing':s.combo>=3?'is-warm':''}" aria-label="${s.combo} 连胜，最高 ${s.bestCombo} 连胜" title="最高连胜 ${s.bestCombo}">${flame}<b data-count-from="${Math.max(0,s.combo-1)}" data-count-to="${s.combo}">${s.combo}</b><small>连胜</small></span><span class="pq-total-xp"><b data-count-from="${s.xp-points}" data-count-to="${s.xp}">${s.xp}</b><small>XP</small></span></div></header>${progress(s)}<section class="pq-arena ${milestone?'pq-arena-reward':''}">${body}</section><footer class="pq-tools">${rules()}<details><summary>练习设置</summary><div class="pq-settings"><div class="pq-play-links">${btn('play-start','无限练习','data-play="endless"')}${btn('play-start','模拟对战','data-play="battle"')}</div><div class="pq-mode-links">${btn('mode','知识讲解','data-mode="learn"')}${btn('mode','基础检测','data-mode="tale"')}${btn('mode','复习本节','data-mode="review"')}</div>${celebration?`<details class="pq-celebration-previews"><summary>预览通关庆祝</summary><p>仅预览，不改变段位或 XP。</p><div>${Q.RANKS.map((r,i)=>btn('preview',r.name,`data-rank="${i+1}"`)).join('')}</div></details>`:''}<p>${status===true?'本机 Codex 已连接':status===false?'预置题练习；本机版可连接 Codex':'正在检查本机 Codex…'}</p>${btn('generate',busy?'正在补充新题…':'补充当前难度新题',busy?'disabled':'')}${btn('auto',s.autoCodex===false?'自动补题：关':'自动补题：开',`aria-pressed="${s.autoCodex!==false}"`)}<small>新题生成使用本机 Codex 额度。</small></div></details></footer>${busy?'<p class="pq-caption" role="status">正在补充新题，可以继续作答…</p>':''}${error?`<p class="pq-error" role="status">${esc(error)}</p>`:''}</main>`;
  }
  function feedback(f,q){
   const s=record(),prom=f.event==='promotion',stage=f.event==='stage',fail=f.event==='retry',points=earned(f);
@@ -2870,7 +2891,6 @@ root.createPhysicsExperience=function(ctx){
   if(!celebration)return;const s=record(),f=s.feedback,preview=Number.isInteger(previewRank),moment=moments.get(momentKey(s));
   if(!preview&&(!f||f.event!=='promotion'||!s.passed.includes(f.rank)||!moment||moment.celebrated||s.phase!=='feedback'))return;
   if(!preview)moment.celebrated=true;
-  if(!preview&&s.effects===false)return;
   const rank=preview?previewRank:f.rank;
   if(rank<1||rank>5)return;
   const all=ctx.getCourse().sections.flatMap(c=>c.topics),next=all[all.findIndex(t=>t.id===topic().id)+1],unlocked=!preview&&rank===3&&next&&Q.unlocked(ctx.getCourse(),next.id);
@@ -2884,7 +2904,7 @@ root.createPhysicsExperience=function(ctx){
  function animateFeedback(){
   if(play()?.active||ctx.getMode()!=='flow')return;
   const s=record(),f=s.feedback,el=document.querySelector('.pq-focus'),moment=moments.get(momentKey(s)),began=moment?.at;
-  if(!el||!f||began===undefined||s.effects===false||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(!el||!f||began===undefined||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const elapsed=performance.now()-began;if(elapsed>2400)return;
   if(!f.correct)el.classList.add('pq-fx-correction');
   el.style.setProperty('--pq-fx-offset',`-${Math.round(elapsed)}ms`);el.classList.add('pq-fx-playing');
@@ -2935,7 +2955,7 @@ root.createPhysicsExperience=function(ctx){
  case 'pq-generate':void generate();break;
  case 'pq-auto':mutate(s=>{s.autoCodex=s.autoCodex===false;});break;
  case 'pq-preview':celebrate(Number(target.dataset.rank));break;
- case 'pq-effects':mutate(s=>{s.effects=s.effects===false;});break;
+
  case 'pq-review-submit':if(selected.length){review={question:q,answer:[...selected]};ctx.redraw();}break;
  case 'pq-review-next':{const r=record(),bank=root.PhysicsBank.forNode(node()).filter(x=>x.level<=Math.max(1,r.rank-1)&&!x.trial);review={question:bank[Math.floor(Math.random()*bank.length)]};selected=[];ctx.redraw();break;}
  }return true;}
@@ -4356,13 +4376,13 @@ function quickFlowTopic(c){
  return resumeTarget(c)?.topic||(c.route||[]).map(id=>all.find(t=>t.id===id)).find(Boolean)||all[0]||null;
 }
 function card(c){const count=type=>c.materials.filter(m=>m.type===type).length,quickTopic=quickFlowTopic(c),recommendation=v02.model(c).recommendation;return `<article class="course-card ${quickTopic?'has-quick-start':''}"><button class="course-open" data-action="open" data-id="${esc(c.id)}" aria-label="打开课程 ${esc(c.name)}"><div class="course-cover tone-${esc(c.tone||'blue')}"><img src="${window.STUDIO_COVER_ASSETS?.[courseCover(c)]||`assets/course-${courseCover(c)}.webp`}" alt="" width="960" height="640" decoding="async"></div><div class="card-info"><h3 title="${esc(c.name)}">${esc(c.name)}</h3>${v02.cardState(c)}<div class="card-tags">${c.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="card-bottom"><span class="material-count" aria-label="${count('textbook')} 份教材，${count('exercise')} 份习题">${icon('book',15)}${count('textbook')}<i></i>${icon('practice',15)}${count('exercise')}</span>${c.sample?'<span class="sample-tag">示例</span>':''}</div></div></button>${quickTopic?`<div class="course-quick-layer"><button class="course-quick-start" data-action="v02-next" data-course="${esc(c.id)}" aria-label="${esc(c.name)}：${esc(recommendation.label)}" title="${esc(recommendation.label)}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5v14l11-7Z" fill="currentColor"/></svg></button></div>`:''}<button class="menu-trigger" data-action="menu" data-id="${esc(c.id)}" aria-label="管理课程 ${esc(c.name)}" aria-expanded="${state.menu===c.id}">${icon('more',18)}</button>${state.menu===c.id?`<div class="card-menu"><button data-action="edit" data-id="${esc(c.id)}">${icon('edit',16)}编辑课程</button><button class="danger" data-action="delete" data-id="${esc(c.id)}">${icon('trash',16)}移除课程</button></div>`:''}</article>`;}
-function grid(){const list=data.courses.filter(c=>v02.authorized(c)).filter(c=>`${c.name} ${c.tags.join(' ')}`.toLowerCase().includes(state.query.toLowerCase())).sort((a,b)=>state.sort==='name'?a.name.localeCompare(b.name,'zh'):state.sort==='newest'?b.created-a.created:b.opened-a.opened);return list.length?list.map(card).join(''):state.query?`<div class="empty-state">${icon('search',26)}<p>没有找到课程</p><button class="btn" data-action="clear-search">清除搜索</button></div>`:`<p class="home-empty-library">课程会保存在这里，随时回来继续学习。</p>`;}
+function grid(){const list=data.courses.filter(c=>v02.authorized(c)).filter(c=>`${c.name} ${c.tags.join(' ')}`.toLowerCase().includes(state.query.toLowerCase())).sort((a,b)=>state.sort==='name'?a.name.localeCompare(b.name,'zh'):state.sort==='newest'?b.created-a.created:b.opened-a.opened);return `<button type="button" class="add-card home-create" data-action="create"><span class="home-create-symbol" aria-hidden="true">${icon('plus',28)}</span><strong>创建课程</strong></button>`+(list.length?list.map(card).join(''):state.query?`<div class="empty-state">${icon('search',26)}<p>没有找到课程</p><button class="btn" data-action="clear-search">清除搜索</button></div>`:`<p class="home-empty-library">课程会保存在这里，随时回来继续学习。</p>`);}
 function resumeTarget(c){const saved=c?.lastStudy;if(!saved||!lessonModes.some(m=>m[0]===saved.mode))return null;const topic=topics(c).find(t=>t.id===saved.topicId);return topic?{topic,mode:saved.mode}:null;}
 function recentCourse(){const studied=data.courses.filter(c=>resumeTarget(c));return studied.length?studied.sort((a,b)=>(b.lastStudy.at||0)-(a.lastStudy.at||0))[0]:[...data.courses].sort((a,b)=>(b.opened||0)-(a.opened||0))[0]||null;}
 function coverSource(c){const name=courseCover(c);return window.STUDIO_COVER_ASSETS?.[name]||`assets/course-${name}.webp`;}
 function guideMarks(){return `<div class="guide-marks" aria-hidden="true">${['book','practice','flow','cards'].map(n=>`<span>${icon(n,22)}</span>`).join('')}</div>`;}
 function homeHighlights(){return homeDashboard.render(data.courses.filter(c=>v02.authorized(c)));}
-function home(){return `<div class="home-workspace"><header class="section-heading home-heading"><div class="home-title"><h1>我的课程</h1></div><button class="btn home-create" data-action="create">${icon('plus',16)}创建课程</button></header>${homeHighlights()}<section class="courses-section" aria-label="课程书架"><div class="section-tools home-library-tools"><label class="search-field">${icon('search',16)}<input type="search" id="course-search" value="${esc(state.query)}" placeholder="搜索课程" aria-label="搜索课程"></label><select id="sort" class="sort-select" aria-label="课程排序"><option value="recent" ${state.sort==='recent'?'selected':''}>最近打开</option><option value="newest" ${state.sort==='newest'?'selected':''}>最近创建</option><option value="name" ${state.sort==='name'?'selected':''}>名称排序</option></select></div><div class="course-grid" id="course-grid">${grid()}</div></section></div>`;}
+function home(){return `<div class="home-workspace"><h1 class="sr-only">课程工作台</h1>${homeHighlights()}<section class="courses-section" aria-label="课程书架"><div class="section-tools home-library-tools"><label class="search-field">${icon('search',16)}<input type="search" id="course-search" value="${esc(state.query)}" placeholder="搜索课程" aria-label="搜索课程"></label><select id="sort" class="sort-select" aria-label="课程排序"><option value="recent" ${state.sort==='recent'?'selected':''}>最近打开</option><option value="newest" ${state.sort==='newest'?'selected':''}>最近创建</option><option value="name" ${state.sort==='name'?'selected':''}>名称排序</option></select></div><div class="course-grid" id="course-grid">${grid()}</div></section></div>`;}
 
 function guidePage(){return `<section class="onboarding-page"><div class="breadcrumb"><button data-action="home">我的课程</button>${icon('chevron',13)}<span>新手导引</span></div><header class="onboarding-heading"><h1>从第一节课开始</h1><p>先试一节课，再创建自己的课程。</p></header><div class="onboarding-layout"><article class="onboarding-lesson"><span class="home-kicker">体验一节示例课</span><h2>正数和负数</h2><p>从理解概念，到找到薄弱点，再练习与复习。</p><div class="onboarding-modes">${[['learn','学习','book','读讲解，理解概念'],['tale','物语模式','practice','做测评，发现薄弱点'],['flow','心流模式','flow','针对薄弱点练习'],['review','复习','cards','用记忆卡片回顾']].map(([mode,label,i,desc])=>`<button data-action="guide-sample" data-mode="${mode}" aria-label="体验${label}"><span class="onboarding-mode-icon">${icon(i,23)}</span><strong>${label}</strong><span>${desc}</span></button>`).join('')}</div><button class="btn btn-primary" data-action="guide-sample" data-mode="learn">开始学习</button><p class="onboarding-footnote">示例课用于熟悉流程。</p></article><article class="onboarding-create"><span class="onboarding-book" aria-hidden="true">${icon('book',34)}</span><h2>创建自己的课程</h2><p>填写名称，按需添加标签。</p><p>上传材料时，选择教材或习题；教材用来生成大纲。</p><button class="btn" data-action="create">创建课程</button></article></div><button class="text-button onboarding-help" data-action="help">使用说明</button></section>`;}
 function resumeCourse(id){const c=data.courses.find(c=>c.id===id);if(!c)return;if(c.journeyManaged){void journey.openExisting(id).catch(err=>toast(err.message));return;}const target=resumeTarget(c);if(target){state.courseId=c.id;studyRoute(target.topic.id,target.mode);}else{mutate(c.id,x=>({...x,opened:Date.now()}));route('course',c.id);}}
