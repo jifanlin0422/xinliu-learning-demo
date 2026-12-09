@@ -1508,6 +1508,11 @@ dialog:has(:is(.exploration-entry,.exploration-history,.exploration-report))::ba
 .exploration-history-entry{display:flex;align-items:center;justify-content:space-between;width:100%;gap:16px;border:0;border-top:1px solid var(--line);background:none;color:var(--muted);padding:20px 0 0;font-size:13px;min-height:48px}
 .exploration-history-entry span{display:flex;align-items:center;gap:8px}
 .exploration-back{font-size:13px;margin-bottom:16px;min-height:36px}
+.exploration-report-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.exploration-report-toolbar .exploration-back{margin:0;min-height:44px}
+.exploration-report-toolbar .exploration-open-full{min-height:44px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--surface);box-shadow:0 4px 0 var(--line)}
+.exploration-report-toolbar .exploration-open-full:hover{background:var(--soft)}
+.exploration-report-toolbar .exploration-open-full:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
 .exploration-filters{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:4px}
 .exploration-filters button{padding:12px 0;min-height:44px;border-bottom:2px solid transparent;border-radius:0;color:var(--muted)}
 .exploration-filters [aria-pressed=true]{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
@@ -4165,7 +4170,7 @@ root.createCourseExperience=function(ctx){
   if(returnTo==='history')explorationView.scroll=document.querySelector('dialog .dialog-body')?.scrollTop||0;
   explorationView={...explorationView,courseId:c.id,chapterId:ch?.id||null,returnTo};
   const a=explorationAttrs(c,ch);
-  ctx.showDialog('答卷记录',`<div class="exploration-report" data-session="${e(s.id)}">${button('exploration-return',returnTo==='entry'?'返回探索物语':'返回记录',a,'text-button exploration-back')}${markedPaper(c,s,model(c),{compact:true})}</div>`,'',s.scopeSnapshot?.courseName||c.name);
+  ctx.showDialog('答卷记录',`<div class="exploration-report" data-session="${e(s.id)}"><div class="exploration-report-toolbar">${button('exploration-return',returnTo==='entry'?'返回探索物语':'返回记录',a,'text-button exploration-back')}${button('exploration-full-report','打开完整答卷',`${a} data-session="${e(s.id)}"`,'btn exploration-open-full')}</div>${markedPaper(c,s,model(c),{compact:true})}</div>`,'',s.scopeSnapshot?.courseName||c.name);
  }
  function storyRecords(c,m){
   const sessions=[...S.records(read(),journey(),c).sessions].filter(S.isExploration).sort((a,b)=>(b.endedAt||b.createdAt||0)-(a.endedAt||a.createdAt||0)),hasLegacy=c.sections.some(ch=>ch.topics.some(t=>t.learning?.adaptive?.reports?.length)),ready=m.resourceStatus==='ready',resume=m.activeSession;
@@ -4276,6 +4281,7 @@ root.createCourseExperience=function(ctx){
    case 'v02-exploration-entry':{const ch=c.sections.find(ch=>ch.id===t.dataset.chapter);if(!ch)throw Error('章节已变化，请返回学习路线');await showExploration(c,ch);break;}
    case 'v02-exploration-history':case 'v02-exploration-filter':{const ch=c.sections.find(ch=>ch.id===t.dataset.chapter);showExplorationHistory(c,ch,a==='v02-exploration-filter'?t.dataset.filter:ch?'chapter':'all');if(a==='v02-exploration-filter')document.querySelector('.exploration-filters [aria-pressed=true]')?.focus({preventScroll:true});break;}
    case 'v02-exploration-report':showExplorationReport(c,c.sections.find(ch=>ch.id===t.dataset.chapter),t.dataset.session,t.dataset.return||'history');break;
+   case 'v02-exploration-full-report':{const s=S.session(read(),journey(),c,t.dataset.session);if(!S.isExploration(s))throw Error('这不是探索物语记录');go(c,'report',s.id);scrollTo(0,0);break;}
    case 'v02-exploration-return':{const ch=c.sections.find(ch=>ch.id===t.dataset.chapter),y=explorationView.scroll;if(explorationView.returnTo==='entry'&&ch)await showExploration(c,ch);else{showExplorationHistory(c,ch);const body=document.querySelector('dialog .dialog-body');if(body)body.scrollTop=y;}break;}
    case 'v02-exploration-resume':{const s=S.session(read(),journey(),c,t.dataset.session);if(!S.isExploration(s)||explorationResume(c)?.id!==s.id)throw Error('此探索已结束或范围已变化，请查看历史记录');await commit((state,j)=>{S.end(state,j,c,s.id,'active');S.records(state,j,c).skipped=false;});go(c,'diagnostic',s.id);break;}
    case 'v02-story-kind':if(!storyKinds.some(k=>k.id===t.dataset.kind))throw Error('未知物语分类');await preferences(c,{courseMode:'tale',storyKind:t.dataset.kind});ctx.render();document.querySelector(`[data-action="v02-story-kind"][data-kind="${t.dataset.kind}"]`)?.focus({preventScroll:true});break;
