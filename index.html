@@ -943,6 +943,19 @@ dialog .btn,.type-choice{border:0;box-shadow:0 2px 8px #24304c13}
 .ad-fox-flow .ad-option:focus-visible,.pq-focus .pq-option:focus-visible{outline:2px solid var(--flow-choice-selected);outline-offset:5px}
 @media(prefers-reduced-motion:reduce){.ad-fox-flow .ad-option,.pq-focus .pq-option{transition:none}}
 
+/* Quiet continuation; the moving medal carries the emotional response. */
+.pq-focus .pq-journey-rail{padding-top:0}
+.pq-focus .pq-next-neutral{min-width:120px;min-height:46px;border-radius:12px;background:#fff;color:#454951;border:1px solid #dce0e5;box-shadow:0 4px 0 #dce0e5;font-weight:600;transition:transform .13s,box-shadow .13s}
+.pq-focus .pq-next-neutral:hover{background:#f8f8f8;border-color:#c2c7cd}
+.pq-focus .pq-next-neutral:active{transform:translateY(3px);box-shadow:0 1px 0 #dce0e5}
+[data-theme=dark] .pq-focus .pq-next-neutral{background:#343434;color:#eee;border-color:#555;box-shadow:0 4px 0 #1c1c1c}
+[data-theme=dark] .pq-focus .pq-next-neutral:hover{background:#3e3e3e}
+[data-theme=dark] .pq-focus .pq-next-neutral:active{box-shadow:0 1px 0 #1c1c1c}
+.pq-focus.pq-fx-filling .pq-progress-medal{animation:none}
+.pq-focus.pq-fx-correction .pq-progress-medal{transform-origin:50% 70%;animation:pq-medal-sigh 900ms var(--pq-fx-offset) ease-in-out both}
+@keyframes pq-medal-sigh{0%,100%{transform:none}20%{transform:translateY(3px) rotate(-12deg) scale(1.05,.94)}42%{transform:translateY(4px) rotate(9deg)}65%{transform:translateY(4px) rotate(-5deg) scale(1.04,.96)}82%{transform:translateY(2px) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.pq-focus .pq-next-neutral{transition:none}.pq-focus.pq-fx-correction .pq-progress-medal{animation:none}}
+
 </style>
 <style>
 /* Xinliu Quest Rounded: title-only subset of ChillRoundF.
@@ -1151,6 +1164,63 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .dj-camp{max-width:850px;margin:30px auto}.dj-camp header{display:flex;align-items:center;justify-content:space-between;gap:20px}.dj-camp h2{font-size:25px;margin:0}.dj-camp p,.dj-camp-note{color:var(--muted,#737b8c);line-height:1.8}.dj-camp-note{font-size:12px}.dj-camp-self{display:flex;align-items:center;justify-content:space-between;margin:24px 0;font-size:13px;gap:16px}.dj-nameplate{display:flex;gap:8px;align-items:center;padding:8px 0}.dj-nameplate.is-framed{border:1px solid #c5a064;border-radius:8px;padding:8px 15px}.dj-feed article{padding:24px;background:var(--surface,#fff);border:1px solid var(--border,#e5e7eb);border-radius:12px;margin:14px 0}.dj-feed article>div{display:flex;justify-content:space-between;gap:10px}.dj-feed time{font-size:12px;color:var(--muted,#737b8c)}.dj-feed article button{margin-right:18px}.dj-camp-actions{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}.pq-play-result{animation:dj-open .4s ease-out}.pq-focus-top h1 small{font-size:13px;color:var(--pq-muted);font-weight:400}@media(max-width:600px){.dj-camp header,.dj-camp-self{align-items:flex-start;flex-direction:column}.pq-focus-top h1 small{display:block}}@media(prefers-reduced-motion:reduce){.pq-play-result{animation:none}}
 
 @media(max-width:760px){.dj-slots{min-height:0}.dj-play-links{padding-top:16px}}
+
+/* A small album: colored keepsakes on paper, quiet balance and exchange rows. */
+#dialog:has(.dj-collection){width:min(760px,calc(100vw - 32px));color:var(--ink);background:var(--surface)}
+#dialog:has(.dj-collection) .dialog-head{padding:28px 32px 20px;border-bottom:1px solid var(--line)}
+#dialog:has(.dj-collection) .dialog-head h2{font-family:"Xinliu Route Rounded","Yuanti SC","PingFang SC",sans-serif;font-size:27px;font-weight:400;line-height:1.4;margin-bottom:7px}
+#dialog:has(.dj-collection) .dialog-head p{font-size:13px}
+#dialog:has(.dj-collection) .dialog-body{padding:0 32px 24px}
+.dj-collection{--dc-main:#8ca3bd;--dc-deep:#657f9e;--dc-soft:#dce5ef;--dc-cream:#fff2d8;--dc-gold:#d4a15b;--dc-line:#8190a2}
+.dj-collection-art{display:block;width:100%;height:100%;overflow:visible}
+.dj-collection-art .dc-main{fill:var(--dc-main)}.dj-collection-art .dc-deep{fill:var(--dc-deep)}.dj-collection-art .dc-soft{fill:var(--dc-soft)}
+.dj-collection-art .dc-gold{fill:var(--dc-gold)}.dj-collection-art .dc-cream{fill:var(--dc-cream)}.dj-collection-art .dc-white{fill:#fff}
+.dj-collection-art .dc-line{fill:none;stroke:var(--dc-line);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.dj-collection-art .dc-shine{fill:none;stroke:#fff;stroke-opacity:.55;stroke-width:4;stroke-linecap:round}
+.dj-collection-art .dc-white-line{fill:none;stroke:var(--dc-cream);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.dj-collection-art .dc-shadow{fill:var(--ink);opacity:.07}
+.dj-collection-intro{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0 28px}
+.dj-collection-intro p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+.dj-star-balance{display:flex;align-items:baseline;gap:7px;flex-shrink:0;color:var(--muted);font-size:13px}
+.dj-star-balance svg{color:#bf8b42;align-self:center;fill:#fff0ce;stroke-width:1.7}
+.dj-star-balance strong{font-size:30px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1}
+.dj-album>header,.dj-exchanges>header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:16px}
+.dj-collection h3{margin:0;font-family:"Xinliu Route Rounded","Yuanti SC","PingFang SC",sans-serif;font-size:19px;font-weight:400;color:var(--ink)}
+.dj-album>header>span{font-size:12px;color:var(--muted)}
+.dj-collection .dj-prizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-height:400px;overflow-y:auto;padding:1px 4px 7px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.dj-collection .dj-keepsake{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 12px 16px;display:flex;flex-direction:column;align-items:center;gap:7px;box-shadow:0 4px 0 var(--line);min-width:0}
+.dj-keepsake-art{width:100px;height:100px;margin-bottom:3px}
+.dj-keepsake strong{font-family:"Xinliu Route Rounded","Yuanti SC","PingFang SC",sans-serif;font-size:17px;font-weight:400;line-height:1.5}
+.dj-keepsake time{font-size:11px;letter-spacing:.04em;color:var(--muted);font-variant-numeric:tabular-nums}
+.dj-keepsake[data-kind=question],.dj-exchange-row:has([data-id=bookmark]){--dc-main:#b7778d;--dc-deep:#8b475f}
+.dj-keepsake[data-kind=energy]{--dc-main:#d3a156;--dc-deep:#aa7737}
+.dj-keepsake[data-kind=planet]{--dc-main:#a899bc;--dc-deep:#827298}
+.dj-collection-empty{display:flex;align-items:center;gap:20px;padding:20px 0 26px;color:var(--ink)}
+.dj-collection-empty>.dj-collection-art{width:94px;height:94px;flex-shrink:0}
+.dj-collection-empty strong{font-size:15px;font-weight:500}.dj-collection-empty p{font-size:13px;color:var(--muted);margin:8px 0 0}
+.dj-exchanges{margin-top:25px;border-top:1px solid var(--line);padding-top:23px}
+.dj-exchanges>header{margin-bottom:8px}
+.dj-exchange-row{display:flex;align-items:center;gap:14px;padding:13px 0;min-height:88px}
+.dj-exchange-row+.dj-exchange-row{border-top:1px solid var(--line)}
+.dj-exchange-art{display:block;width:64px;height:64px;flex-shrink:0}
+.dj-exchange-row>div{flex:1;min-width:0}.dj-exchange-row strong{display:block;font-size:14px;font-weight:500;line-height:1.6}.dj-exchange-row small{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+.dj-exchange-button{min-height:42px;min-width:88px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;color:var(--brand-red,#940019);background:var(--surface);box-shadow:0 3px 0 var(--line);font-size:13px;transition:transform .14s,box-shadow .14s}
+.dj-exchange-button:not(:disabled):hover{border-color:var(--brand-red,#940019)}
+.dj-exchange-button:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.dj-exchange-button:disabled{color:var(--muted);background:var(--soft);box-shadow:none;cursor:default}
+.dj-exchange-button:focus-visible,.dj-collection-rules summary:focus-visible{outline:2px solid var(--brand-red,#940019);outline-offset:4px}
+.dj-collection-rules{border-top:1px solid var(--line);margin-top:8px;padding-top:8px;color:var(--muted);font-size:12px}
+.dj-collection-rules summary{cursor:pointer;padding:10px 0;min-height:40px}.dj-collection-rules p{margin:0 0 5px;font-size:12px}
+[data-theme=dark] .dj-collection{--dc-main:#8198b2;--dc-deep:#536b86;--dc-soft:#374355;--dc-cream:#ead9b9;--dc-line:#93a2b6}
+[data-theme=dark] .dj-star-balance svg{fill:#5a4427;color:#d9b779}
+[data-theme=dark] .dj-collection-art .dc-shadow{fill:#000;opacity:.2}
+@media(max-width:580px){
+ #dialog:has(.dj-collection) .dialog-head{padding:22px 20px 16px}#dialog:has(.dj-collection) .dialog-head h2{font-size:24px}#dialog:has(.dj-collection) .dialog-body{padding:0 20px 20px}
+ .dj-collection-intro{gap:14px;padding:20px 0 24px}.dj-star-balance{gap:5px}.dj-star-balance strong{font-size:25px}.dj-star-balance svg{width:18px}
+ .dj-collection-intro p{font-size:12px}.dj-collection .dj-prizes{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;max-height:360px}.dj-keepsake-art{width:84px;height:84px}
+ .dj-exchange-row{gap:10px}.dj-exchange-art{width:46px;height:52px}.dj-exchange-button{min-width:76px;padding:9px 10px}.dj-collection-empty{gap:12px}.dj-collection-empty>.dj-collection-art{width:70px;height:80px}
+}
+@media(prefers-reduced-motion:reduce){.dj-exchange-button{transition:none}}
 
 </style>
 <style>
@@ -2851,11 +2921,11 @@ root.createPhysicsExperience=function(ctx){
  function progress(s){
   const rank=Q.rules(s),trial=Q.isTrial(s),goal=trial?rank.trial:rank.goal[s.stage],count=trial?s.trial.length:s.stars;
   const charge=rankCharge(s,s.rank),moment=moments.get(momentKey(s)),before=moment?.from[s.rank-1]??charge.count;
-  let cumulative=0;const steps=[...rank.goal.map((goal,i)=>({label:String(i+1),at:(cumulative+=goal)/charge.total,done:s.stage>i||s.stage===i&&s.stars>=goal})),{label:'试炼',at:1,done:s.feedback?.event==='promotion'}];
+
   const title=rank.name+' · '+(trial?'段位试炼':'第 '+(s.stage+1)+' 关'),pendingTrial=trial&&charge.count===charge.total&&s.feedback?.event!=='promotion';
   const status=s.recovery?'巩固中':trial?`已答 ${count} / ${goal} · 答对 ${s.trial.filter(a=>a.correct).length} / ${rank.pass}`:`本关 ${count} / ${goal}`;
-  const note=s.feedback?.event==='retry'?'小关进度已保留，补练后再试一次':pendingTrial?'答对数量已达标，完成剩余试炼题后通关':s.recovery?'先弄懂这一题，再继续前进':s.rank===5&&s.round>1?'王者挑战 · 第 '+s.round+' 轮':'';
-  return root.FlowCompanion.render({rank:s.rank,title,status,value:charge.count,max:charge.total,before,marker:badge(s.rank,esc),happy:!!s.feedback?.correct,note,label:rank.name+'关卡进度',valueText:title+'，'+status+(pendingTrial?'，尚需完成试炼':''),checkpoints:steps.map((step,i)=>({...step,label:step.label==='试炼'?'试炼':'第 '+step.label+' 关',current:i===s.stage,finish:i===steps.length-1}))});
+  const note=s.feedback?.event==='retry'?'小关进度已保留，补练后再试一次':pendingTrial?'答对数量已达标，完成剩余试炼题后通关':s.rank===5&&s.round>1?'王者挑战 · 第 '+s.round+' 轮':'';
+  return root.FlowCompanion.render({rank:s.rank,title,status,value:charge.count,max:charge.total,before,marker:badge(s.rank,esc),happy:!!s.feedback?.correct,note,label:rank.name+'关卡进度',valueText:title+'，'+status+(pendingTrial?'，尚需完成试炼':'')});
  }
 
  function flow(){
@@ -2865,10 +2935,10 @@ root.createPhysicsExperience=function(ctx){
   else if(s.phase==='supply')body=`<div class="pq-empty"><h2>这一难度的新题暂时用完了</h2><p>已保存进度，可以补充新题或先复习本节。</p>${btn('generate',busy?'正在补充…':'用本机 Codex 补充新题',busy?'disabled':'','pq-primary')}${btn('mode','回顾知识点','data-mode="learn"')}</div>`;
   else if(q){
    const trial=Q.isTrial(s)&&!s.recovery;
-   body=milestone?feedback(f,q):`<div class="pq-question"><div class="pq-question-meta"><span>${q.type==='multiple'?'多选题':q.type==='order'?'按顺序点选':'单选题'}${s.recovery?' · 巩固练习':''}</span>${trial?'<span>独立完成试炼</span>':''}</div><h2 tabindex="-1" id="pq-question-title">${esc(q.prompt).replace(/\n/g,'<br>')}</h2>${q.level===1?`<p class="pq-cue">${esc(n.formula)}</p>`:''}${options(q,s.answer||selected,!!f)}${s.hinted?`<p class="pq-hint">${esc(q.hint||n.formula)}</p>`:''}${f?feedback(f,q):`<div class="pq-controls">${trial?'<span></span>':btn('hint','给我提示','','pq-quiet')}${btn('submit','确认答案',selected.length&&(q.type!=='order'||selected.length===q.options.length)?'':'disabled','pq-primary')}</div>`}</div>`;
+   body=milestone?feedback(f,q):`<div class="pq-question"><div class="pq-question-meta"><span>${q.type==='multiple'?'多选题':q.type==='order'?'按顺序点选':'单选题'}</span>${trial?'<span>独立完成试炼</span>':''}</div><h2 tabindex="-1" id="pq-question-title">${esc(q.prompt).replace(/\n/g,'<br>')}</h2>${q.level===1?`<p class="pq-cue">${esc(n.formula)}</p>`:''}${options(q,s.answer||selected,!!f)}${s.hinted?`<p class="pq-hint">${esc(q.hint||n.formula)}</p>`:''}${f?feedback(f,q):`<div class="pq-controls">${trial?'<span></span>':btn('hint','给我提示','','pq-quiet')}${btn('submit','确认答案',selected.length&&(q.type!=='order'||selected.length===q.options.length)?'':'disabled','pq-primary')}</div>`}</div>`;
   }
   const points=f?earned(f):0;
-  return `<main class="pq-main pq-focus" id="main"><header class="pq-focus-top">${btn('back',closeIcon,'aria-label="保存并返回课程" title="保存并返回课程"','pq-exit')}<h1>${esc(n.title)}</h1><div class="pq-mini-stats"><span class="pq-combo ${s.combo>=10?'is-blazing':s.combo>=3?'is-warm':''}" aria-label="${s.combo} 连胜，最高 ${s.bestCombo} 连胜" title="最高连胜 ${s.bestCombo}">${flame}<b data-count-from="${Math.max(0,s.combo-1)}" data-count-to="${s.combo}">${s.combo}</b><small>连胜</small></span><span class="pq-total-xp"><b data-count-from="${s.xp-points}" data-count-to="${s.xp}">${s.xp}</b><small>XP</small></span></div></header>${progress(s)}<section class="pq-arena ${milestone?'pq-arena-reward':''}">${body}</section><footer class="pq-tools">${rules()}<details><summary>练习设置</summary><div class="pq-settings"><div class="pq-play-links">${btn('play-start','无限练习','data-play="endless"')}${btn('play-start','模拟对战','data-play="battle"')}</div><div class="pq-mode-links">${btn('mode','知识讲解','data-mode="learn"')}${btn('mode','基础检测','data-mode="tale"')}${btn('mode','复习本节','data-mode="review"')}</div>${celebration?`<details class="pq-celebration-previews"><summary>预览通关庆祝</summary><p>仅预览，不改变段位或 XP。</p><div>${Q.RANKS.map((r,i)=>btn('preview',r.name,`data-rank="${i+1}"`)).join('')}</div></details>`:''}<p>${status===true?'本机 Codex 已连接':status===false?'预置题练习；本机版可连接 Codex':'正在检查本机 Codex…'}</p>${btn('generate',busy?'正在补充新题…':'补充当前难度新题',busy?'disabled':'')}${btn('auto',s.autoCodex===false?'自动补题：关':'自动补题：开',`aria-pressed="${s.autoCodex!==false}"`)}<small>新题生成使用本机 Codex 额度。</small></div></details></footer>${busy?'<p class="pq-caption" role="status">正在补充新题，可以继续作答…</p>':''}${error?`<p class="pq-error" role="status">${esc(error)}</p>`:''}</main>`;
+  return `<main class="pq-main pq-focus" id="main"><header class="pq-focus-top">${btn('back',closeIcon,'aria-label="保存并返回课程" title="保存并返回课程"','pq-exit')}<h1>${esc(n.title)}</h1><div class="pq-mini-stats"><span class="pq-combo ${s.combo>=10?'is-blazing':s.combo>=3?'is-warm':''}" aria-label="${s.combo} 连胜，最高 ${s.bestCombo} 连胜" title="最高连胜 ${s.bestCombo}">${flame}<b data-count-from="${Math.max(0,s.combo-1)}" data-count-to="${s.combo}">${s.combo}</b><small>连胜</small></span><span class="pq-total-xp"><b data-count-from="${s.xp-points}" data-count-to="${s.xp}">${s.xp}</b><small>XP</small></span></div></header>${progress(s)}<section class="pq-arena ${milestone?'pq-arena-reward':''}">${body}</section>${busy?'<p class="pq-caption" role="status">正在补充新题，可以继续作答…</p>':''}${error?`<p class="pq-error" role="status">${esc(error)}</p>`:''}</main>`;
  }
  function feedback(f,q){
   const s=record(),prom=f.event==='promotion',stage=f.event==='stage',fail=f.event==='retry',points=earned(f);
@@ -2881,7 +2951,7 @@ root.createPhysicsExperience=function(ctx){
    const description=prom?(f.rank===3?(next?'下一知识点已解锁，也可以继续挑战钻石。':'黄金试炼通过，可以继续挑战钻石。'):f.rank===5?'五个段位全部通过，继续挑战新题。':Q.RANKS[f.rank-1].name+'试炼通过，新的挑战已解锁。'):(f.stage===Q.rules(s,f.rank).goal.length-1?'本段位的小关已完成，准备迎接试炼。':'稳稳拿下这一关，继续向前。');
    return `<section class="pq-victory ${prom?'is-promotion':'is-checkpoint'}" role="status"><div class="pq-sparks" aria-hidden="true">${Array.from({length:16},(_,i)=>`<i style="--angle:${i*22.5}deg;--travel:${68+i%4*16}px;--delay:${i%5*45}ms;--spark:${['#b98b36','#7e9b84','#940019','#809db1'][i%4]}"></i>`).join('')}</div><div class="pq-victory-seal">${prom?badge(f.rank,esc):tick}<svg class="pq-seal-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" pathLength="1"/></svg></div><h2 tabindex="-1" id="pq-feedback-title">${headline}</h2><p>${description}</p>${stage?checkpoint(s,f):''}${!f.correct&&root.PhysicsComic?root.PhysicsComic.render(node(),q,s.answer||[],esc):''}<div class="pq-reward-line">${reward}${combo}</div><div class="pq-victory-actions">${prom&&f.rank===3&&next?btn('topic','进入下一知识点',`data-id="${esc(next.id)}"`,'pq-primary')+btn('next',nextLabel):btn('next',nextLabel,'','pq-primary')}</div><details class="pq-answer-review"><summary>回看本题讲解</summary><strong>${esc(q.prompt)}</strong><p>${esc(q.explanation)}</p><small>正确答案：${q.answer.map(i=>String.fromCharCode(65+i)).join('、')}</small></details></section>`;
   }
-  return `<section class="pq-feedback ${f.correct?'success':'retry'}" role="status"><div class="pq-feedback-heading"><span class="pq-answer-seal">${f.correct?tick:'?'}</span><div><strong tabindex="-1" id="pq-feedback-title">${headline}</strong>${combo}</div>${reward}</div>${f.correct?`<p>${esc(q.explanation)}</p>`:root.PhysicsComic?root.PhysicsComic.render(node(),q,s.answer||[],esc):`<p>${esc(q.explanation)}</p>`}${!f.correct?`<small>正确答案：${q.answer.map(i=>String.fromCharCode(65+i)).join('、')}。${Q.isTrial(s)&&!fail?'继续完成试炼，结束后再巩固。':'已得进度保留，先用稍简单的题巩固。'}</small>`:!f.qualified?'<small>巩固或提示题，不计入晋级进度。</small>':''}<div class="pq-controls"><span></span>${btn('next',nextLabel,'','pq-primary')}</div></section>`;
+  return `<section class="pq-feedback ${f.correct?'success':'retry'}" role="status"><div class="pq-feedback-heading"><span class="pq-answer-seal">${f.correct?tick:'?'}</span><div><strong tabindex="-1" id="pq-feedback-title">${headline}</strong>${combo}</div>${reward}</div>${f.correct?`<p>${esc(q.explanation)}</p>`:root.PhysicsComic?root.PhysicsComic.render(node(),q,s.answer||[],esc):`<p>${esc(q.explanation)}</p>`}${!f.correct?`<small>正确答案：${q.answer.map(i=>String.fromCharCode(65+i)).join('、')}。${Q.isTrial(s)&&!fail?'继续完成试炼，结束后再巩固。':'已得进度保留，先用稍简单的题巩固。'}</small>`:!f.qualified?'<small>巩固或提示题，不计入晋级进度。</small>':''}<div class="pq-controls"><span></span>${btn('next',nextLabel,'','pq-next-neutral')}</div></section>`;
  }
  function checkpoint(s,f){
   const steps=[...Q.rules(s,f.rank).goal.map((_,i)=>String(i+1)),'试炼'];
@@ -2912,7 +2982,7 @@ root.createPhysicsExperience=function(ctx){
   if(f.qualified||f.event==='promotion'){el.classList.add('pq-fx-charge');if(rankCharge(s,s.rank).count>(moment.from[s.rank-1]??0))el.classList.add('pq-fx-filling');}
   if(f.event==='stage'||f.event==='promotion')el.classList.add('pq-fx-checkpoint');
   const marker=el.querySelector('.pq-progress-marker'),track=el.querySelector('.pq-journey-track'),charge=rankCharge(s,s.rank);
-  if(marker&&track&&marker.animate&&charge.count>(moment.from[s.rank-1]??0)&&elapsed<1200){const delta=((moment.from[s.rank-1]??0)-charge.count)/charge.total*track.getBoundingClientRect().width;const move=marker.animate([{transform:`translate(calc(-50% + ${delta}px),-50%)`},{transform:'translate(-50%,-50%)'}],{duration:1000,easing:'cubic-bezier(.22,.8,.25,1)'});move.currentTime=elapsed;}
+  if(marker&&track&&marker.animate&&charge.count>(moment.from[s.rank-1]??0)&&elapsed<1200){const delta=((moment.from[s.rank-1]??0)-charge.count)/charge.total*track.getBoundingClientRect().width;const move=marker.animate([{transform:`translate(calc(-50% + ${delta}px),-50%)`},{transform:'translate(-50%,-50%)'}],{duration:1000,easing:'cubic-bezier(.22,.8,.25,1)'});move.currentTime=elapsed;const medal=marker.querySelector('.pq-progress-medal');if(medal?.animate){const roll=medal.animate([{transform:'rotate(-360deg) scale(.94,1.04)'},{transform:'translateY(-5px) rotate(-130deg) scale(1.02,.98)',offset:.48},{transform:'translateY(2px) rotate(8deg) scale(1.06,.94)',offset:.84},{transform:'none'}],{duration:1000,easing:'cubic-bezier(.22,.8,.25,1)'});roll.currentTime=elapsed;}}
   if(f.combo>=3&&([3,5,10].includes(f.combo)||f.combo%10===0))el.classList.add('pq-fx-combo');
   for(const counter of el.querySelectorAll('[data-count-to]')){
    if(!f.correct)continue;const from=Number(counter.dataset.countFrom),to=Number(counter.dataset.countTo);
@@ -3513,7 +3583,26 @@ root.createDailyView=function(ctx){
   const x=item||{id:'',day:weekday,time:'19:00',minutes:15,course:courses.find(c=>c.physicsQuest)?.id||courses[0].id};
   showDialog(item?'修改学习时段':'我的每周课程表',`<p class="quiet">每周重复。可以随时调整，不会因为错过而扣分。</p><form id="dj-schedule-form" class="dj-form"><input type="hidden" name="slotId" value="${esc(x.id)}"><label>课程<select name="course">${courses.map(c=>`<option value="${esc(c.id)}" ${c.id===x.course?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label><div class="dj-form-row"><label>星期<select name="day">${names.map((n,i)=>`<option value="${i}" ${i===x.day?'selected':''}>${n}</option>`).join('')}</select></label><label>开始时间<input type="time" name="time" required value="${esc(x.time)}"></label><label>分钟<input type="number" name="minutes" min="5" max="120" required value="${x.minutes}"></label></div><p id="dj-form-error" role="alert"></p><button type="submit" class="btn btn-primary">保存安排</button></form><ul class="dj-schedule-list">${s.schedule.map(x=>`<li><span>${names[x.day]} ${esc(x.time)} · ${x.minutes} 分钟<br><strong>${esc(courses.find(c=>c.id===x.course)?.name||'课程已移除')}</strong></span><div>${button('edit','修改',`data-id="${esc(x.id)}"`)}${button('remove','删除',`data-id="${esc(x.id)}"`)}</div></li>`).join('')}</ul>`);
  }
- function collection(){const s=D.load();showDialog('我的小收藏',`<div class="dj-collection"><p>每个学习日完成 5 道物理练习，领取固定的 <strong>10 星光 + 1 张纪念卡</strong>。星光只用于本机演示装扮，与商城积分分开。</p><h3>${s.stars} 星光</h3><div class="dj-prizes">${Object.entries(s.chests).map(([date,p])=>`<article>${icon('spark',25)}<strong>${esc(p.card)}</strong><small>${esc(date)}</small></article>`).join('')||'<p>第一张纪念卡，等你来收下。</p>'}</div><h3>装扮兑换</h3>${[['bookmark','小火苗书签',20],['frame','观测者名牌',30]].map(([id,name,cost])=>`<p>${esc(name)} · ${cost} 星光 ${button('exchange',s.owned.includes(id)?'已拥有':'兑换',`data-id="${id}" ${s.owned.includes(id)?'disabled':''}`)}</p>`).join('')}<p>领取和兑换都会保存；没有随机概率，也不需要连续签到。</p></div>`);}
+ const collectionKinds={'观测者':'observer','提问者':'question','守恒之星':'star','单位侦探':'ruler','运动探险家':'compass','能量追踪者':'energy','星际旅人':'planet'};
+ function collectionArt(kind){
+  const art={
+   observer:'<path d="m45 56-16 26m16-26 18 26m-18-26v28" class="dc-line"/><path d="m20 34 48-16 8 23-48 16q-8-4-8-23Z" class="dc-main"/><path d="m64 17 9-3q4-1 5 3l8 23q1 4-3 5l-9 3Z" class="dc-deep"/><path d="m26 34 35-12" class="dc-shine"/><circle cx="45" cy="57" r="6" class="dc-gold"/>',
+   question:'<rect x="24" y="16" width="49" height="65" rx="11" class="dc-deep"/><rect x="30" y="14" width="47" height="60" rx="10" class="dc-main"/><path d="M39 81h30" class="dc-shine"/><path d="M45 33q0-9 10-9 11 0 11 9 0 6-10 11v5" class="dc-white-line"/><circle cx="56" cy="59" r="3" class="dc-cream"/>',
+   star:'<circle cx="48" cy="47" r="29" class="dc-soft"/><path d="m48 14 10 20 22 4-16 16 3 23-19-11-20 11 4-23-17-16 23-4Z" class="dc-gold" stroke-linejoin="round" stroke-width="7" stroke="#cd9747"/><path d="m48 27 6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2Z" class="dc-cream"/>',
+   ruler:'<rect x="23" y="17" width="48" height="66" rx="10" class="dc-deep"/><rect x="21" y="13" width="48" height="65" rx="10" class="dc-main"/><path d="M34 27h12m-12 11h19M34 49h12m-12 11h19" class="dc-white-line"/><circle cx="61" cy="70" r="16" class="dc-gold"/><path d="m56 70 4 4 7-9" class="dc-white-line"/>',
+   compass:'<circle cx="48" cy="51" r="31" class="dc-deep"/><circle cx="48" cy="46" r="31" class="dc-main"/><circle cx="48" cy="46" r="23" class="dc-cream"/><path d="m58 26-3 27-17 13 3-27Z" class="dc-deep"/><path d="m58 26-10 20-7-7Z" class="dc-gold"/><circle cx="48" cy="46" r="4" class="dc-white"/>',
+   energy:'<rect x="39" y="13" width="19" height="9" rx="4" class="dc-deep"/><rect x="24" y="20" width="49" height="61" rx="12" class="dc-deep"/><rect x="24" y="18" width="49" height="57" rx="12" class="dc-main"/><path d="m51 28-16 22h12l-2 17 17-26H50Z" class="dc-cream"/>',
+   planet:'<circle cx="49" cy="45" r="26" class="dc-main"/><path d="M26 50q30 2 45-19a26 26 0 0 1-45 19Z" class="dc-deep"/><path d="M22 38C-4 63 23 72 57 58S96 29 73 32" fill="none" stroke="#d5af72" stroke-width="8" stroke-linecap="round"/><circle cx="39" cy="31" r="5" class="dc-soft"/>',
+   bookmark:'<path d="M30 16q0-7 7-7h25q7 0 7 7v70L49 74 30 86Z" class="dc-deep"/><path d="M30 16q0-7 7-7h25q7 0 7 7v62L49 66 30 78Z" class="dc-main"/><path d="M49 24c2 12 15 14 15 27a15 15 0 0 1-30 0c0-8 3-13 9-18 0 8 3 9 4 9 3-7 3-11 2-18Z" class="dc-gold"/><path d="M49 45c0 7-7 9-5 14a7 7 0 0 0 13-3c0-5-3-8-8-11Z" class="dc-cream"/>',
+   frame:'<rect x="10" y="23" width="76" height="54" rx="15" class="dc-deep"/><rect x="10" y="19" width="76" height="52" rx="15" class="dc-main"/><rect x="16" y="25" width="64" height="40" rx="10" class="dc-cream"/><circle cx="33" cy="43" r="9" class="dc-gold"/><path d="M22 58q11-13 22 0" class="dc-main"/><path d="M53 39h17m-17 10h12" class="dc-line"/>',
+   album:'<rect x="19" y="20" width="61" height="63" rx="11" class="dc-deep"/><rect x="15" y="13" width="61" height="63" rx="11" class="dc-main"/><path d="M28 13v63" class="dc-shine"/><rect x="38" y="29" width="26" height="31" rx="6" class="dc-cream"/><path d="m51 35 3 6 6 3-6 3-3 6-3-6-6-3 6-3Z" class="dc-gold"/>'
+  };
+  return `<svg class="dj-collection-art" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><ellipse cx="48" cy="87" rx="29" ry="4" class="dc-shadow"/>${art[kind]||art.album}</svg>`;
+ }
+ function collection(){
+  const s=D.load(),cards=Object.entries(s.chests).sort(([a],[b])=>b.localeCompare(a));
+  showDialog('我的小收藏',`<div class="dj-collection"><div class="dj-collection-intro"><p>每个学习日完成 5 道物理练习，<br>收下 10 星光和一张纪念卡。</p><div class="dj-star-balance">${icon('spark',22)}<strong>${s.stars}</strong><span>星光</span></div></div><section class="dj-album" aria-labelledby="dj-album-title"><header><h3 id="dj-album-title">纪念卡</h3><span>${cards.length} 张收藏</span></header>${cards.length?`<div class="dj-prizes">${cards.map(([date,p])=>`<article class="dj-keepsake" data-kind="${collectionKinds[p.card]||'album'}"><div class="dj-keepsake-art">${collectionArt(collectionKinds[p.card])}</div><strong>${esc(p.card)}</strong><time datetime="${esc(date)}">${esc(date.replaceAll('-','.'))}</time></article>`).join('')}</div>`:`<div class="dj-collection-empty">${collectionArt('album')}<div><strong>还没有纪念卡</strong><p>完成今日练习后，回首页领取宝箱。</p></div></div>`}</section><section class="dj-exchanges" aria-labelledby="dj-exchange-title"><header><h3 id="dj-exchange-title">装扮兑换</h3></header>${[['bookmark','小火苗书签',20],['frame','观测者名牌',30]].map(([id,name,cost])=>{const owned=s.owned.includes(id),short=s.stars<cost;return `<div class="dj-exchange-row"><span class="dj-exchange-art">${collectionArt(id)}</span><div><strong>${esc(name)}</strong><small>${cost} 星光</small></div>${button('exchange',owned?'已拥有':short?'还差 '+(cost-s.stars)+' 星光':'兑换',`data-id="${id}" ${owned||short?'disabled':''} aria-label="${owned?esc(name)+'，已拥有':short?esc(name)+'，还差 '+(cost-s.stars)+' 星光':'兑换'+esc(name)+'，'+cost+' 星光'}"`,'dj-exchange-button')}</div>`;}).join('')}</section><details class="dj-collection-rules"><summary>领取与兑换说明</summary><p>每天可领取一次，奖励固定，无需连续签到。纪念卡和兑换记录保存在当前浏览器；星光用于演示装扮，与商城积分分开。</p></details></div>`,'','纪念卡与学习装扮');
+ }
  function community(){const s=D.load(),{done}=stats();return `<section class="dj-camp"><header><div><h2>练习营地</h2><p>记下自己弄懂的一点，也给努力留个位置。</p></div>${button('share','记录今天的一步','','btn btn-primary')}</header><div class="dj-camp-note">本机社区 demo：动态仅自己可见，不会发送给其他人。</div><div class="dj-camp-self"><span class="dj-nameplate ${s.owned.includes('frame')?'is-framed':''}">${s.owned.includes('bookmark')?icon('spark',22):icon('user',22)} 我${s.owned.includes('frame')?' · 观测者':''}</span><span>今天练习 ${done} 题 · 收藏 ${Object.keys(s.chests).length} 张纪念卡</span></div><div class="dj-feed">${s.posts.length?s.posts.slice().reverse().map(p=>`<article><div><strong>我的学习手记</strong><time>${esc(p.day)}</time></div><p>${esc(p.text)}</p>${button('cheer',p.cheered?'已为自己鼓掌':'给自己鼓个掌',`data-id="${esc(p.id)}" aria-pressed="${!!p.cheered}"`)}${button('delete-post','移除',`data-id="${esc(p.id)}"`)}</article>`).join(''):'<div class="dj-empty"><h3>第一条动态，写给未来的自己</h3><p>完成几道题以后，记录今天的进步。无需写长文。</p></div>'}</div><div class="dj-camp-actions">${button('endless','去无限练习','','btn')}${button('battle','来一场模拟对战','','btn')}${button('collection','看看我的收藏','','btn')}</div></section>`;}
  function click(a,t){if(!a.startsWith('dj-'))return false;try{switch(a){
  case 'dj-share':{const {done,key}=stats();if(!done){toast('先完成一道物理练习，再记录今天的一步。');break;}D.commit(s=>{if(s.posts.some(p=>p.day===key))throw Error('今天的一步已经记录，下次学习再来。');s.posts.push({id:crypto.randomUUID(),day:key,text:`今天完成了 ${done} 道物理练习。先看清条件，再试一次，我在慢慢把方法练熟。`,cheered:false});});render();toast('学习手记已留在本机');break;}
