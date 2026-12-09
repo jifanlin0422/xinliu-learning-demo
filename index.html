@@ -1552,8 +1552,9 @@ dialog:has(:is(.exploration-entry,.exploration-history,.exploration-report)) :is
 .route-story-detail .route-progress-label{flex-wrap:wrap;line-height:1.6;gap:6px 12px}
 .route-story-detail .route-progress-label>span:last-child{margin-left:auto;font-variant-numeric:tabular-nums}
 .vine-node-detail .route-story-note{margin-top:12px}
-.route-story-links{display:flex;justify-content:center;margin-top:8px}
-.route-story-links button{color:var(--muted);font-size:13px;min-height:44px}
+.course-route-workspace .vine-node-actions .route-history-button{min-width:126px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);box-shadow:0 4px 0 var(--line);transition:transform .12s ease,box-shadow .12s ease,background .12s ease}
+.course-route-workspace .vine-node-actions .route-history-button:hover{background:var(--soft)}
+.course-route-workspace .vine-node-actions .route-history-button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
 .course-route-workspace .vine-node-actions .btn-primary{min-width:126px;justify-content:center;border-radius:10px;box-shadow:0 4px 0 color-mix(in srgb,var(--mode-color),#000 28%);transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
 .course-route-workspace .vine-node-actions .btn-primary:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--mode-color),#000 28%);filter:brightness(.97)}
 .course-route-workspace .vine-node-actions .btn-primary:disabled{box-shadow:none}
@@ -1571,7 +1572,7 @@ dialog:has(:is(.exploration-entry,.exploration-history,.exploration-report)) :is
 [data-theme=dark] .chapter-vine::-webkit-scrollbar-thumb{background:#686868}
 @media(max-width:800px){.course-route-workspace .paper-route-layout{grid-template-columns:1fr}.course-route-workspace .paper-route-layout>.chapter-nav{flex-direction:row;position:static;overflow-x:auto;max-height:none;margin-bottom:4px}.course-route-workspace .paper-route-layout>.chapter-nav button{flex:0 0 160px}}
 @media(max-width:767px){.course-heatmap.mastery-by-chapter{padding:20px 18px 16px}.course-heatmap-heading{flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:12px}.course-heatmap-legend{font-size:12px;gap:8px 12px}.course-heatmap .heat-topic{width:44px;height:44px;flex-basis:44px}.course-heatmap-chapter{font-size:12px}.route-chapter-heading{padding:0 42px;flex-wrap:nowrap;margin-bottom:16px}.workspace-shell .route-chapter-heading h2{font-size:20px}.route-chapter-heading>.mode-panel-actions{max-width:44px}.chapter-vine{height:65svh;min-height:360px;padding:8px 8px 24px 0}.vine-node-detail{max-width:100%;margin:0 6px 4px;padding:16px 14px 20px}.vine-node-detail .route-progress-label{font-size:13px}.course-route-workspace .vine-node-actions .btn-primary{min-width:130px}.route-reading .workspace-header{transition-duration:.18s}}
-@media(prefers-reduced-motion:reduce){.route-reading .workspace-header,.course-route-workspace .vine-node-actions .btn-primary,.course-heatmap .heat-topic{transition:none}}
+@media(prefers-reduced-motion:reduce){.route-reading .workspace-header,.course-route-workspace .vine-node-actions :is(.btn-primary,.route-history-button),.course-heatmap .heat-topic{transition:none}}
 
 .route-scroll-shell{position:relative;padding-right:20px}.route-scrollbar{position:absolute;right:-4px;top:8px;bottom:8px;width:24px;touch-action:none;cursor:pointer;border-radius:12px}.route-scrollbar::before{content:"";position:absolute;top:0;bottom:0;left:9px;width:6px;background:var(--route-land);border-radius:6px}.route-scroll-thumb{position:absolute;left:9px;top:var(--thumb-offset,0px);width:6px;height:var(--thumb-size,40px);border-radius:6px;background:#aaa;transition:background .12s}.route-scrollbar:hover .route-scroll-thumb,.route-scrollbar:focus-visible .route-scroll-thumb{background:var(--route-line)}.route-scrollbar:focus-visible{outline:2px solid var(--route-line);outline-offset:1px}.route-scrollbar[hidden]{display:none}[data-theme=dark] .route-scroll-thumb{background:#737373}@media(max-width:767px){.route-scroll-shell{padding-right:16px}.route-scrollbar{right:-18px;width:44px}.route-scrollbar::before,.route-scroll-thumb{left:19px}}
 
@@ -4332,11 +4333,10 @@ root.createCourseExperience=function(ctx){
   const a=explorationAttrs(c,ch);let body='';
   if(kind==='exploration'){
    const history=S.explorationHistory(read(),journey(),c,ch.id),last=history.find(s=>s.status==='completed'),resume=explorationResume(c),count=Math.min(8,bank(c).filter(q=>ch.topics.some(t=>t.id===q.nodeId)).length);
-   if(resume)body=progressMarkup('探索进度',resume.responses.length,resume.questions.length)+(storyScope(c,resume)!==ch.name?`<p class="route-story-note">上次范围：${e(storyScope(c,resume))}</p>`:'')+`<div class="vine-node-actions">${button('exploration-resume','继续探索',`${a} data-session="${e(resume.id)}"`,'btn btn-primary')}</div>`;
-   else if(last)body=`<div class="route-progress-label"><span>最近探索 · ${explorationDate(last)}</span><span>${last.responses.filter(r=>r.correct===true).length} / ${last.questions.length} 题答对</span></div><div class="vine-node-actions">${button('exploration-report','查看报告',`${a} data-session="${e(last.id)}" data-return="entry"`,'btn btn-primary')}${button('explore','再次探索',`${a} data-node="${e(ch.id)}" ${count?'':'disabled'}`)}</div>`;
-   else body=progressMarkup('探索进度',0,count)+`<div class="vine-node-actions">${button('explore','开始探索',`${a} data-node="${e(ch.id)}" ${count?'':'disabled'}`,'btn btn-primary')}</div>`;
+   if(resume)body=progressMarkup('探索进度',resume.responses.length,resume.questions.length)+(storyScope(c,resume)!==ch.name?`<p class="route-story-note">上次范围：${e(storyScope(c,resume))}</p>`:'');
+   else if(!last)body=progressMarkup('探索进度',0,count);
+   body+=`<div class="vine-node-actions">${resume?button('exploration-resume','继续探索',`${a} data-session="${e(resume.id)}"`,'btn btn-primary'):button('explore',last?'再次探索':'开始探索',`${a} data-node="${e(ch.id)}" ${count?'':'disabled'}`,'btn btn-primary')}${button('exploration-history','历史记录',a,'btn route-history-button')}</div>`;
    if(!count&&!resume)body+='<p class="route-story-note">本章题库尚未准备好，已有报告仍可查看。</p>';
-   body+=`<div class="route-story-links">${button('exploration-history','历史记录',a)}</div>`;
   }else{
    const spec=testSpecs(c).find(s=>s.key==='chapter:'+ch.id),sessions=testHistory(c,spec),active=sessions.find(s=>['active','paused'].includes(s.status)),last=sessions.filter(s=>s.status==='completed').at(-1),count=testQuestions(c,spec).length;
    body=active?progressMarkup('通关进度',active.responses.length,active.questions.length):last?`<div class="route-progress-label"><span>最近通关 · ${storyDate(last.endedAt)}</span><span>${last.responses.filter(r=>r.correct===true).length} / ${last.questions.length} 题答对</span></div>`:progressMarkup('通关进度',0,count);
