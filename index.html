@@ -1612,7 +1612,7 @@ body:has(.v02-assessment),.workspace-shell:has(.v02-assessment){background:var(-
 .route-chapter-heading{padding-inline:118px}
 .route-chapter-heading>.mode-panel-actions{max-width:116px;gap:2px;align-items:center;flex-wrap:nowrap}
 .route-scene-picker{position:relative;z-index:5;color:var(--muted);font-family:inherit}
-.route-scene-picker summary{display:flex;align-items:center;justify-content:center;gap:6px;min-width:68px;min-height:44px;padding:0 6px;list-style:none;font-size:13px;cursor:pointer;border-radius:8px}
+.route-scene-picker summary{display:flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 6px;list-style:none;font-size:13px;cursor:pointer;border-radius:8px}
 .route-scene-picker summary::-webkit-details-marker{display:none}.route-scene-picker summary svg{width:18px;height:18px;flex-shrink:0}
 .route-scene-picker summary:hover,.route-scene-picker[open] summary{color:var(--ink);background:var(--surface-soft,var(--route-land))}
 .route-scene-picker summary:focus-visible,.route-scene-option:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -4350,7 +4350,7 @@ root.createCourseExperience=function(ctx){
  }
  const routeScenes=[{id:'paper',name:'纸雕山径'},{id:'forest',name:'森林小径'},{id:'garden',name:'秘密花园'}];
  function scene(c){const value=model(c).preferences.routeScene;return routeScenes.some(s=>s.id===value)?value:'forest';}
- function scenePicker(c){return `<details class="route-scene-picker"><summary aria-label="选择路线主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 18 9 7l5 8 3-5 4 8Z" stroke-linejoin="round"/><circle cx="17" cy="5" r="2"/></svg><span>主题</span></summary><div class="route-scene-options" role="group" aria-label="路线主题">${routeScenes.map(s=>button('route-scene',`<span class="scene-swatch scene-swatch-${s.id}" aria-hidden="true"></span><span>${s.name}</span><span class="scene-check" aria-hidden="true">✓</span>`,`${attrs(c)} data-scene="${s.id}" aria-pressed="${scene(c)===s.id}"`,'route-scene-option')).join('')}</div></details>`;}
+ function scenePicker(c){return `<details class="route-scene-picker"><summary aria-label="选择路线主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 18 9 7l5 8 3-5 4 8Z" stroke-linejoin="round"/><circle cx="17" cy="5" r="2"/></svg></summary><div class="route-scene-options" role="group" aria-label="路线主题">${routeScenes.map(s=>button('route-scene',`<span class="scene-swatch scene-swatch-${s.id}" aria-hidden="true"></span><span>${s.name}</span><span class="scene-check" aria-hidden="true">✓</span>`,`${attrs(c)} data-scene="${s.id}" aria-pressed="${scene(c)===s.id}"`,'route-scene-option')).join('')}</div></details>`;}
  document.addEventListener('click',event=>{document.querySelectorAll('.route-scene-picker[open]').forEach(p=>{if(!p.contains(event.target))p.open=false;});});
  document.addEventListener('keydown',event=>{if(event.key==='Escape'){const p=document.querySelector('.route-scene-picker[open]');if(p){p.open=false;p.querySelector('summary').focus();event.preventDefault();}}});
  document.addEventListener('focusin',event=>{document.querySelectorAll('.route-scene-picker[open]').forEach(p=>{if(!p.contains(event.target))p.open=false;});});
